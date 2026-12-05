@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #1d1e4b;
+  --color-deep: #12133a;
+  --color-mag: #d43fd9;
+  --color-pink: #ff4f86;
+  --color-org: #ffa04d;
+  --color-mute: #c3c5e8;
+  --font-sans: "Poppins", "Segoe UI", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-deep text-white antialiased;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgb(212 63 217 / 0.18), transparent 40%),
+      radial-gradient(circle at 90% 10%, rgb(255 160 77 / 0.12), transparent 35%),
+      linear-gradient(180deg, var(--color-navy), var(--color-deep) 60%);
+    background-attachment: fixed;
+  }
+  input,
+  textarea,
+  select {
+    @apply w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none transition focus:border-pink;
+  }
+  select option {
+    @apply bg-deep;
+  }
+  label {
+    @apply grid gap-2 text-sm text-mute;
+  }
+}
+
+@utility text-gradient {
+  background: linear-gradient(90deg, var(--color-mag), var(--color-pink), var(--color-org));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-brand {
+  background: linear-gradient(90deg, var(--color-mag), var(--color-pink), var(--color-org));
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition hover:-translate-y-0.5 disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-brand text-white shadow-[0_10px_30px_rgb(212_63_217/0.3)];
+  }
+  .btn-ghost {
+    @apply border border-white/10 bg-white/5 text-white;
+  }
+  .card {
+    @apply rounded-2xl border border-white/10 bg-gradient-to-b from-white/5 to-white/[0.02] p-7 transition hover:-translate-y-1 hover:border-pink/50;
+  }
+  .kicker {
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-pink;
+  }
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

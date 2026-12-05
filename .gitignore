@@ -1,0 +1,23 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies and environment
+node_modules/
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Drizzle
+drizzle/meta/_journal.json.bak

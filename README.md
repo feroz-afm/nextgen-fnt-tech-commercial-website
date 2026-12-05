@@ -1,0 +1,81 @@
+# NextGen FNT Tech – Company Website
+
+Full-stack company website for **NextGen FNT Tech**, a Fikron Group company. *Ideas Into Innovation.*
+
+Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **PostgreSQL** and **Drizzle ORM**.
+
+## Features
+
+**Public site**
+- Home, About and Services pages, with the animated 60-second commercial
+- Product catalog with search and category filters, and a page for each product
+- Cart saved in the browser, and checkout with cash on delivery
+- Order confirmation and order tracking (order code + phone number)
+- Projects gallery (YouTube links are embedded automatically)
+- Blog
+- Contact and quote form, with spam protection
+- SEO: page metadata, `sitemap.xml` and `robots.txt`
+
+**Admin panel** (`/admin`, password protected)
+- Dashboard: new orders, order value, unread messages, product count
+- Orders: filter by status, view details, update status (customers see it on the tracking page)
+- Products: add, edit price and stock, hide, mark as coming soon, delete
+- Messages inbox, projects and blog management
+
+## Getting started
+
+Requirements: Node.js 22+ and a PostgreSQL database.
+
+```bash
+npm install
+cp .env.example .env      # then fill in DATABASE_URL, ADMIN_PASSWORD and AUTH_SECRET
+npm run db:push           # create the tables
+npm run db:seed           # add sample products, projects and a blog post
+npm run dev               # http://localhost:3000
+```
+
+Without `DATABASE_URL`, the public pages still work and show the sample content, but checkout, contact and the admin panel need the database.
+
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build for production |
+| `npm start` | Run the production build |
+| `npm run typecheck` | Check TypeScript types |
+| `npm run db:push` | Create or update database tables from the schema |
+| `npm run db:generate` | Generate SQL migration files |
+| `npm run db:seed` | Insert sample content |
+
+## Project structure
+
+```
+.
+├── .github/workflows/   CI: typecheck and build on every push
+├── docs/                Deployment and admin guides
+├── legacy/              Original static HTML prototype (kept for reference)
+├── public/              Images and the animated commercial (commercial.html)
+└── src/
+    ├── app/             Pages and server actions (App Router)
+    │   └── admin/       Admin login and panel
+    ├── components/      Header, footer, cart and shared UI
+    ├── db/              Database schema, client and seed script
+    └── lib/             Data access, auth, validation and helpers
+```
+
+More detail: [`src/README.md`](src/README.md), [`src/db/README.md`](src/db/README.md), [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md), [`docs/ADMIN-GUIDE.md`](docs/ADMIN-GUIDE.md).
+
+## Before launch
+
+- Replace the sample products, projects and contact details with real ones
+- Set strong `ADMIN_PASSWORD` and `AUTH_SECRET` values
+- Set `NEXT_PUBLIC_SITE_URL` to your domain
+- Replace the "yourwebsite.com" placeholder in `public/commercial.html`
+
+## Roadmap
+
+- Online payment (SSLCommerz, bKash or Nagad) alongside cash on delivery
+- Order notifications by email and SMS
+- Image uploads for products and projects
+- Bangla language version

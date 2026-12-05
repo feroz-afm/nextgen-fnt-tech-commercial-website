@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order – NextGen FNT Tech</title>
+<meta name="description" content="Place an order with NextGen FNT Tech.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="index.html" class="brand"><img src="images/logo.png" alt="NextGen FNT Tech logo"><span>NextGen FNT Tech<small>A FIKRON GROUP COMPANY</small></span></a>
+    <button class="menu-btn" aria-expanded="false" aria-label="Menu">Menu</button>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="commercial.html">Commercial</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="order.html" class="nav-cta active">Order now</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="kicker">Order form</span>
+      <h1>Place your <span class="grad">order</span></h1>
+      <p class="lead">Fill in the form below. We will confirm your order and send payment and delivery details.</p>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:24px">
+    <div class="wrap" style="max-width:760px">
+      <form class="contact" id="order-form" novalidate>
+        <div class="row2">
+          <label>Full name *
+            <input name="name" required placeholder="Your name">
+          </label>
+          <label>Phone *
+            <input name="phone" type="tel" required placeholder="+880 …">
+          </label>
+        </div>
+        <div class="row2">
+          <label>Email
+            <input name="email" type="email" placeholder="you@example.com">
+          </label>
+          <label>Organization (optional)
+            <input name="org" placeholder="Company or school">
+          </label>
+        </div>
+        <label>Product *
+          <select name="product" id="product" required>
+            <option value="">Choose a product</option>
+            <option value="robotics-starter-kit">Robotics Starter Kit</option>
+            <option value="ai-vision-module">AI Vision Module</option>
+            <option value="custom-prototype">Custom Prototype</option>
+            <option value="3d-printed-parts">3D Printed Parts (coming soon)</option>
+          </select>
+        </label>
+        <div class="row2">
+          <label>Quantity *
+            <input name="qty" type="number" min="1" value="1" required>
+          </label>
+          <label>Delivery area
+            <input name="area" placeholder="City or district">
+          </label>
+        </div>
+        <label>Delivery address *
+          <textarea name="address" required placeholder="Full address for delivery"></textarea>
+        </label>
+        <label>Notes
+          <textarea name="notes" placeholder="Anything we should know about your order"></textarea>
+        </label>
+        <button class="btn btn-primary" type="submit" style="justify-self:start;border:0;cursor:pointer;font:inherit">Submit order</button>
+        <p class="form-note" id="form-status" role="status">Your order details are only saved on this device until the backend is connected.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <strong style="color:#fff;font-size:16px">NextGen FNT Tech</strong>
+        <p style="margin-top:10px">Ideas Into Innovation.<br>A Fikron Group company.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="projects.html">Projects</a></li></ul>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul><li><a href="products.html">Products</a></li><li><a href="order.html">Order form</a></li><li><a href="contact.html">Contact</a></li></ul>
+      </div>
+    </div>
+    <div class="copy">© 2026 NextGen FNT Tech. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
