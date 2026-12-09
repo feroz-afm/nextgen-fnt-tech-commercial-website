@@ -17,6 +17,7 @@ const steps = [
   { n: "04", title: "Train & support", text: "Your team learns to use it, and we stay on call." },
 ];
 
+/** Solutions by industry (`lib/content.ts`), each with demo and quote links that prefill the contact form. */
 export default function SolutionsPage() {
   return (
     <>
