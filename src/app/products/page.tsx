@@ -59,7 +59,7 @@ export default async function ProductsPage({
         {products.length === 0 && <p className="text-mute">No products match your search.</p>}
         {products.map((p) => (
           <Link key={p.id} href={`/products/${p.slug}`} className="card block">
-            <div className="mb-5 grid aspect-[4/3] place-items-center overflow-hidden rounded-xl border border-dashed border-white/20 bg-white/[0.03] text-sm text-mute">
+            <div className="mb-5 grid aspect-[4/3] place-items-center overflow-hidden rounded-xl border border-dashed border-white/20 bg-[#11122e]/70 backdrop-blur-md text-sm text-mute">
               {p.image ? <img src={p.image} alt={p.name} className="h-full w-full object-cover" /> : "Product photo"}
             </div>
             <span className="text-xs text-mute">{p.category}</span>

@@ -29,7 +29,7 @@ export default function SolutionsPage() {
       <section className="container-x grid gap-8 pb-16">
         {solutions.map((s, i) => (
           <Reveal key={s.slug}>
-            <article id={s.slug} className="grid scroll-mt-28 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] md:grid-cols-2">
+            <article id={s.slug} className="grid scroll-mt-28 overflow-hidden rounded-3xl border border-white/10 bg-[#11122e]/70 backdrop-blur-md md:grid-cols-2">
               <div className={`relative min-h-[260px] ${i % 2 ? "md:order-2" : ""}`}>
                 <ArtLayer category={s.category} title={s.title} />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />

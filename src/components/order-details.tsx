@@ -6,7 +6,7 @@ export function OrderDetails({ order, items }: { order: Order; items: OrderItem[
   const current = statusSteps.indexOf(order.status);
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
+    <div className="rounded-2xl border border-white/10 bg-[#11122e]/70 backdrop-blur-md p-6 sm:p-8">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h2 className="text-2xl font-bold">Order {order.code}</h2>
         <span className="text-sm text-mute">Placed {formatDate(order.createdAt)}</span>

@@ -78,7 +78,7 @@ export default function CheckoutPage() {
           </button>
         </form>
 
-        <aside className="h-fit rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+        <aside className="h-fit rounded-2xl border border-white/10 bg-[#11122e]/70 backdrop-blur-md p-6">
           <h2 className="font-semibold">Order summary</h2>
           <ul className="mt-4 grid gap-3 text-sm">
             {items.map((i) => (

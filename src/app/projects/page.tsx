@@ -40,7 +40,7 @@ export default async function ProjectsPage() {
           const embed = youtubeEmbed(p.videoUrl);
           return (
             <article key={p.id} className="card">
-              <div className="mb-5 aspect-video overflow-hidden rounded-xl border border-dashed border-white/20 bg-white/[0.03]">
+              <div className="mb-5 aspect-video overflow-hidden rounded-xl border border-dashed border-white/20 bg-[#11122e]/70 backdrop-blur-md">
                 {embed ? (
                   <iframe src={embed} title={p.title} className="h-full w-full" loading="lazy" allowFullScreen />
                 ) : p.image ? (

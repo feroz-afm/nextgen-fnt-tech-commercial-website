@@ -53,7 +53,7 @@ export default async function ProductPage({ params }: Props) {
           {model ? (
             <ProductViewer modelId={model.id} />
           ) : (
-            <div className="grid aspect-square place-items-center overflow-hidden rounded-3xl border border-dashed border-white/20 bg-white/[0.03] text-mute">
+            <div className="grid aspect-square place-items-center overflow-hidden rounded-3xl border border-dashed border-white/20 bg-[#11122e]/70 backdrop-blur-md text-mute">
               {product.image ? <img src={product.image} alt={product.name} className="h-full w-full object-cover" /> : "Product photo"}
             </div>
           )}
@@ -98,7 +98,7 @@ export default async function ProductPage({ params }: Props) {
             )}
           </div>
 
-          <ul className="mt-8 grid gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-sm sm:grid-cols-3">
+          <ul className="mt-8 grid gap-3 rounded-2xl border border-white/10 bg-[#11122e]/70 backdrop-blur-md p-5 text-sm sm:grid-cols-3">
             <li><strong className="block">Cash on delivery</strong><span className="text-mute">Pay when it arrives</span></li>
             <li><strong className="block">Nationwide delivery</strong><span className="text-mute">Confirmed by phone</span></li>
             <li><strong className="block">Local support</strong><span className="text-mute">Setup help from our team</span></li>

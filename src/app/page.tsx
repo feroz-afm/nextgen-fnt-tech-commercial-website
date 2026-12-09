@@ -113,7 +113,7 @@ export default async function HomePage() {
 
       <section className="container-x py-20">
         <Reveal>
-          <div className="grid items-center gap-10 rounded-[28px] border border-white/10 bg-white/[0.03] p-8 sm:p-12 lg:grid-cols-[1fr_1.2fr]">
+          <div className="grid items-center gap-10 rounded-[28px] border border-white/10 bg-[#11122e]/70 backdrop-blur-md p-8 sm:p-12 lg:grid-cols-[1fr_1.2fr]">
             <div>
               <span className="kicker">NextGen Academy</span>
               <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Learn robotics by building</h2>
