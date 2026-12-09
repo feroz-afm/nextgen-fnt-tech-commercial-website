@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { NewsletterForm } from "@/components/newsletter/newsletter-form";
+import { SocialLinks } from "@/components/social-links";
 
 export function SiteFooter() {
   return (
@@ -16,6 +17,10 @@ export function SiteFooter() {
           <p className="mt-4">
             {site.contact.email} · {site.contact.phone}
           </p>
+          <div className="mt-5">
+            <p className="mb-2 text-xs uppercase tracking-widest">Follow us</p>
+            <SocialLinks />
+          </div>
         </div>
         <div>
           <h4 className="mb-3 font-semibold text-white">Company</h4>
