@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
+import { FacebookIcon } from "@/components/social-links";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = { title: "About" };
 
@@ -48,7 +50,12 @@ export default function AboutPage() {
             </article>
           ))}
         </div>
-        <Link href="/contact" className="btn btn-primary mt-12">Work with us</Link>
+        <div className="mt-12 flex flex-wrap justify-center gap-3">
+          <Link href="/contact" className="btn btn-primary">Work with us</Link>
+          <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+            <FacebookIcon className="h-4 w-4" /> Follow us on Facebook
+          </a>
+        </div>
       </section>
     </>
   );
