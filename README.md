@@ -16,30 +16,32 @@ Robotics, AI and software company website with a 3D robot showcase, 3D configura
 
 ## Features
 
-**Public site**
-- 3D "built piece by piece" hero: a robot assembles part by part on a glowing ring (three.js). Switch robots with the arrows, change the colour, drag to rotate
-- **3D configurator** (`/configure`): pick a robot, colour and add-ons (arm, camera, battery, LiDAR, case, training). Add-ons appear on the 3D model, the price updates live, and the configuration can be shared as a link. Orders go to the cart and the server re-prices them
-- **Scroll exploded view** on the home page: the robot opens into stacked layers while each part is explained
-- 3D viewer on robot product pages, with specs, in-the-box and FAQ sections
-- Compare robots (`/compare`), Solutions by industry with demo requests (`/solutions`), Academy courses and school lab setup (`/academy`)
-- Dropdown menus, newsletter signup, floating WhatsApp button (set `NEXT_PUBLIC_WHATSAPP`), scroll reveal animations
-- Animated card slider for projects: the next card grows into the full background
-- Home, About and Services pages, with the animated 60-second commercial
-- Product catalog with search and category filters, and a page for each product
-- Cart saved in the browser, and checkout with cash on delivery
-- Order confirmation and order tracking (order code + phone number)
-- Projects gallery (YouTube links are embedded automatically)
-- Blog
-- Contact and quote form, with spam protection
-- SEO: page metadata, `sitemap.xml` and `robots.txt`
+### 3D experience
+| | |
+| --- | --- |
+| ![Configurator](docs/images/configurator.jpg) | **3D configurator** (`/configure`): choose a robot, colour and add-ons (arm, camera, battery, LiDAR, case, training). Add-ons fly onto the model, the price updates live, and the configuration can be shared as a link. |
+| ![Exploded view](docs/images/exploded-view.jpg) | **Scroll exploded view**: the robot opens into stacked layers while each part is explained. Plus a 3D viewer on every robot product page and the "built piece by piece" hero. |
 
-**Admin panel** (`/admin`, password protected)
-- Login card with an animated neon border
-- Glass dashboard: sales today, last 14 days, revenue and orders chart, delivery donut, orders per day, stock watch
-- Orders board: drag cards between New → To pack → Packed → Shipped → Delivered (customers see the status on the tracking page)
-- Products: add, edit price and stock, hide, mark as coming soon, delete
-- Messages inbox (questions, quotes, demo requests, course enrolments, lab requests) and newsletter subscriber list
-- Projects and blog management
+### Shop and orders
+- Catalog with search and categories, product pages with specs, in-the-box and FAQ
+- Cart in the browser, cash-on-delivery checkout, **server-side pricing** for every item and add-on
+- Order confirmation and tracking with order code + phone number
+- Compare robots side by side
+
+### Company and learning
+- Solutions by industry (education, industry, agriculture, research) with demo requests
+- Academy: courses, workshops and school lab setup with an enrolment form
+- Projects slider and gallery, blog, contact and quote form, newsletter
+- Facebook page in the footer, contact and about pages; floating WhatsApp button
+
+### Admin panel (`/admin`)
+| | |
+| --- | --- |
+| ![Dashboard](docs/images/admin-dashboard.jpg) | **Dashboard**: sales today and for 14 days, revenue/orders chart, delivery donut, stock watch. |
+| ![Orders board](docs/images/orders-board.jpg) | **Orders board**: drag orders New → To pack → Packed → Shipped → Delivered. Plus products, messages, newsletter list, projects and blog. |
+
+### Look and feel
+Animated aurora background with a 3D grid floor and an AI node network, hex-pattern page headers, glass panels and a neon admin login. Animations stop for visitors who turn on reduced motion.
 
 ## Getting started
 
