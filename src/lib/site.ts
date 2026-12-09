@@ -13,13 +13,33 @@ export const site = {
   },
 };
 
-export const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/services", label: "Services" },
-  { href: "/products", label: "Products" },
-  { href: "/projects", label: "Projects" },
-  { href: "/blog", label: "Blog" },
-  { href: "/track", label: "Track order" },
-  { href: "/contact", label: "Contact" },
+export type NavItem = { href: string; label: string; note?: string };
+export type NavGroup = { label: string; href?: string; items?: NavItem[] };
+
+/** Main menu. Groups with items open as dropdowns on desktop. */
+export const navGroups: NavGroup[] = [
+  {
+    label: "Shop",
+    items: [
+      { href: "/products", label: "All products", note: "Kits, robots and services" },
+      { href: "/configure", label: "Configure in 3D", note: "Build your robot, see the price live" },
+      { href: "/compare", label: "Compare robots", note: "Specs side by side" },
+      { href: "/track", label: "Track order", note: "Order code + phone number" },
+    ],
+  },
+  { label: "Solutions", href: "/solutions" },
+  { label: "Academy", href: "/academy" },
+  { label: "Projects", href: "/projects" },
+  {
+    label: "Company",
+    items: [
+      { href: "/about", label: "About us" },
+      { href: "/services", label: "Services" },
+      { href: "/blog", label: "Blog" },
+      { href: "/contact", label: "Contact & quote" },
+    ],
+  },
 ];
+
+/** Flat list (mobile menu, footer). */
+export const navLinks: NavItem[] = navGroups.flatMap((g) => g.items ?? [{ href: g.href!, label: g.label }]);
