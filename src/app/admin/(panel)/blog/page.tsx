@@ -12,7 +12,7 @@ export default async function AdminBlogPage() {
   return (
     <div>
       <h1 className="text-3xl font-bold">Blog</h1>
-      <form action={createPost} className="mt-6 grid gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+      <form action={createPost} className="mt-6 grid gap-4 glass p-5">
         <h2 className="font-semibold">New post</h2>
         <label>Title *<input name="title" required /></label>
         <label>Excerpt<input name="excerpt" /></label>
@@ -25,7 +25,7 @@ export default async function AdminBlogPage() {
 
       <ul className="mt-6 grid gap-3">
         {posts.map((p) => (
-          <li key={p.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 p-4">
+          <li key={p.id} className="glass flex flex-wrap items-center justify-between gap-3 p-4">
             <div>
               <strong>{p.title}</strong>{" "}
               <span className="text-sm text-mute">· {formatDate(p.createdAt)} · {p.published ? "Published" : "Draft"}</span>

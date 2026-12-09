@@ -12,7 +12,7 @@ export default async function AdminProductsPage() {
     <div>
       <h1 className="text-3xl font-bold">Products</h1>
 
-      <details className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+      <details className="mt-6 glass p-5">
         <summary className="cursor-pointer font-semibold">Add a product</summary>
         <form action={createProduct} className="mt-5 grid gap-4">
           <div className="grid gap-4 sm:grid-cols-2">
@@ -37,7 +37,7 @@ export default async function AdminProductsPage() {
       <div className="mt-6 grid gap-3">
         {products.length === 0 && <p className="text-mute">No products yet.</p>}
         {products.map((p) => (
-          <div key={p.id} className="rounded-2xl border border-white/10 p-4">
+          <div key={p.id} className="glass p-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <div>
                 <strong>{p.name}</strong> <span className="text-sm text-mute">· {p.category} · /{p.slug}</span>

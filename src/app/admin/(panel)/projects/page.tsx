@@ -11,7 +11,7 @@ export default async function AdminProjectsPage() {
   return (
     <div>
       <h1 className="text-3xl font-bold">Projects</h1>
-      <form action={createProject} className="mt-6 grid gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+      <form action={createProject} className="mt-6 grid gap-4 glass p-5">
         <h2 className="font-semibold">Add a project</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <label>Title *<input name="title" required /></label>
@@ -25,7 +25,7 @@ export default async function AdminProjectsPage() {
 
       <ul className="mt-6 grid gap-3">
         {projects.map((p) => (
-          <li key={p.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 p-4">
+          <li key={p.id} className="glass flex flex-wrap items-center justify-between gap-3 p-4">
             <div>
               <strong>{p.title}</strong> <span className="text-sm text-mute">· {p.category}</span>
               {p.videoUrl && <p className="text-xs text-mute">{p.videoUrl}</p>}
