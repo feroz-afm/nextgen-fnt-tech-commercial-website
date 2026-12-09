@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { CartProvider } from "@/components/cart/cart-provider";
 import { WhatsAppButton } from "@/components/whatsapp-button";
+import { AnimatedBackground } from "@/components/background/animated-background";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="min-h-screen font-sans">
+        <AnimatedBackground />
         <CartProvider>
           <SiteHeader />
           <main>{children}</main>

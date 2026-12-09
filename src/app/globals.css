@@ -15,12 +15,8 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-deep text-white antialiased;
-    background-image:
-      radial-gradient(circle at 15% 0%, rgb(212 63 217 / 0.18), transparent 40%),
-      radial-gradient(circle at 90% 10%, rgb(255 160 77 / 0.12), transparent 35%),
-      linear-gradient(180deg, var(--color-navy), var(--color-deep) 60%);
-    background-attachment: fixed;
+    /* The animated background component paints behind everything. */
+    @apply bg-[#0b0c24] text-white antialiased;
   }
   input,
   textarea,
@@ -57,7 +53,7 @@
     @apply border border-white/10 bg-white/5 text-white;
   }
   .card {
-    @apply rounded-2xl border border-white/10 bg-gradient-to-b from-white/5 to-white/[0.02] p-7 transition hover:-translate-y-1 hover:border-pink/50;
+    @apply rounded-2xl border border-white/10 bg-[#11122e]/80 bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-7 backdrop-blur-md transition hover:-translate-y-1 hover:border-pink/50;
   }
   .kicker {
     @apply text-xs font-semibold uppercase tracking-[0.2em] text-pink;
@@ -172,6 +168,102 @@
 
 /* Admin glass panels */
 .glass {
-  @apply rounded-2xl border border-white/10 bg-white/[0.045] backdrop-blur-xl;
+  @apply rounded-2xl border border-white/10 bg-[#11122e]/60 backdrop-blur-xl;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 20px 50px rgb(0 0 0 / 0.35);
+}
+
+
+/* ---------- Animated site background ---------- */
+.aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.55;
+  will-change: transform;
+}
+.aurora-1 {
+  width: 46vmax;
+  height: 46vmax;
+  left: -12vmax;
+  top: -14vmax;
+  background: radial-gradient(circle, #d43fd9 0%, transparent 65%);
+  animation: aurora-a 26s ease-in-out infinite alternate;
+}
+.aurora-2 {
+  width: 40vmax;
+  height: 40vmax;
+  right: -12vmax;
+  top: 8vmax;
+  background: radial-gradient(circle, #ff8a3d 0%, transparent 65%);
+  opacity: 0.38;
+  animation: aurora-b 32s ease-in-out infinite alternate;
+}
+.aurora-3 {
+  width: 50vmax;
+  height: 50vmax;
+  left: 20vmax;
+  bottom: -30vmax;
+  background: radial-gradient(circle, #3b3bff 0%, transparent 65%);
+  opacity: 0.4;
+  animation: aurora-c 38s ease-in-out infinite alternate;
+}
+.aurora-4 {
+  width: 28vmax;
+  height: 28vmax;
+  left: 45%;
+  top: 30%;
+  background: radial-gradient(circle, #ff4f86 0%, transparent 65%);
+  opacity: 0.25;
+  animation: aurora-a 30s ease-in-out -8s infinite alternate-reverse;
+}
+@keyframes aurora-a {
+  to {
+    transform: translate(18vw, 12vh) scale(1.15);
+  }
+}
+@keyframes aurora-b {
+  to {
+    transform: translate(-16vw, 18vh) scale(0.9);
+  }
+}
+@keyframes aurora-c {
+  to {
+    transform: translate(-12vw, -14vh) scale(1.2);
+  }
+}
+
+/* Synthwave-style grid floor in perspective, scrolling towards the viewer. */
+.grid-floor-wrap {
+  position: absolute;
+  inset: auto -50% -6% -50%;
+  height: 40%;
+  perspective: 420px;
+  perspective-origin: 50% 0%;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 35%, #000 100%);
+}
+.grid-floor {
+  position: absolute;
+  inset: 0 0 -100% 0;
+  transform: rotateX(68deg);
+  transform-origin: top center;
+  background-image:
+    linear-gradient(rgb(255 79 134 / 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(212 63 217 / 0.18) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: grid-move 4s linear infinite;
+}
+@keyframes grid-move {
+  to {
+    background-position: 0 64px;
+  }
+}
+
+.grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* Hexagon pattern (from the Fikron Group banner) for page headers. */
+.hex-pattern {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'><path d='M28 66 0 50V18L28 2l28 16v32zm0 32L0 82' fill='none' stroke='%23ffffff' stroke-opacity='0.09' stroke-width='1.2'/></svg>");
+  background-size: 56px 98px;
 }
