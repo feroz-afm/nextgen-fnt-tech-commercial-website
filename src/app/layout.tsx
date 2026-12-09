@@ -32,6 +32,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="min-h-screen font-sans">
+        {/* Organisation details for search engines, linking our social pages. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: site.name,
+              slogan: site.tagline,
+              url: site.url,
+              logo: `${site.url}/images/logo.png`,
+              parentOrganization: { "@type": "Organization", name: "Fikron Group" },
+              sameAs: [site.social.facebook],
+            }),
+          }}
+        />
         <AnimatedBackground />
         <CartProvider>
           <SiteHeader />
