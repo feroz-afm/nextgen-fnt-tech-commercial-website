@@ -2,6 +2,8 @@
 
 Page: `/configure`. Code: `src/components/configurator/configurator.tsx` and `src/app/configure/page.tsx`.
 
+![3D configurator](images/configurator.jpg)
+
 ## What the customer does
 
 1. **Choose a robot**: NX-1 Rover, Vision Scout or Line Racer.
@@ -11,6 +13,10 @@ Page: `/configure`. Code: `src/components/configurator/configurator.tsx` and `sr
 5. **Add to cart** or **Buy now** (goes straight to checkout).
 6. **Share this configuration** copies a link like
    `/configure?model=nx-1&color=magenta&addons=arm,camera`.
+
+On phones the 3D view sits on top and the total with the Buy button stays pinned to the bottom of the screen.
+
+<img src="images/mobile-configurator.jpg" alt="Configurator on a phone" width="260">
 
 ## Prices
 
