@@ -17,6 +17,7 @@ const forSchools = [
   { title: "Teacher training", text: "Train your teachers to run robotics and coding classes on their own." },
 ];
 
+/** Academy: courses from `lib/content.ts`, plus workshops and lab setup for schools. */
 export default function AcademyPage() {
   return (
     <>
