@@ -36,3 +36,16 @@ Everything you need to run, edit and grow the NextGen FNT Tech website.
 | [Testing](testing.md) | Checks to run before each release |
 | [Troubleshooting](troubleshooting.md) | Common problems and fixes |
 | [Roadmap](roadmap.md) | What comes next |
+
+## Screenshots
+
+| | |
+| --- | --- |
+| ![3D hero](images/home-hero.jpg) | ![Exploded view](images/exploded-view.jpg) |
+| Home page: robot built piece by piece | Scroll exploded view |
+| ![Configurator](images/configurator.jpg) | ![Product page](images/product-page.jpg) |
+| 3D configurator with add-ons and live price | Product page with 3D viewer |
+| ![Solutions](images/solutions.jpg) | ![Academy](images/academy.jpg) |
+| Solutions by industry | Academy courses |
+| ![Admin dashboard](images/admin-dashboard.jpg) | ![Orders board](images/orders-board.jpg) |
+| Admin dashboard | Drag-and-drop orders board |
