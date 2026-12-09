@@ -1,5 +1,7 @@
 # db
 
+Full guide with the entity diagram: [docs/database.md](../../docs/database.md).
+
 Database layer, using Drizzle ORM with PostgreSQL.
 
 - `schema.ts`: tables and types
