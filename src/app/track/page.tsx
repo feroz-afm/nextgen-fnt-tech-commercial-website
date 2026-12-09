@@ -7,6 +7,7 @@ import { trackSchema } from "@/lib/validation";
 export const metadata: Metadata = { title: "Track your order" };
 export const dynamic = "force-dynamic";
 
+/** Order tracking: shows an order only when both the code and the phone number match. */
 export default async function TrackPage({
   searchParams,
 }: {
