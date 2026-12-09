@@ -1,23 +1,27 @@
-import Image from "next/image";
 import Link from "next/link";
-import { listProducts } from "@/lib/data";
+import { listProducts, listProjects } from "@/lib/data";
+import { CardSlider } from "@/components/card-slider/card-slider";
 import { formatPrice } from "@/lib/format";
 import { focusAreas } from "@/lib/focus-areas";
+import { RobotShowcase } from "@/components/showcase/robot-showcase";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const products = (await listProducts()).filter((p) => !p.comingSoon).slice(0, 3);
+  const [allProducts, projects] = await Promise.all([listProducts(), listProjects()]);
+  const products = allProducts.filter((p) => !p.comingSoon).slice(0, 3);
 
   return (
     <>
-      <section className="container-x pt-24 pb-16 text-center">
+      <RobotShowcase />
+
+      <section className="container-x pt-24 pb-8 text-center">
         <span className="inline-block rounded-full border border-white/10 px-4 py-2 text-xs uppercase tracking-[0.2em] text-mute">
           Ideas Into Innovation
         </span>
-        <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">
+        <h2 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
           Turning ideas into <span className="text-gradient">practical technology</span>
-        </h1>
+        </h2>
         <p className="mx-auto mt-6 max-w-2xl text-lg text-mute">
           NextGen FNT Tech explores technology, develops new ideas, and builds real solutions in AI, computer vision,
           robotics and software.
@@ -26,14 +30,6 @@ export default async function HomePage() {
           <Link href="/products" className="btn btn-primary">Shop products</Link>
           <Link href="/services" className="btn btn-ghost">Explore services</Link>
         </div>
-        <Image
-          src="/images/fikron-banner.png"
-          alt="Fikron Group banner with NextGen FNT Tech"
-          width={960}
-          height={421}
-          priority
-          className="mx-auto mt-16 rounded-3xl border border-white/10 shadow-[0_30px_80px_rgb(0_0_0/0.45)]"
-        />
       </section>
 
       <section className="container-x py-20 text-center">
@@ -69,6 +65,17 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      <CardSlider
+        items={projects.map((p) => ({
+          id: p.id,
+          title: p.title,
+          category: p.category,
+          description: p.description,
+          image: p.image,
+          href: p.videoUrl,
+        }))}
+      />
 
       <section className="container-x py-20">
         <div className="text-center">
