@@ -9,6 +9,7 @@ import { formatPrice } from "@/lib/format";
 export const metadata: Metadata = { title: "Compare robots", description: "Compare NextGen robots side by side." };
 export const dynamic = "force-dynamic";
 
+/** Compare robots side by side: prices from the database, rows from `lib/content.ts`. */
 export default async function ComparePage() {
   const products = await listProducts();
   const rows = Object.keys(compareDetails[showcaseModels[0].id]);
