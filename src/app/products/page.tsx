@@ -7,6 +7,10 @@ import { formatPrice } from "@/lib/format";
 export const metadata: Metadata = { title: "Products" };
 export const dynamic = "force-dynamic";
 
+/**
+ * Product catalog. `?q=` searches name and summary, `?category=` filters.
+ * Data comes from the database, or sample products when there is none.
+ */
 export default async function ProductsPage({
   searchParams,
 }: {
