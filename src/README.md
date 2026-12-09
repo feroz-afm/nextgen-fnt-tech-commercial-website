@@ -26,6 +26,12 @@ Every admin server action calls `adminDb()`, which checks the session first, bec
 
 Shared UI: header, footer, mobile menu, page hero, field errors, order details, and the cart (`cart/`): provider, header link, add-to-cart button, and clear-after-order.
 
+Showcase and slider:
+
+- `components/showcase/`: the 3D hero. `showcase-data.ts` (robot names, specs, colours), `robot-models.ts` (robots built from three.js shapes), `showcase-engine.ts` (scene, ring, lights, assembly animation), `robot-showcase.tsx` (the React section with arrows, swatches and progress)
+- `components/card-slider/`: the card-opening slider and the line-art backdrops used when a project has no photo
+- `components/admin/`: admin sidebar and the dashboard charts
+
 ## lib/
 
 - `data.ts`: read queries for products, projects and posts (falls back to sample data without a database)

@@ -4,10 +4,20 @@ Open `/admin` and sign in with the `ADMIN_PASSWORD` set on the server. After 5 w
 
 ## Orders
 
-- New orders arrive with the status **Order received**.
-- Call the customer to confirm, then change the status to **Confirmed**, and later **Processing**, **Shipped** and **Delivered**.
+The orders page is a board with five columns:
+
+| Column | Status | What to do |
+| --- | --- | --- |
+| New | pending | Call the customer to confirm |
+| To pack | confirmed | Pack the items |
+| Packed | processing | Hand over to the courier |
+| Shipped | shipped | Wait for delivery |
+| Delivered | delivered | Cash collected |
+
+- Drag a card to another column, or change it from the menu on the card (works on phones too).
+- Click **Details** on a card to see the address, email and notes.
+- Cancelled orders are listed under the board, with a button to restore them.
 - Customers see the status at `/track` with their order code and phone number.
-- Use the filter buttons to see orders by status.
 
 Payment is cash on delivery, so collect the total when the order is delivered.
 

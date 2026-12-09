@@ -2,11 +2,13 @@
 
 Full-stack company website for **NextGen FNT Tech**, a Fikron Group company. *Ideas Into Innovation.*
 
-Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **PostgreSQL** and **Drizzle ORM**.
+Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **three.js**, **PostgreSQL** and **Drizzle ORM**.
 
 ## Features
 
 **Public site**
+- 3D "built piece by piece" hero: a robot assembles part by part on a glowing ring (three.js). Switch robots with the arrows, change the colour, drag to rotate
+- Animated card slider for projects: the next card grows into the full background
 - Home, About and Services pages, with the animated 60-second commercial
 - Product catalog with search and category filters, and a page for each product
 - Cart saved in the browser, and checkout with cash on delivery
@@ -17,8 +19,9 @@ Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Postgre
 - SEO: page metadata, `sitemap.xml` and `robots.txt`
 
 **Admin panel** (`/admin`, password protected)
-- Dashboard: new orders, order value, unread messages, product count
-- Orders: filter by status, view details, update status (customers see it on the tracking page)
+- Login card with an animated neon border
+- Glass dashboard: sales today, last 14 days, revenue and orders chart, delivery donut, orders per day, stock watch
+- Orders board: drag cards between New → To pack → Packed → Shipped → Delivered (customers see the status on the tracking page)
 - Products: add, edit price and stock, hide, mark as coming soon, delete
 - Messages inbox, projects and blog management
 
@@ -72,6 +75,10 @@ More detail: [`src/README.md`](src/README.md), [`src/db/README.md`](src/db/READM
 - Set strong `ADMIN_PASSWORD` and `AUTH_SECRET` values
 - Set `NEXT_PUBLIC_SITE_URL` to your domain
 - Replace the "yourwebsite.com" placeholder in `public/commercial.html`
+
+## Replacing the sample 3D robots
+
+The robots in `src/components/showcase/robot-models.ts` are built in code as placeholders. Their names, specs and colours live in `src/components/showcase/showcase-data.ts`. To show a real product, export it as a `.glb` file and load it with three.js `GLTFLoader` in `showcase-engine.ts`.
 
 ## Roadmap
 
