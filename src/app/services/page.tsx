@@ -5,6 +5,7 @@ import { focusAreas } from "@/lib/focus-areas";
 
 export const metadata: Metadata = { title: "Services" };
 
+/** Services page: one card per focus area from `lib/focus-areas.ts`, with a quote call to action. */
 export default function ServicesPage() {
   return (
     <>
