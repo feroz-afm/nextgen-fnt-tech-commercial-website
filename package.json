@@ -3,6 +3,26 @@
   "version": "1.0.0",
   "private": true,
   "description": "Full-stack company website for NextGen FNT Tech, a Fikron Group company.",
+  "homepage": "https://github.com/feroz-afm/nextgen-fnt-tech-commercial-website#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/feroz-afm/nextgen-fnt-tech-commercial-website.git"
+  },
+  "author": "NextGen FNT Tech (A Fikron Group company)",
+  "keywords": [
+    "nextjs",
+    "robotics",
+    "ecommerce",
+    "threejs",
+    "3d-configurator",
+    "tailwindcss",
+    "postgresql",
+    "drizzle",
+    "bangladesh"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
