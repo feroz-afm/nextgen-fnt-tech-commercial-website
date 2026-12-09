@@ -9,6 +9,10 @@ export const metadata: Metadata = {
 };
 export const dynamic = "force-dynamic";
 
+/**
+ * 3D configurator page. Loads the products linked to each robot so the
+ * configurator can show real base prices and stock.
+ */
 export default async function ConfigurePage() {
   const products = await listProducts();
   const bySlug: Record<string, ConfigProduct | undefined> = {};
