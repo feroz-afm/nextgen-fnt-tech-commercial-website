@@ -10,6 +10,7 @@ import { placeOrder } from "./actions";
 
 const initial: FormState = { ok: false, message: "" };
 
+/** Checkout form for cash on delivery. Sends cart lines to the `placeOrder` server action. */
 export default function CheckoutPage() {
   const { items, subtotal } = useCart();
   const [state, action, pending] = useActionState(placeOrder, initial);
