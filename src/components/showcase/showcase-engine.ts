@@ -24,6 +24,26 @@ const EXPLODE = 0.5; // seconds to fly apart when switching
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 const easeIn = (t: number) => t * t * t;
 
+/** Vertical gradient used as the scene background (screen-space). */
+function skyTexture(): THREE.Texture {
+  const c = document.createElement("canvas");
+  c.width = 4;
+  c.height = 512;
+  const g = c.getContext("2d")!;
+  const grad = g.createLinearGradient(0, 0, 0, 512);
+  grad.addColorStop(0, "#04051a");
+  grad.addColorStop(0.4, "#0f1140");
+  grad.addColorStop(0.58, "#2b1554");
+  grad.addColorStop(0.66, "#3a1650");
+  grad.addColorStop(0.76, "#161241");
+  grad.addColorStop(1, "#0a0b22");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 4, 512);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
 /** A soft glowing halo texture for under the ring. */
 function haloTexture(): THREE.Texture {
   const c = document.createElement("canvas");
@@ -92,9 +112,11 @@ export class ShowcaseEngine {
     r.domElement.style.display = "block";
     container.appendChild(r.domElement);
 
-    const bg = new THREE.Color("#0a0b1f");
-    this.scene.background = bg;
-    this.scene.fog = new THREE.Fog(bg, 7, 17);
+    // Sky: deep navy at the top, a purple-pink glow at the horizon.
+    const sky = skyTexture();
+    this.scene.background = sky;
+    this.scene.fog = new THREE.Fog(new THREE.Color("#161241"), 7, 17);
+    this.disposables.push(sky);
 
     const pmrem = new THREE.PMREMGenerator(r);
     const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -134,6 +156,16 @@ export class ShowcaseEngine {
     const floor = new THREE.Mesh(floorGeo, floorMat);
     floor.receiveShadow = true;
     this.scene.add(floor);
+
+    // Glowing grid on the floor, fading into the fog.
+    const grid = new THREE.GridHelper(40, 80, 0xff4f86, 0xd43fd9);
+    const gridMat = grid.material as THREE.LineBasicMaterial;
+    gridMat.transparent = true;
+    gridMat.opacity = 0.16;
+    gridMat.depthWrite = false;
+    grid.position.y = 0.003;
+    this.scene.add(grid);
+    this.disposables.push(grid.geometry, gridMat);
 
     const ringGeo = new THREE.TorusGeometry(2.0, 0.028, 16, 180).rotateX(Math.PI / 2);
     this.ringMat = new THREE.MeshBasicMaterial({ toneMapped: false });
