@@ -13,6 +13,7 @@ const steps = [
   { n: "3", title: "Deliver", text: "We finish, support and improve the solution after launch." },
 ];
 
+/** About page: company intro, vision, how we work and a Facebook follow button. */
 export default function AboutPage() {
   return (
     <>
