@@ -4,6 +4,9 @@ import { CardSlider } from "@/components/card-slider/card-slider";
 import { formatPrice } from "@/lib/format";
 import { focusAreas } from "@/lib/focus-areas";
 import { RobotShowcase } from "@/components/showcase/robot-showcase";
+import { ExplodedView } from "@/components/showcase/exploded-view";
+import { Reveal } from "@/components/reveal";
+import { courses, solutions } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
 
@@ -46,6 +49,8 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <ExplodedView />
+
       <section className="container-x py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -62,6 +67,25 @@ export default async function HomePage() {
               <p className="mt-2 text-sm text-mute">{p.summary}</p>
               <p className="mt-4 font-semibold">{formatPrice(p.price)}</p>
             </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="container-x py-20">
+        <div className="text-center">
+          <span className="kicker">Solutions</span>
+          <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Built for your field</h2>
+        </div>
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {solutions.map((s, i) => (
+            <Reveal key={s.slug} delay={i * 90}>
+              <Link href={`/solutions#${s.slug}`} className="card block h-full">
+                <span className="text-gradient text-2xl font-extrabold">0{i + 1}</span>
+                <h3 className="mt-3 text-lg font-bold">{s.title}</h3>
+                <p className="mt-2 text-sm text-mute">{s.summary}</p>
+                <span className="mt-4 inline-block text-sm text-pink">Explore →</span>
+              </Link>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -85,6 +109,27 @@ export default async function HomePage() {
         <div className="mx-auto mt-10 aspect-video max-w-4xl overflow-hidden rounded-3xl border border-white/10">
           <iframe src="/commercial.html" title="NextGen FNT Tech commercial" className="h-full w-full" loading="lazy" />
         </div>
+      </section>
+
+      <section className="container-x py-20">
+        <Reveal>
+          <div className="grid items-center gap-10 rounded-[28px] border border-white/10 bg-white/[0.03] p-8 sm:p-12 lg:grid-cols-[1fr_1.2fr]">
+            <div>
+              <span className="kicker">NextGen Academy</span>
+              <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Learn robotics by building</h2>
+              <p className="mt-3 text-mute">Courses for students, makers and professionals, plus workshops and lab setup for schools.</p>
+              <Link href="/academy" className="btn btn-primary mt-6">See courses</Link>
+            </div>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {courses.map((c) => (
+                <li key={c.slug} className="rounded-2xl border border-white/10 bg-deep/60 p-4">
+                  <span className="text-xs text-mute">{c.level} · {c.duration}</span>
+                  <p className="mt-1 font-semibold">{c.title}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
       </section>
 
       <section className="container-x py-20">
