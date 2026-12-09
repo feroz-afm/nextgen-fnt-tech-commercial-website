@@ -66,7 +66,7 @@ function wheel(m: Mats, radius: number, width: number): THREE.Group {
 }
 
 /** Builds one of the sample robots. The robot faces +Z and sits on y = 0. */
-export function buildModel(kind: ModelKind, color: string): BuiltModel {
+export function buildModel(kind: ModelKind, color: string, extras: string[] = []): BuiltModel {
   const m = makeMaterials(color);
   const group = new THREE.Group();
   const parts: Part[] = [];
@@ -178,6 +178,54 @@ export function buildModel(kind: ModelKind, color: string): BuiltModel {
     for (const x of [-0.3, 0.3]) spoiler.add(mesh(new THREE.BoxGeometry(0.03, 0.18, 0.08), m.frame, x, 0.09, 0));
     add("Spoiler", spoiler, v(0, 0.23, -0.82), v(0, 1, -1));
     add("Status LED", mesh(new THREE.SphereGeometry(0.04, 16, 16), m.accent), v(0.3, 0.38, 0.45), v(1, 1, 1));
+  }
+
+  // Optional add-on parts, placed on each robot's top deck.
+  const anchors: Record<ModelKind, Record<"arm" | "battery" | "camera" | "lidar", THREE.Vector3>> = {
+    rover: { arm: v(0, 0.94, -0.72), battery: v(0, 0.4, -1.08), camera: v(0, 0.94, 0.66), lidar: v(0, 1.22, 0.25) },
+    scout: { arm: v(0.12, 0.74, -0.42), battery: v(0, 0.36, -1.2), camera: v(0, 1.42, 0.55), lidar: v(-0.24, 0.74, 0.02) },
+    racer: { arm: v(0, 0.48, -0.45), battery: v(0, 0.36, 0.34), camera: v(0, 0.36, 0.72), lidar: v(0, 0.48, -0.45) },
+  };
+  const at = anchors[kind];
+
+  if (extras.includes("arm")) {
+    const s = kind === "racer" ? 0.7 : 1;
+    const armG = new THREE.Group();
+    armG.add(mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.08, 28), m.frame, 0, 0.04, 0));
+    armG.add(mesh(new THREE.SphereGeometry(0.08, 20, 20), m.accent, 0, 0.12, 0));
+    const upper = mesh(new RoundedBoxGeometry(0.08, 0.42, 0.08, 2, 0.03), m.body, 0, 0.32, 0.06);
+    upper.rotation.x = 0.3;
+    armG.add(upper);
+    armG.add(mesh(new THREE.SphereGeometry(0.065, 20, 20), m.accent, 0, 0.52, 0.12));
+    const fore = mesh(new RoundedBoxGeometry(0.07, 0.36, 0.07, 2, 0.03), m.body, 0, 0.6, 0.27);
+    fore.rotation.x = 1.15;
+    armG.add(fore);
+    for (const x of [-0.035, 0.035]) armG.add(mesh(new THREE.BoxGeometry(0.02, 0.1, 0.03), m.metal, x, 0.66, 0.45));
+    armG.scale.setScalar(s);
+    add("Robotic arm", armG, at.arm, v(0, 1, -1));
+  }
+  if (extras.includes("battery")) {
+    const pack = new THREE.Group();
+    pack.add(mesh(new RoundedBoxGeometry(kind === "racer" ? 0.4 : 0.62, 0.16, 0.2, 2, 0.04), m.chip));
+    pack.add(mesh(new THREE.BoxGeometry(kind === "racer" ? 0.3 : 0.48, 0.03, 0.21), m.accent, 0, 0.05, 0));
+    add("Extra battery", pack, at.battery, v(0, 0.3, -1));
+  }
+  if (extras.includes("camera") && kind !== "scout") {
+    const cam = new THREE.Group();
+    cam.add(mesh(new RoundedBoxGeometry(0.26, 0.12, 0.14, 2, 0.04), m.frame, 0, 0.06, 0));
+    cam.add(mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.04, 20).rotateX(Math.PI / 2), m.glass, 0, 0.06, 0.08));
+    cam.add(mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.045, 16).rotateX(Math.PI / 2), m.sensor, 0, 0.06, 0.085));
+    add("AI camera", cam, at.camera, v(0, 1, 1));
+  }
+  if (extras.includes("lidar")) {
+    const lid = new THREE.Group();
+    lid.add(mesh(new THREE.CylinderGeometry(0.13, 0.15, 0.08, 32), m.frame, 0, 0.04, 0));
+    const head = new THREE.Group();
+    head.add(mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.1, 32), m.metal, 0, 0.13, 0));
+    head.add(mesh(new THREE.BoxGeometry(0.05, 0.04, 0.02), m.sensor, 0, 0.13, 0.11));
+    lid.add(head);
+    add("LiDAR scanner", lid, at.lidar, v(0, 1, 0));
+    spinners.push({ object: head, axis: "y", speed: 3 });
   }
 
   const lights = [m.head, m.accent, m.sensor];
