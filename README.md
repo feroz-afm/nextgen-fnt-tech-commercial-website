@@ -69,38 +69,25 @@ Without `DATABASE_URL`, the public pages still work and show the sample content,
 | `npm run db:generate` | Generate SQL migration files |
 | `npm run db:seed` | Insert sample content |
 
-## Project structure
+## Documentation
 
-```
-.
-├── .github/workflows/   CI: typecheck and build on every push
-├── docs/                Deployment and admin guides
-├── legacy/              Original static HTML prototype (kept for reference)
-├── public/              Images and the animated commercial (commercial.html)
-└── src/
-    ├── app/             Pages and server actions (App Router)
-    │   └── admin/       Admin login and panel
-    ├── components/      Header, footer, cart and shared UI
-    ├── db/              Database schema, client and seed script
-    └── lib/             Data access, auth, validation and helpers
-```
+| Topic | Guide |
+| --- | --- |
+| Run it locally | [Getting started](docs/getting-started.md) · [Environment variables](docs/environment-variables.md) |
+| Put it online | [Deployment](docs/deployment.md) |
+| Run the business | [Admin guide](docs/admin-guide.md) · [Content editing](docs/content-editing.md) |
+| Understand the code | [Architecture](docs/architecture.md) · [Project structure](docs/project-structure.md) · [Database](docs/database.md) · [Ordering flow](docs/ordering-flow.md) |
+| 3D | [3D showcase](docs/3d-showcase.md) · [Configurator](docs/configurator.md) · [Animated background](docs/animated-background.md) |
+| Quality | [Design system](docs/design-system.md) · [Brand](docs/brand.md) · [SEO](docs/seo.md) · [Security](docs/security.md) · [Performance & accessibility](docs/performance-accessibility.md) · [Testing](docs/testing.md) · [Troubleshooting](docs/troubleshooting.md) |
 
-More detail: [`src/README.md`](src/README.md), [`src/db/README.md`](src/db/README.md), [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md), [`docs/ADMIN-GUIDE.md`](docs/ADMIN-GUIDE.md).
+Full index: [docs/README.md](docs/README.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). Changes: [CHANGELOG.md](CHANGELOG.md).
 
 ## Before launch
 
-- Replace the sample products, projects and contact details with real ones
+- Replace the sample products, robot specs, add-on prices, courses and contact details ([content editing](docs/content-editing.md))
 - Set strong `ADMIN_PASSWORD` and `AUTH_SECRET` values
-- Set `NEXT_PUBLIC_SITE_URL` to your domain
-- Replace the "yourwebsite.com" placeholder in `public/commercial.html`
-
-## Replacing the sample 3D robots
-
-The robots in `src/components/showcase/robot-models.ts` are built in code as placeholders. Their names, specs, colours and **add-on prices** live in `src/components/showcase/showcase-data.ts` (the server uses these prices at checkout). Comparison rows, solutions and courses live in `src/lib/content.ts`. To show a real product, export it as a `.glb` file and load it with three.js `GLTFLoader` in `showcase-engine.ts`.
+- Set `NEXT_PUBLIC_SITE_URL` to your domain and submit the sitemap ([SEO](docs/seo.md))
 
 ## Roadmap
 
-- Online payment (SSLCommerz, bKash or Nagad) alongside cash on delivery
-- Order notifications by email and SMS
-- Image uploads for products and projects
-- Bangla language version
+Online payment (bKash, Nagad, SSLCommerz), SMS/email notifications, image uploads, real 3D models and a Bangla version. Details: [docs/roadmap.md](docs/roadmap.md).
