@@ -7,7 +7,7 @@ import { sendMessage } from "./actions";
 
 const initial: FormState = { ok: false, message: "" };
 
-export function ContactForm({ defaultType, product }: { defaultType: string; product?: string }) {
+export function ContactForm({ defaultType, product, topic }: { defaultType: string; product?: string; topic?: string }) {
   const [state, action, pending] = useActionState(sendMessage, initial);
   const errors = state.fieldErrors ?? {};
 
@@ -40,6 +40,9 @@ export function ContactForm({ defaultType, product }: { defaultType: string; pro
           <select name="type" defaultValue={defaultType}>
             <option value="general">Ask a general question</option>
             <option value="quote">Request a quote</option>
+            <option value="demo">Request a demo</option>
+            <option value="course">Enrol in a course</option>
+            <option value="lab">Set up a lab or workshop</option>
             <option value="partnership">Discuss a partnership</option>
           </select>
         </label>
@@ -50,7 +53,7 @@ export function ContactForm({ defaultType, product }: { defaultType: string; pro
           name="message"
           rows={6}
           required
-          defaultValue={product ? `I'm interested in: ${product}\n\n` : ""}
+          defaultValue={topic ? `About: ${topic}\n\n` : product ? `I'm interested in: ${product}\n\n` : ""}
           placeholder="Tell us about your idea or question"
         />
         <FieldError errors={errors.message} />

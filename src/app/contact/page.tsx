@@ -8,10 +8,11 @@ export const metadata: Metadata = { title: "Contact & quote" };
 export default async function ContactPage({
   searchParams,
 }: {
-  searchParams: Promise<{ type?: string; product?: string }>;
+  searchParams: Promise<{ type?: string; product?: string; topic?: string }>;
 }) {
-  const { type, product } = await searchParams;
-  const defaultType = type === "quote" || type === "partnership" ? type : "general";
+  const { type, product, topic } = await searchParams;
+  const types = ["quote", "partnership", "demo", "course", "lab"];
+  const defaultType = type && types.includes(type) ? type : "general";
   const whatsapp = site.contact.whatsapp.replace(/[^0-9]/g, "");
 
   return (
@@ -22,7 +23,7 @@ export default async function ContactPage({
         lead="Send us a message, or request a quote for a custom project."
       />
       <section className="container-x grid items-start gap-10 py-8 md:grid-cols-[1fr_320px]">
-        <ContactForm defaultType={defaultType} product={product} />
+        <ContactForm defaultType={defaultType} product={product} topic={topic?.slice(0, 120)} />
         <div className="grid gap-4">
           <div className="card">
             <h3 className="font-bold">Email</h3>
