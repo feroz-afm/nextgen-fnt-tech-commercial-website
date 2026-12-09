@@ -1,0 +1,5 @@
+# Normalise line endings and mark binary files
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.mp4 binary
