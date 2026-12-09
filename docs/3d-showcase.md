@@ -11,12 +11,16 @@ The 3D scenes use [three.js](https://threejs.org). All code is in `src/component
 | `exploded-view.tsx` | Scroll section that opens the robot into layers |
 | `product-viewer.tsx` | Square viewer on product pages |
 
+![Home page 3D hero](images/home-hero.jpg)
+
 ## Where the 3D appears
 
 - **Home hero:** the robot assembles part by part on the ring; arrows switch robots, swatches change colour, drag to rotate.
 - **Exploded view:** a tall section on the home page. Scrolling spreads the NX-1 into stacked layers and highlights each part.
 - **Configurator:** `/configure` (see [configurator.md](configurator.md)).
 - **Product pages:** robot products show a 3D viewer with colour preview.
+
+![Scroll exploded view](images/exploded-view.jpg)
 
 ## How assembly works
 
