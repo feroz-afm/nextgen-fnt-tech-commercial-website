@@ -1,0 +1,38 @@
+# Documentation
+
+Everything you need to run, edit and grow the NextGen FNT Tech website.
+
+## Start here
+
+| Guide | For |
+| --- | --- |
+| [Getting started](getting-started.md) | Run the site on your computer |
+| [Environment variables](environment-variables.md) | Every setting in `.env` |
+| [Deployment](deployment.md) | Put the site online |
+| [Admin guide](admin-guide.md) | Daily use of the admin panel |
+| [Content editing](content-editing.md) | Change text, products, courses and prices |
+
+## How it works
+
+| Guide | Topic |
+| --- | --- |
+| [Architecture](architecture.md) | How the pieces fit together |
+| [Project structure](project-structure.md) | Where every file lives |
+| [Database](database.md) | Tables and how to change them |
+| [Ordering flow](ordering-flow.md) | Cart → checkout → admin → tracking |
+| [3D showcase](3d-showcase.md) | The three.js robots and scenes |
+| [Configurator](configurator.md) | Add-ons, prices and the share link |
+| [Animated background](animated-background.md) | Aurora, grid floor and node network |
+
+## Quality
+
+| Guide | Topic |
+| --- | --- |
+| [Design system](design-system.md) | Colours, fonts and shared classes |
+| [Brand](brand.md) | Logo, tagline and social pages |
+| [SEO](seo.md) | Metadata, sitemap and structured data |
+| [Security](security.md) | Login, pricing and form protection |
+| [Performance & accessibility](performance-accessibility.md) | Fast and usable for everyone |
+| [Testing](testing.md) | Checks to run before each release |
+| [Troubleshooting](troubleshooting.md) | Common problems and fixes |
+| [Roadmap](roadmap.md) | What comes next |
