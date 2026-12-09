@@ -10,7 +10,7 @@ Use any PostgreSQL host, for example Neon, Supabase or Railway (all have free ti
 
 **Vercel (simplest)**
 1. Import the GitHub repository in Vercel.
-2. Add the environment variables from `.env.example`: `DATABASE_URL`, `ADMIN_PASSWORD`, `AUTH_SECRET`, `NEXT_PUBLIC_SITE_URL` and the contact values.
+2. Add the environment variables from `.env.example`: `DATABASE_URL`, `ADMIN_PASSWORD`, `AUTH_SECRET`, `NEXT_PUBLIC_SITE_URL` and the contact values. Each one is explained in [environment-variables.md](environment-variables.md).
 3. Deploy.
 
 **Your own server (VPS)**
@@ -38,4 +38,6 @@ Add the domain in your host's settings, then set `NEXT_PUBLIC_SITE_URL` to it an
 - [ ] Strong `ADMIN_PASSWORD` and a random `AUTH_SECRET` (`openssl rand -base64 32`)
 - [ ] Real products, projects and contact details
 - [ ] Database backups enabled at your host
-- [ ] Test an order end to end: cart → checkout → admin → tracking
+- [ ] Test an order end to end: cart → checkout → admin → tracking (full list in [testing.md](testing.md))
+- [ ] Add the website link to the [Facebook page](https://www.facebook.com/profile.php?id=61597350741435) "About" section
+- [ ] Submit the sitemap in Google Search Console (see [seo.md](seo.md))
