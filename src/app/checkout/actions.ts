@@ -4,6 +4,7 @@ import { randomBytes } from "node:crypto";
 import { eq, inArray, sql } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { getDb, hasDatabase, schema } from "@/db";
+import { addonsTotal, modelForProduct } from "@/components/showcase/showcase-data";
 import { checkoutSchema, fieldErrors, type FormState } from "@/lib/validation";
 
 function orderCode(): string {
@@ -45,19 +46,41 @@ export async function placeOrder(_prev: FormState, formData: FormData): Promise<
   const rows = await db.select().from(schema.products).where(inArray(schema.products.id, ids));
   const byId = new Map(rows.map((r) => [r.id, r]));
 
-  const lines: { product: (typeof rows)[number]; qty: number }[] = [];
+  type Line = { product: (typeof rows)[number]; qty: number; unit: number | null; name: string };
+  const lines: Line[] = [];
+  const qtyByProduct = new Map<number, number>();
   for (const item of data.items) {
     const product = byId.get(item.productId);
     if (!product || !product.active || product.comingSoon) {
       return { ok: false, message: "One of the products in your cart is no longer available. Please update your cart." };
     }
-    if (product.price !== null && product.stock < item.qty) {
+
+    // Configured robots: check the colour and add-ons, and price them on the server.
+    let unit = product.price;
+    let name = product.name;
+    if (item.color || item.addons?.length) {
+      const model = modelForProduct(product.slug);
+      const color = model?.colors.find((c) => c.hex.toLowerCase() === item.color?.toLowerCase());
+      const addons = item.addons ?? [];
+      if (!model || product.price === null || (item.color && !color) || addons.some((id) => !model.addons.some((a) => a.id === id))) {
+        return { ok: false, message: `The options for "${product.name}" are no longer available. Please configure it again.` };
+      }
+      unit = product.price + addonsTotal(model, addons);
+      const labels = model.addons.filter((a) => addons.includes(a.id)).map((a) => a.label);
+      name = [product.name, color?.name, ...labels].filter(Boolean).join(" · ").slice(0, 200);
+    }
+
+    qtyByProduct.set(product.id, (qtyByProduct.get(product.id) ?? 0) + item.qty);
+    lines.push({ product, qty: item.qty, unit, name });
+  }
+  for (const [id, qty] of qtyByProduct) {
+    const product = byId.get(id)!;
+    if (product.price !== null && product.stock < qty) {
       return { ok: false, message: `Only ${product.stock} of "${product.name}" left in stock.` };
     }
-    lines.push({ product, qty: item.qty });
   }
 
-  const total = lines.reduce((sum, l) => sum + (l.product.price ?? 0) * l.qty, 0);
+  const total = lines.reduce((sum, l) => sum + (l.unit ?? 0) * l.qty, 0);
   const code = orderCode();
 
   await db.transaction(async (tx) => {
@@ -80,18 +103,18 @@ export async function placeOrder(_prev: FormState, formData: FormData): Promise<
       lines.map((l) => ({
         orderId: order.id,
         productId: l.product.id,
-        name: l.product.name,
-        price: l.product.price,
+        name: l.name,
+        price: l.unit,
         qty: l.qty,
       })),
     );
 
-    for (const l of lines) {
-      if (l.product.price === null) continue;
+    for (const [id, qty] of qtyByProduct) {
+      if (byId.get(id)!.price === null) continue;
       await tx
         .update(schema.products)
-        .set({ stock: sql`${schema.products.stock} - ${l.qty}` })
-        .where(eq(schema.products.id, l.product.id));
+        .set({ stock: sql`${schema.products.stock} - ${qty}` })
+        .where(eq(schema.products.id, id));
     }
   });
 

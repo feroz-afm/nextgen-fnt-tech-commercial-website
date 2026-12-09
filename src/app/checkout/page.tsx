@@ -34,7 +34,7 @@ export default function CheckoutPage() {
           <input
             type="hidden"
             name="items"
-            value={JSON.stringify(items.map((i) => ({ productId: i.productId, qty: i.qty })))}
+            value={JSON.stringify(items.map((i) => ({ productId: i.productId, qty: i.qty, color: i.color, addons: i.addons })))}
           />
           <div className="grid gap-5 sm:grid-cols-2">
             <label>
@@ -82,8 +82,11 @@ export default function CheckoutPage() {
           <h2 className="font-semibold">Order summary</h2>
           <ul className="mt-4 grid gap-3 text-sm">
             {items.map((i) => (
-              <li key={i.productId} className="flex justify-between gap-4 text-mute">
-                <span>{i.name} × {i.qty}</span>
+              <li key={i.key} className="flex justify-between gap-4 text-mute">
+                <span>
+                  {i.name} × {i.qty}
+                  {i.detail && <span className="block text-xs">{i.detail}</span>}
+                </span>
                 <span className="text-white">{formatPrice((i.price ?? 0) * i.qty)}</span>
               </li>
             ))}
