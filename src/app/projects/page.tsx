@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CardSlider } from "@/components/card-slider/card-slider";
 import { PageHero } from "@/components/page-hero";
 import { listProjects } from "@/lib/data";
 
@@ -18,8 +19,19 @@ export default async function ProjectsPage() {
 
   return (
     <>
-      <PageHero
+      <CardSlider
         kicker="Projects"
+        items={projects.map((p) => ({
+          id: p.id,
+          title: p.title,
+          category: p.category,
+          description: p.description,
+          image: p.image,
+          href: p.videoUrl,
+        }))}
+      />
+      <PageHero
+        kicker="All projects"
         title={<>Demos &amp; <span className="text-gradient">prototypes</span></>}
         lead="Selected demos from our robotics, AI and computer vision work."
       />
