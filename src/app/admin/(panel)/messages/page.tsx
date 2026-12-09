@@ -4,16 +4,37 @@ import { adminDb } from "@/lib/admin";
 import { formatDate } from "@/lib/format";
 import { deleteMessage, toggleRead } from "./actions";
 
-const typeLabels: Record<string, string> = { general: "Question", quote: "Quote request", partnership: "Partnership" };
+const typeLabels: Record<string, string> = {
+  general: "Question",
+  quote: "Quote request",
+  partnership: "Partnership",
+  demo: "Demo request",
+  course: "Course enrolment",
+  lab: "Lab / workshop",
+};
 
 export default async function AdminMessagesPage() {
   const db = await adminDb();
   if (!db) return null;
-  const messages = await db.select().from(schema.messages).orderBy(desc(schema.messages.createdAt)).limit(200);
+  const [messages, subscribers] = await Promise.all([
+    db.select().from(schema.messages).orderBy(desc(schema.messages.createdAt)).limit(200),
+    db.select().from(schema.subscribers).orderBy(desc(schema.subscribers.createdAt)).limit(1000),
+  ]);
 
   return (
     <div>
       <h1 className="text-3xl font-bold">Messages</h1>
+      <details className="glass mt-6 p-5">
+        <summary className="cursor-pointer text-sm font-semibold">Newsletter subscribers ({subscribers.length})</summary>
+        {subscribers.length === 0 ? (
+          <p className="mt-3 text-sm text-mute">No subscribers yet.</p>
+        ) : (
+          <>
+            <p className="mt-3 text-xs text-mute">Select and copy the list into your email tool.</p>
+            <textarea readOnly rows={4} className="mt-2 font-mono text-xs" value={subscribers.map((s) => s.email).join(", ")} />
+          </>
+        )}
+      </details>
       <div className="mt-6 grid gap-4">
         {messages.length === 0 && <p className="text-mute">No messages yet.</p>}
         {messages.map((m) => (
