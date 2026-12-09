@@ -43,31 +43,28 @@ Robotics, AI and software company website with a 3D robot showcase, 3D configura
 ### Look and feel
 Animated aurora background with a 3D grid floor and an AI node network, hex-pattern page headers, glass panels and a neon admin login. Animations stop for visitors who turn on reduced motion.
 
-## Getting started
+## Tech stack
 
-Requirements: Node.js 22+ and a PostgreSQL database.
+| Area | Technology |
+| --- | --- |
+| Framework | Next.js 16 (App Router), React 19, TypeScript |
+| Styling | Tailwind CSS 4 |
+| 3D | three.js with bloom post-processing |
+| Database | PostgreSQL + Drizzle ORM |
+| Validation & auth | Zod, signed JWT cookie (jose) |
+| CI | GitHub Actions: typecheck and build |
+
+## Quick start
 
 ```bash
 npm install
-cp .env.example .env      # then fill in DATABASE_URL, ADMIN_PASSWORD and AUTH_SECRET
-npm run db:push           # create the tables
-npm run db:seed           # add sample products, projects and a blog post
-npm run dev               # http://localhost:3000
+cp .env.example .env      # set DATABASE_URL, ADMIN_PASSWORD, AUTH_SECRET
+npm run db:push           # create tables
+npm run db:seed           # sample content
+npm run dev               # http://localhost:3000  (admin: /admin)
 ```
 
-Without `DATABASE_URL`, the public pages still work and show the sample content, but checkout, contact and the admin panel need the database.
-
-## Scripts
-
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Start the development server |
-| `npm run build` | Build for production |
-| `npm start` | Run the production build |
-| `npm run typecheck` | Check TypeScript types |
-| `npm run db:push` | Create or update database tables from the schema |
-| `npm run db:generate` | Generate SQL migration files |
-| `npm run db:seed` | Insert sample content |
+Step-by-step: [docs/getting-started.md](docs/getting-started.md).
 
 ## Documentation
 
@@ -91,3 +88,10 @@ Full index: [docs/README.md](docs/README.md). Contributing: [CONTRIBUTING.md](CO
 ## Roadmap
 
 Online payment (bKash, Nagad, SSLCommerz), SMS/email notifications, image uploads, real 3D models and a Bangla version. Details: [docs/roadmap.md](docs/roadmap.md).
+
+## Contact
+
+**NextGen FNT Tech**, a Fikron Group company · Dhaka, Bangladesh
+
+- Facebook: [facebook.com/NextGen FNT Tech](https://www.facebook.com/profile.php?id=61597350741435)
+- Orders, quotes, demos and courses: use the contact page on the website or message us on Facebook.
