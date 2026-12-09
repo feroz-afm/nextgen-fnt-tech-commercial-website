@@ -5,10 +5,17 @@ import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
-import { buildModel, type BuiltModel } from "./robot-models";
+import { buildModel, type BuiltModel, type Part } from "./robot-models";
 import type { ModelKind } from "./showcase-data";
 
 export type Progress = { label: string; step: number; total: number; done: boolean };
+
+export type EngineOptions = {
+  /** Shift the robot right (wide) or down (tall) to leave room for overlay text. */
+  offset?: boolean;
+  /** Allow drag-to-rotate. Off for scroll-driven scenes so touch scrolling works. */
+  interactive?: boolean;
+};
 
 const STAGGER = 0.32; // seconds between parts
 const DURATION = 0.75; // seconds per part
@@ -49,7 +56,13 @@ export class ShowcaseEngine {
   private ringMat: THREE.MeshBasicMaterial;
   private dust: THREE.Points;
   private model: BuiltModel | null = null;
-  private mode: "assembling" | "done" | "exploding" = "assembling";
+  private mode: "assembling" | "done" | "exploding" | "scroll" = "assembling";
+  private animParts: Part[] = [];
+  private lightsOn = false;
+  private explode = 0;
+  private explodeTargets: THREE.Vector3[] = [];
+  private baseDist = 7.3;
+  private opts: Required<EngineOptions>;
   private start = 0;
   private lastStep = -1;
   private pendingNext: (() => void) | null = null;
@@ -64,8 +77,10 @@ export class ShowcaseEngine {
 
   constructor(
     private container: HTMLElement,
-    private onProgress: (p: Progress) => void,
+    private onProgress: (p: Progress) => void = () => {},
+    opts: EngineOptions = {},
   ) {
+    this.opts = { offset: true, interactive: true, ...opts };
     this.reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const r = (this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" }));
@@ -96,6 +111,8 @@ export class ShowcaseEngine {
     controls.minPolarAngle = 0.6;
     controls.maxPolarAngle = 1.45;
     controls.autoRotateSpeed = 0.7;
+    controls.enabled = this.opts.interactive;
+    if (!this.opts.interactive) r.domElement.style.pointerEvents = "none";
 
     this.scene.add(new THREE.HemisphereLight("#b9baff", "#0d0d18", 0.7));
     const key = new THREE.DirectionalLight("#ffffff", 2.4);
@@ -161,15 +178,31 @@ export class ShowcaseEngine {
     this.loop();
   }
 
-  /** Shows a robot, flying the current one apart first if there is one. */
-  show(kind: ModelKind, color: string) {
-    const build = () => {
+  /**
+   * Shows a robot. "all" flies the current robot apart and assembles the new one;
+   * "new" swaps instantly and only flies in parts that were not there before
+   * (used when an add-on is picked in the configurator).
+   */
+  show(kind: ModelKind, color: string, extras: string[] = [], animate: "all" | "new" = "all") {
+    const build = (keep?: Set<string>) => {
+      const wasOn = this.lightsOn;
       this.model?.dispose();
       if (this.model) this.scene.remove(this.model.group);
-      this.model = buildModel(kind, color);
+      this.model = buildModel(kind, color, extras);
       this.scene.add(this.model.group);
-      this.assemble();
+      if (keep) {
+        this.animParts = this.model.parts.filter((p) => !keep.has(p.label));
+        if (wasOn) this.model.lights.forEach((l, i) => (l.emissiveIntensity = [1.4, 1.3, 1.6][i]));
+        this.assemble(wasOn);
+      } else {
+        this.animParts = this.model.parts;
+        this.assemble();
+      }
     };
+    if (animate === "new" && this.model) {
+      build(new Set(this.model.parts.map((p) => p.label)));
+      return;
+    }
     if (this.model && !this.reduceMotion) {
       this.pendingNext = build;
       this.mode = "exploding";
@@ -188,14 +221,42 @@ export class ShowcaseEngine {
   rebuild() {
     if (!this.model) return;
     this.model.lights.forEach((l) => (l.emissiveIntensity = 0));
+    this.animParts = this.model.parts;
     this.assemble();
   }
 
-  private assemble() {
+  /**
+   * Scroll mode: shows a finished robot and spreads its parts apart by
+   * `amount` (0 = assembled, 1 = fully exploded). Call setExplode on scroll.
+   */
+  showExploded(kind: ModelKind, color: string, extras: string[] = []) {
+    this.model?.dispose();
+    if (this.model) this.scene.remove(this.model.group);
+    this.model = buildModel(kind, color, extras);
+    this.scene.add(this.model.group);
+    this.model.lights.forEach((l, i) => (l.emissiveIntensity = [1.4, 1.3, 1.6][i]));
+    // Exploded layout: one layer per kind of part, stacked upwards in build
+    // order; wheels and side parts also move outwards.
+    const labels = [...new Set(this.model.parts.map((p) => p.label))];
+    this.explodeTargets = this.model.parts.map((p) => {
+      const layer = labels.indexOf(p.label);
+      const out = new THREE.Vector3(p.to.x, 0, p.to.z * 0.25).multiplyScalar(0.7);
+      return p.to.clone().add(out).add(new THREE.Vector3(0, layer * 0.34, 0));
+    });
+    this.mode = "scroll";
+    this.controls.autoRotate = false;
+  }
+
+  setExplode(amount: number) {
+    this.explode = Math.min(Math.max(amount, 0), 1);
+  }
+
+  private assemble(keepLights = false) {
     this.mode = "assembling";
     this.lastStep = -1;
     this.start = this.now() + 0.15;
     this.controls.autoRotate = false;
+    this.lightsOn = keepLights;
     if (this.reduceMotion) this.start -= 1000;
   }
 
@@ -210,12 +271,14 @@ export class ShowcaseEngine {
     this.camera.aspect = w / h;
     // On wide screens, shift the stage right so the robot clears the heading.
     // On tall screens, push it down so it sits below the text.
-    if (w / h > 1.25) this.camera.setViewOffset(w, h, -w * 0.09, 0, w, h);
+    if (!this.opts.offset) this.camera.clearViewOffset();
+    else if (w / h > 1.25) this.camera.setViewOffset(w, h, -w * 0.09, 0, w, h);
     else if (w / h < 1) this.camera.setViewOffset(w, h, 0, -h * 0.14, w, h);
     else this.camera.clearViewOffset();
     // Step back far enough that the ring (about 4.6 units wide) fits the width.
     const hFov = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)) * (w / h));
     const dist = Math.max(7.3, 2.25 / Math.tan(hFov / 2));
+    this.baseDist = dist;
     const fog = this.scene.fog as THREE.Fog;
     fog.near = dist - 0.5;
     fog.far = dist + 10;
@@ -255,22 +318,40 @@ export class ShowcaseEngine {
       return;
     }
 
+    if (this.mode === "scroll") {
+      const e = easeOut(this.explode);
+      m.parts.forEach((part, i) => {
+        part.object.position.lerpVectors(part.to, this.explodeTargets[i] ?? part.to, e);
+        part.object.quaternion.identity();
+      });
+      m.group.rotation.y = -0.35 + e * 0.7;
+      // Pull the camera back and up as the stack grows.
+      const top = this.explodeTargets.reduce((mx, v) => Math.max(mx, v.y), 1);
+      this.controls.target.set(0, 0.55 + e * (top - 0.6) * 0.5, 0);
+      const dir = this.camera.position.clone().sub(this.controls.target).normalize();
+      this.camera.position.copy(this.controls.target).add(dir.multiplyScalar(this.baseDist + e * top * 1.15));
+      for (const s of m.spinners) s.object.rotation[s.axis] += dt * s.speed;
+      return;
+    }
+
     if (this.mode === "assembling") {
       let step = -1;
-      m.parts.forEach((part, i) => {
+      this.animParts.forEach((part, i) => {
         const k = Math.min(Math.max((elapsed - i * STAGGER) / DURATION, 0), 1);
         part.object.visible = k > 0;
-        if (k > 0) step = i;
+        if (k > 0) step = m.parts.indexOf(part);
         const e = easeOut(k);
         part.object.position.lerpVectors(part.from, part.to, e);
         q.setFromEuler(part.fromRot);
         part.object.quaternion.slerpQuaternions(q, identity, e);
       });
       const total = m.parts.length;
-      const end = (total - 1) * STAGGER + DURATION;
+      const end = Math.max(0, this.animParts.length - 1) * STAGGER + DURATION;
       if (elapsed >= end) {
         this.mode = "done";
-        this.start = t;
+        // Lights that were already on stay on instead of fading in again.
+        this.start = this.lightsOn ? t - 1 : t;
+        this.lightsOn = true;
         this.controls.autoRotate = !this.reduceMotion;
         this.onProgress({ label: "Ready", step: total, total, done: true });
       } else if (step !== this.lastStep && step >= 0) {
