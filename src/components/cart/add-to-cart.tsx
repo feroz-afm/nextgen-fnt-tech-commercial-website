@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { useCart, type CartItem } from "./cart-provider";
+import { useCart, type NewCartItem } from "./cart-provider";
 
-export function AddToCart({ product, disabled }: { product: Omit<CartItem, "qty">; disabled?: boolean }) {
+export function AddToCart({ product, disabled }: { product: NewCartItem; disabled?: boolean }) {
   const { add } = useCart();
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);

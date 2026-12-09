@@ -3,25 +3,38 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
 export type CartItem = {
+  /** Unique per product + colour + add-ons, so two configurations are two lines. */
+  key: string;
   productId: number;
   slug: string;
   name: string;
+  /** Unit price shown in the cart. The server recalculates it at checkout. */
   price: number | null;
   qty: number;
+  color?: string;
+  addons?: string[];
+  /** Human-readable choices, e.g. "Magenta · Robotic arm". */
+  detail?: string;
 };
+
+export type NewCartItem = Omit<CartItem, "qty" | "key">;
 
 type CartContextValue = {
   items: CartItem[];
   count: number;
   subtotal: number;
-  add: (item: Omit<CartItem, "qty">, qty?: number) => void;
-  setQty: (productId: number, qty: number) => void;
-  remove: (productId: number) => void;
+  add: (item: NewCartItem, qty?: number) => void;
+  setQty: (key: string, qty: number) => void;
+  remove: (key: string) => void;
   clear: () => void;
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
-const STORAGE_KEY = "nextgen-cart-v1";
+const STORAGE_KEY = "nextgen-cart-v2";
+
+export function lineKey(item: Pick<CartItem, "productId" | "color" | "addons">): string {
+  return [item.productId, item.color ?? "", [...(item.addons ?? [])].sort().join("+")].join("|");
+}
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
@@ -30,7 +43,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setItems(JSON.parse(raw));
+      if (raw) {
+        setItems(JSON.parse(raw));
+      } else {
+        // Carry over a cart saved by the earlier version of the site.
+        const old = localStorage.getItem("nextgen-cart-v1");
+        if (old) setItems((JSON.parse(old) as CartItem[]).map((i) => ({ ...i, key: lineKey(i) })));
+      }
     } catch {
       /* storage unavailable */
     }
@@ -46,26 +65,24 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   }, [items, loaded]);
 
-  const add = useCallback((item: Omit<CartItem, "qty">, qty = 1) => {
+  const add = useCallback((item: NewCartItem, qty = 1) => {
+    const key = lineKey(item);
     setItems((prev) => {
-      const found = prev.find((i) => i.productId === item.productId);
-      if (found) {
-        return prev.map((i) => (i.productId === item.productId ? { ...i, qty: Math.min(i.qty + qty, 99) } : i));
+      if (prev.some((i) => i.key === key)) {
+        return prev.map((i) => (i.key === key ? { ...i, qty: Math.min(i.qty + qty, 99) } : i));
       }
-      return [...prev, { ...item, qty }];
+      return [...prev, { ...item, key, qty }];
     });
   }, []);
 
-  const setQty = useCallback((productId: number, qty: number) => {
+  const setQty = useCallback((key: string, qty: number) => {
     setItems((prev) =>
-      prev
-        .map((i) => (i.productId === productId ? { ...i, qty: Math.max(0, Math.min(qty, 99)) } : i))
-        .filter((i) => i.qty > 0),
+      prev.map((i) => (i.key === key ? { ...i, qty: Math.max(0, Math.min(qty, 99)) } : i)).filter((i) => i.qty > 0),
     );
   }, []);
 
-  const remove = useCallback((productId: number) => {
-    setItems((prev) => prev.filter((i) => i.productId !== productId));
+  const remove = useCallback((key: string) => {
+    setItems((prev) => prev.filter((i) => i.key !== key));
   }, []);
 
   const clear = useCallback(() => setItems([]), []);
