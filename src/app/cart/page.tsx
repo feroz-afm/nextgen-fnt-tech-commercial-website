@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCart } from "@/components/cart/cart-provider";
 import { formatPrice } from "@/lib/format";
 
+/** Cart page: lines come from the browser cart; prices are rechecked on the server at checkout. */
 export default function CartPage() {
   const { items, subtotal, setQty, remove } = useCart();
 
