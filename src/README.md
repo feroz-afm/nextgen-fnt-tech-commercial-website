@@ -1,6 +1,6 @@
 # src
 
-Application source code.
+Application source code. For guides, see the [documentation index](../docs/README.md). Each sub-folder has its own README.
 
 ## app/
 
