@@ -1,3 +1,5 @@
+> **Archived.** This is the first static prototype, kept for reference. The live website is the Next.js app in the repository root; see the [main README](../README.md).
+
 # NextGen FNT Tech – Company Website
 
 Static multi-page website for NextGen FNT Tech, a Fikron Group company.
