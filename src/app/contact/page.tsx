@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/page-hero";
 import { site } from "@/lib/site";
+import { FacebookIcon } from "@/components/social-links";
 import { ContactForm } from "./contact-form";
 
 export const metadata: Metadata = { title: "Contact & quote" };
@@ -37,6 +38,20 @@ export default async function ContactPage({
             <h3 className="font-bold">Address</h3>
             <p className="mt-1 text-sm text-mute">{site.contact.address}</p>
           </div>
+          <a
+            href={site.social.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="card flex items-center gap-4"
+          >
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#1877f2]">
+              <FacebookIcon />
+            </span>
+            <span>
+              <h3 className="font-bold">Facebook</h3>
+              <span className="text-sm text-mute">Message us or follow our page →</span>
+            </span>
+          </a>
           {whatsapp && (
             <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
               Chat on WhatsApp
