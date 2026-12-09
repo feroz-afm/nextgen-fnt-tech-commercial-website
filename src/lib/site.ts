@@ -11,6 +11,10 @@ export const site = {
     whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "",
     address: "Dhaka, Bangladesh",
   },
+  /** Official social pages. */
+  social: {
+    facebook: "https://www.facebook.com/profile.php?id=61597350741435",
+  },
 };
 
 export type NavItem = { href: string; label: string; note?: string };
