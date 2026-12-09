@@ -4,6 +4,7 @@ import { navGroups, navLinks, site } from "@/lib/site";
 import { CartLink } from "@/components/cart/cart-link";
 import { MobileMenu } from "@/components/mobile-menu";
 
+/** Sticky header: logo, dropdown menus from `navGroups`, cart link, Build in 3D button and mobile menu. */
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-white/10 bg-deep/70 backdrop-blur-md">
