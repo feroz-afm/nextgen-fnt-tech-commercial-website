@@ -16,6 +16,8 @@ Pages use the Next.js App Router: each folder is a URL.
 | `/order/[code]` | `app/order/[code]` | Confirmation (needs the matching phone) |
 | `/track` | `app/track` | Order tracking by code and phone |
 | `/projects`, `/blog` | `app/projects`, `app/blog` | Gallery and blog |
+| `/configure` | `app/configure` | 3D configurator; prices products from the database |
+| `/compare`, `/solutions`, `/academy` | `app/compare`, `app/solutions`, `app/academy` | Content from `lib/content.ts` |
 | `/contact` | `app/contact` | Contact and quote form plus `sendMessage` action |
 | `/admin/login` | `app/admin/login` | Password login, rate limited |
 | `/admin/*` | `app/admin/(panel)` | Protected panel; the layout checks the session |
@@ -29,6 +31,9 @@ Shared UI: header, footer, mobile menu, page hero, field errors, order details, 
 Showcase and slider:
 
 - `components/showcase/`: the 3D hero. `showcase-data.ts` (robot names, specs, colours), `robot-models.ts` (robots built from three.js shapes), `showcase-engine.ts` (scene, ring, lights, assembly animation), `robot-showcase.tsx` (the React section with arrows, swatches and progress)
+- `components/configurator/`: the 3D configurator (model, colour, add-ons, live price, share link)
+- `components/showcase/exploded-view.tsx` and `product-viewer.tsx`: scroll exploded view and the product page 3D viewer
+- `components/newsletter/`, `whatsapp-button.tsx`, `reveal.tsx`: newsletter signup, floating WhatsApp button, scroll reveal
 - `components/card-slider/`: the card-opening slider and the line-art backdrops used when a project has no photo
 - `components/admin/`: admin sidebar and the dashboard charts
 

@@ -12,10 +12,11 @@ Database layer, using Drizzle ORM with PostgreSQL.
 | --- | --- |
 | `products` | Catalog. `price` is whole taka, `null` means price on request |
 | `orders` | One row per order: customer, address, status, total, payment method |
-| `order_items` | Products in each order, with the price at the time of the order |
+| `order_items` | Products in each order, with the price at the time of the order. Configured robots store the colour and add-ons in the name |
 | `projects` | Projects gallery entries, with an optional video or image URL |
 | `posts` | Blog posts, published or draft |
-| `messages` | Contact and quote form submissions |
+| `messages` | Contact form: questions, quotes, demo requests, course enrolments, lab requests |
+| `subscribers` | Newsletter emails |
 
 Order statuses: `pending` → `confirmed` → `processing` → `shipped` → `delivered`, or `cancelled`.
 

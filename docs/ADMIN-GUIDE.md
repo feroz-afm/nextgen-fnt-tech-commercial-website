@@ -31,7 +31,13 @@ Payment is cash on delivery, so collect the total when the order is delivered.
 
 ## Messages
 
-Contact and quote requests appear here. Unread messages are highlighted. Use **Reply by email** to answer.
+Questions, quote requests, demo requests, course enrolments and lab/workshop requests appear here, labelled by type. Unread messages are highlighted. Use **Reply by email** to answer.
+
+Newsletter subscribers are listed at the top of the page; copy the list into your email tool.
+
+## Configured robots
+
+Orders from the 3D configurator show the colour and add-ons in the item name, for example "Robotics Starter Kit · Magenta · Robotic arm". The add-on prices are set in `src/components/showcase/showcase-data.ts`.
 
 ## Projects and blog
 

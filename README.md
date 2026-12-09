@@ -8,6 +8,11 @@ Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **three.j
 
 **Public site**
 - 3D "built piece by piece" hero: a robot assembles part by part on a glowing ring (three.js). Switch robots with the arrows, change the colour, drag to rotate
+- **3D configurator** (`/configure`): pick a robot, colour and add-ons (arm, camera, battery, LiDAR, case, training). Add-ons appear on the 3D model, the price updates live, and the configuration can be shared as a link. Orders go to the cart and the server re-prices them
+- **Scroll exploded view** on the home page: the robot opens into stacked layers while each part is explained
+- 3D viewer on robot product pages, with specs, in-the-box and FAQ sections
+- Compare robots (`/compare`), Solutions by industry with demo requests (`/solutions`), Academy courses and school lab setup (`/academy`)
+- Dropdown menus, newsletter signup, floating WhatsApp button (set `NEXT_PUBLIC_WHATSAPP`), scroll reveal animations
 - Animated card slider for projects: the next card grows into the full background
 - Home, About and Services pages, with the animated 60-second commercial
 - Product catalog with search and category filters, and a page for each product
@@ -23,7 +28,8 @@ Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **three.j
 - Glass dashboard: sales today, last 14 days, revenue and orders chart, delivery donut, orders per day, stock watch
 - Orders board: drag cards between New → To pack → Packed → Shipped → Delivered (customers see the status on the tracking page)
 - Products: add, edit price and stock, hide, mark as coming soon, delete
-- Messages inbox, projects and blog management
+- Messages inbox (questions, quotes, demo requests, course enrolments, lab requests) and newsletter subscriber list
+- Projects and blog management
 
 ## Getting started
 
@@ -78,7 +84,7 @@ More detail: [`src/README.md`](src/README.md), [`src/db/README.md`](src/db/READM
 
 ## Replacing the sample 3D robots
 
-The robots in `src/components/showcase/robot-models.ts` are built in code as placeholders. Their names, specs and colours live in `src/components/showcase/showcase-data.ts`. To show a real product, export it as a `.glb` file and load it with three.js `GLTFLoader` in `showcase-engine.ts`.
+The robots in `src/components/showcase/robot-models.ts` are built in code as placeholders. Their names, specs, colours and **add-on prices** live in `src/components/showcase/showcase-data.ts` (the server uses these prices at checkout). Comparison rows, solutions and courses live in `src/lib/content.ts`. To show a real product, export it as a `.glb` file and load it with three.js `GLTFLoader` in `showcase-engine.ts`.
 
 ## Roadmap
 
