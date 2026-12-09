@@ -1,10 +1,22 @@
 # Admin guide
 
+**Contents:** [Signing in](#admin-guide) · [Orders](#orders) · [Products](#products) · [Messages](#messages) · [Configured robots](#configured-robots) · [Projects and blog](#projects-and-blog)
+
+![Admin login](images/admin-login.jpg)
+
+
 Open `/admin` and sign in with the `ADMIN_PASSWORD` set on the server. After 5 wrong attempts, login is blocked for 15 minutes.
 
 ## Orders
 
+![Admin dashboard](images/admin-dashboard.jpg)
+
+The dashboard shows today's sales, the last 14 days, a revenue/orders chart, the share of this month's orders delivered, and products running low.
+
 The orders page is a board with five columns:
+
+![Orders board](images/orders-board.jpg)
+
 
 | Column | Status | What to do |
 | --- | --- | --- |
