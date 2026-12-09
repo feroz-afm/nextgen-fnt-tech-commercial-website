@@ -1,8 +1,18 @@
+<div align="center">
+
+<img src="public/images/logo.png" alt="NextGen FNT Tech logo" width="96">
+
 # NextGen FNT Tech – Company Website
 
-Full-stack company website for **NextGen FNT Tech**, a Fikron Group company. *Ideas Into Innovation.*
+**Ideas Into Innovation.** · A Fikron Group company
 
-Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **three.js**, **PostgreSQL** and **Drizzle ORM**.
+Robotics, AI and software company website with a 3D robot showcase, 3D configurator, online ordering and an admin panel.
+
+[Facebook](https://www.facebook.com/profile.php?id=61597350741435) · [Documentation](docs/README.md) · [Getting started](docs/getting-started.md) · [Admin guide](docs/admin-guide.md)
+
+</div>
+
+![NextGen FNT Tech home page with a 3D robot built piece by piece](docs/images/home-hero.jpg)
 
 ## Features
 
