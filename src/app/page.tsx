@@ -3,7 +3,7 @@ import { listProducts, listProjects } from "@/lib/data";
 import { CardSlider } from "@/components/card-slider/card-slider";
 import { formatPrice } from "@/lib/format";
 import { focusAreas } from "@/lib/focus-areas";
-import { RobotShowcase } from "@/components/showcase/robot-showcase";
+import { HeroSlider } from "@/components/hero/hero-slider";
 import { ExplodedView } from "@/components/showcase/exploded-view";
 import { Reveal } from "@/components/reveal";
 import { courses, solutions } from "@/lib/content";
@@ -16,7 +16,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <RobotShowcase />
+      <HeroSlider />
 
       <section className="container-x pt-24 pb-8 text-center">
         <span className="inline-block rounded-full border border-white/10 px-4 py-2 text-xs uppercase tracking-[0.2em] text-mute">
