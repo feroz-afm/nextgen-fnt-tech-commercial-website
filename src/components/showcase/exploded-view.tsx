@@ -70,19 +70,19 @@ export function ExplodedView() {
 
   return (
     <section ref={sectionRef} className="relative h-[340vh] bg-[#0a0b1f]" aria-label="Inside the NX-1 Rover">
-      <div className="sticky top-[72px] grid h-[calc(100vh-72px)] overflow-hidden lg:grid-cols-[minmax(320px,420px)_1fr]">
-        <div className="relative z-10 order-2 flex flex-col justify-end p-6 lg:order-1 lg:justify-center lg:pl-[max(1.5rem,calc((100vw-72rem)/2))]">
+      <div className="sticky top-[72px] grid h-[calc(100vh-72px)] overflow-hidden lg:grid-cols-[calc(max(1.5rem,(100vw_-_72rem)/2)_+_25rem)_1fr]">
+        <div className="relative z-10 order-2 flex flex-col justify-end p-6 lg:order-1 lg:justify-center lg:pl-[max(1.5rem,calc((100vw_-_72rem)/2))] lg:pr-8">
           <span className="kicker">Inside the NX-1</span>
-          <h2 className="mt-3 text-3xl font-extrabold leading-tight sm:text-5xl">
+          <h2 className="mt-3 max-w-[23rem] text-3xl font-extrabold leading-tight break-words sm:text-4xl xl:text-5xl">
             Every part, <span className="text-gradient">engineered.</span>
           </h2>
-          <p className="mt-3 hidden text-mute sm:block">Scroll to open the robot and see what each component does.</p>
+          <p className="mt-3 hidden text-mute sm:block [@media(max-height:780px)]:hidden">Scroll to open the robot and see what each component does.</p>
 
-          <ol className="mt-6 hidden gap-1 lg:grid">
+          <ol className="mt-5 hidden gap-0.5 lg:grid">
             {components.map((c, i) => (
               <li
                 key={c.label}
-                className={`rounded-xl border px-4 py-2 transition-all duration-300 ${
+                className={`rounded-xl border px-4 py-1.5 transition-all duration-300 ${
                   i === active ? "border-pink/50 bg-pink/10" : "border-transparent opacity-50"
                 }`}
               >
