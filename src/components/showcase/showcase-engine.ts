@@ -15,6 +15,12 @@ export type EngineOptions = {
   offset?: boolean;
   /** Allow drag-to-rotate. Off for scroll-driven scenes so touch scrolling works. */
   interactive?: boolean;
+  /** Move the robot on screen, as fractions of the view (x: + right, y: + up). Overrides `offset`. */
+  focus?: { x: number; y: number };
+  /** Keep the last frame readable (needed to save stills). */
+  preserve?: boolean;
+  /** Camera distance multiplier: below 1 moves closer. */
+  zoom?: number;
 };
 
 const STAGGER = 0.32; // seconds between parts
@@ -81,7 +87,9 @@ export class ShowcaseEngine {
   private lightsOn = false;
   private explode = 0;
   private explodeTargets: THREE.Vector3[] = [];
+  private explodeTween: { from: number; to: number; start: number; dur: number } | null = null;
   private baseDist = 7.3;
+  private zoom = 1;
   private opts: Required<EngineOptions>;
   private start = 0;
   private lastStep = -1;
@@ -100,10 +108,11 @@ export class ShowcaseEngine {
     private onProgress: (p: Progress) => void = () => {},
     opts: EngineOptions = {},
   ) {
-    this.opts = { offset: true, interactive: true, ...opts };
+    this.opts = { offset: true, interactive: true, focus: undefined as unknown as { x: number; y: number }, preserve: false, zoom: 1, ...opts };
+    this.zoom = this.opts.zoom;
     this.reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const r = (this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" }));
+    const r = (this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance", preserveDrawingBuffer: this.opts.preserve }));
     r.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     r.toneMapping = THREE.ACESFilmicToneMapping;
     r.toneMappingExposure = 1.05;
@@ -213,9 +222,30 @@ export class ShowcaseEngine {
   /**
    * Shows a robot. "all" flies the current robot apart and assembles the new one;
    * "new" swaps instantly and only flies in parts that were not there before
-   * (used when an add-on is picked in the configurator).
+   * (used when an add-on is picked in the configurator); "none" shows the
+   * finished robot straight away with its lights on.
    */
-  show(kind: ModelKind, color: string, extras: string[] = [], animate: "all" | "new" = "all") {
+  show(kind: ModelKind, color: string, extras: string[] = [], animate: "all" | "new" | "none" = "all") {
+    // Undo any camera lift left over from the exploded view.
+    if (this.mode === "scroll") {
+      this.controls.target.set(0, 0.55, 0);
+      this.resize();
+    }
+    if (animate === "none") {
+      this.model?.dispose();
+      if (this.model) this.scene.remove(this.model.group);
+      this.pendingNext = null;
+      this.model = buildModel(kind, color, extras);
+      this.scene.add(this.model.group);
+      this.model.lights.forEach((l, i) => (l.emissiveIntensity = [1.4, 1.3, 1.6][i]));
+      this.animParts = [];
+      this.lightsOn = true;
+      this.mode = "done";
+      this.start = this.now() - 1;
+      this.controls.autoRotate = !this.reduceMotion;
+      this.onProgress({ label: "Ready", step: 1, total: 1, done: true });
+      return;
+    }
     const build = (keep?: Set<string>) => {
       const wasOn = this.lightsOn;
       this.model?.dispose();
@@ -280,7 +310,43 @@ export class ShowcaseEngine {
   }
 
   setExplode(amount: number) {
+    this.explodeTween = null;
     this.explode = Math.min(Math.max(amount, 0), 1);
+  }
+
+  /** Animates the exploded view to `amount` over `seconds`. */
+  explodeTo(amount: number, seconds = 1.6) {
+    if (this.reduceMotion) return this.setExplode(amount);
+    this.explodeTween = { from: this.explode, to: amount, start: this.now(), dur: seconds };
+  }
+
+  /** Places the camera at an angle around the robot (degrees). */
+  setView(azimuth: number, elevation: number) {
+    const dist = this.camera.position.distanceTo(this.controls.target);
+    const az = THREE.MathUtils.degToRad(azimuth);
+    const el = THREE.MathUtils.degToRad(elevation);
+    this.camera.position.set(
+      this.controls.target.x + dist * Math.cos(el) * Math.sin(az),
+      this.controls.target.y + dist * Math.sin(el),
+      this.controls.target.z + dist * Math.cos(el) * Math.cos(az),
+    );
+    this.camera.lookAt(this.controls.target);
+  }
+
+  /** Moves the camera closer (below 1) or further (above 1) and refits the view. */
+  setZoom(zoom: number) {
+    this.zoom = zoom;
+    this.resize();
+  }
+
+  /** Moves the robot on screen (fractions of the view). */
+  setFocus(x: number, y: number) {
+    this.opts.focus = { x, y };
+    this.resize();
+  }
+
+  setAutoRotate(on: boolean) {
+    this.controls.autoRotate = on && !this.reduceMotion;
   }
 
   private assemble(keepLights = false) {
@@ -303,13 +369,14 @@ export class ShowcaseEngine {
     this.camera.aspect = w / h;
     // On wide screens, shift the stage right so the robot clears the heading.
     // On tall screens, push it down so it sits below the text.
-    if (!this.opts.offset) this.camera.clearViewOffset();
+    if (this.opts.focus) this.camera.setViewOffset(w, h, -w * this.opts.focus.x, h * this.opts.focus.y, w, h);
+    else if (!this.opts.offset) this.camera.clearViewOffset();
     else if (w / h > 1.25) this.camera.setViewOffset(w, h, -w * 0.09, 0, w, h);
     else if (w / h < 1) this.camera.setViewOffset(w, h, 0, -h * 0.14, w, h);
     else this.camera.clearViewOffset();
     // Step back far enough that the ring (about 4.6 units wide) fits the width.
     const hFov = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)) * (w / h));
-    const dist = Math.max(7.3, 2.25 / Math.tan(hFov / 2));
+    const dist = Math.max(7.3, 2.25 / Math.tan(hFov / 2)) * this.zoom;
     this.baseDist = dist;
     const fog = this.scene.fog as THREE.Fog;
     fog.near = dist - 0.5;
@@ -351,6 +418,12 @@ export class ShowcaseEngine {
     }
 
     if (this.mode === "scroll") {
+      if (this.explodeTween) {
+        const tw = this.explodeTween;
+        const k = Math.min((t - tw.start) / tw.dur, 1);
+        this.explode = tw.from + (tw.to - tw.from) * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+        if (k >= 1) this.explodeTween = null;
+      }
       const e = easeOut(this.explode);
       m.parts.forEach((part, i) => {
         part.object.position.lerpVectors(part.to, this.explodeTargets[i] ?? part.to, e);
