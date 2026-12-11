@@ -84,17 +84,27 @@ export function artFor(category: string, title = ""): Art {
   return arts.default;
 }
 
+/** 3D render used as the backdrop for each kind of project (see public/slides). */
+function renderFor(category: string, title: string): string {
+  const t = `${category} ${title}`.toLowerCase();
+  if (t.includes("car") || t.includes("autonomous") || t.includes("line") || t.includes("agri")) return "line-racer";
+  if (t.includes("vision") || t.includes("track") || t.includes("camera")) return "vision-scout";
+  if (t.includes("research") || t.includes("universit")) return "research";
+  if (t.includes("ai") || t.includes("ml") || t.includes("model") || t.includes("education")) return "inside";
+  if (t.includes("arm") || t.includes("industry") || t.includes("automation")) return "robotic-arm";
+  return "nx-1";
+}
+
 export function ArtLayer({ category, title, image }: { category: string; title: string; image?: string | null }) {
   const art = artFor(category, title);
   if (image) {
     return <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" />;
   }
+  // No photo yet: show a 3D render of our robots, tinted with the category colour.
   return (
     <div className="absolute inset-0" style={{ background: art.bg }}>
-      <svg viewBox="0 0 340 340" className="absolute top-1/2 right-[8%] h-[70%] -translate-y-1/2 text-white/25" aria-hidden="true">
-        {art.draw}
-      </svg>
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,.08)_1px,transparent_0)] [background-size:22px_22px]" />
+      <img src={`/slides/${renderFor(category, title)}.jpg`} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+      <div className="absolute inset-0 opacity-40 mix-blend-color" style={{ background: art.bg }} />
     </div>
   );
 }
