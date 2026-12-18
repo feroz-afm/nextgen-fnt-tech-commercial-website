@@ -1,110 +1,130 @@
-// Line-art backdrops used when a project has no photo. Each category gets its
-// own gradient and drawing, so the slider still looks finished without images.
+// Abstract technical illustrations used when a project or research area has
+// no real photo. They are clearly illustrations, never presented as project
+// photos. Each category has its own drawing on a dark blue gradient.
 
-type Art = { bg: string; draw: React.ReactNode };
+type Kind = "ai" | "vision" | "robotics" | "software" | "web" | "experimental" | "automation" | "engineering" | "solutions";
 
-const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 2.2, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+const stroke = {
+  fill: "none",
+  stroke: "url(#art-grad)",
+  strokeWidth: 2,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+} as const;
 
-const arts: Record<string, Art> = {
-  robotics: {
-    bg: "radial-gradient(circle at 70% 30%, #6a2a8a 0%, #241a5a 40%, #0b0c22 80%)",
-    draw: (
-      <g {...stroke}>
-        <rect x="70" y="250" width="120" height="22" rx="6" />
-        <circle cx="130" cy="232" r="18" />
-        <path d="M130 214 L170 130" strokeWidth="14" opacity=".35" />
-        <path d="M130 214 L170 130" />
-        <circle cx="170" cy="130" r="13" />
-        <path d="M170 130 L250 105" strokeWidth="12" opacity=".35" />
-        <path d="M170 130 L250 105" />
-        <circle cx="250" cy="105" r="10" />
-        <path d="M250 105 L262 82 M250 105 L276 112 M262 82 L284 86 M276 112 L292 100" />
-      </g>
-    ),
-  },
-  vision: {
-    bg: "radial-gradient(circle at 30% 40%, #1d4f8a 0%, #1b1d5a 45%, #0b0c22 85%)",
-    draw: (
-      <g {...stroke}>
-        <path d="M60 170 Q170 80 280 170 Q170 260 60 170 Z" />
-        <circle cx="170" cy="170" r="42" />
-        <circle cx="170" cy="170" r="16" fill="currentColor" opacity=".5" />
-        <path d="M40 90 V60 H70 M270 60 H300 V90 M300 250 V280 H270 M70 280 H40 V250" />
-        <rect x="205" y="95" width="70" height="50" strokeDasharray="6 6" />
-      </g>
-    ),
-  },
-  ai: {
-    bg: "radial-gradient(circle at 60% 60%, #8a2a5a 0%, #3a1a5a 45%, #0b0c22 85%)",
-    draw: (
-      <g {...stroke}>
-        {[90, 170, 250].map((y) => <circle key={`a${y}`} cx="70" cy={y} r="12" />)}
-        {[120, 220].map((y) => <circle key={`b${y}`} cx="170" cy={y} r="12" />)}
-        <circle cx="270" cy="170" r="14" />
-        {[90, 170, 250].flatMap((y) => [120, 220].map((y2) => <path key={`${y}-${y2}`} d={`M82 ${y} L158 ${y2}`} opacity=".7" />))}
-        <path d="M182 120 L256 168 M182 220 L256 172" />
-      </g>
-    ),
-  },
-  car: {
-    bg: "radial-gradient(circle at 50% 75%, #8a4a1a 0%, #3a1a4a 45%, #0b0c22 85%)",
-    draw: (
-      <g {...stroke}>
-        <path d="M60 210 H280 V180 L250 140 H120 L90 180 H60 Z" />
-        <circle cx="110" cy="215" r="24" />
-        <circle cx="230" cy="215" r="24" />
-        <path d="M130 145 L115 178 H235 L225 145" opacity=".7" />
-        <path d="M20 260 Q170 230 320 260" strokeDasharray="10 8" />
-      </g>
-    ),
-  },
-  default: {
-    bg: "radial-gradient(circle at 50% 40%, #5a2a8a 0%, #1d1e4b 50%, #0b0c22 85%)",
-    draw: (
-      <g {...stroke}>
-        <rect x="110" y="110" width="120" height="120" rx="12" />
-        <rect x="140" y="140" width="60" height="60" rx="6" />
-        {[130, 170, 210].flatMap((p) => [
-          <path key={`t${p}`} d={`M${p} 110 V80`} />,
-          <path key={`b${p}`} d={`M${p} 230 V260`} />,
-          <path key={`l${p}`} d={`M110 ${p} H80`} />,
-          <path key={`r${p}`} d={`M230 ${p} H260`} />,
-        ])}
-      </g>
-    ),
-  },
+const drawings: Record<Kind, React.ReactNode> = {
+  ai: (
+    <g {...stroke}>
+      {[70, 130, 190, 250].map((y) => <circle key={`a${y}`} cx="70" cy={y} r="9" />)}
+      {[100, 160, 220].map((y) => <circle key={`b${y}`} cx="170" cy={y} r="9" />)}
+      {[130, 190].map((y) => <circle key={`c${y}`} cx="270" cy={y} r="11" />)}
+      {[70, 130, 190, 250].flatMap((y) => [100, 160, 220].map((y2) => <path key={`${y}-${y2}`} d={`M79 ${y} L161 ${y2}`} opacity=".45" />))}
+      {[100, 160, 220].flatMap((y) => [130, 190].map((y2) => <path key={`x${y}-${y2}`} d={`M179 ${y} L259 ${y2}`} opacity=".6" />))}
+      <circle cx="170" cy="160" r="4" fill="#00c8ff" className="animate-pulse" />
+    </g>
+  ),
+  vision: (
+    <g {...stroke}>
+      <path d="M40 160 Q170 60 300 160 Q170 260 40 160 Z" />
+      <circle cx="170" cy="160" r="44" />
+      <circle cx="170" cy="160" r="16" fill="#00c8ff" opacity=".5" />
+      <path d="M30 70 V40 H60 M280 40 H310 V70 M310 250 V280 H280 M60 280 H30 V250" />
+      <rect x="210" y="80" width="70" height="52" strokeDasharray="6 6" className="animate-pulse" />
+    </g>
+  ),
+  robotics: (
+    <g {...stroke}>
+      <rect x="80" y="250" width="180" height="20" rx="6" />
+      <circle cx="140" cy="232" r="18" />
+      <path d="M140 214 L185 130" />
+      <circle cx="185" cy="130" r="12" />
+      <path d="M185 130 L265 108" />
+      <circle cx="265" cy="108" r="9" />
+      <path d="M265 108 L278 84 M265 108 L290 116" />
+      <path d="M40 290 H300" opacity=".35" strokeDasharray="4 8" />
+    </g>
+  ),
+  software: (
+    <g {...stroke}>
+      <rect x="40" y="60" width="260" height="200" rx="16" />
+      <path d="M40 96 H300" />
+      <circle cx="62" cy="78" r="4" />
+      <circle cx="78" cy="78" r="4" />
+      <path d="M100 140 L72 168 L100 196 M240 140 L268 168 L240 196 M186 128 L154 210" />
+    </g>
+  ),
+  web: (
+    <g {...stroke}>
+      <circle cx="170" cy="160" r="110" />
+      <path d="M60 160 H280 M170 50 C210 90 225 125 225 160 C225 195 210 230 170 270 C130 230 115 195 115 160 C115 125 130 90 170 50 Z" />
+      <path d="M78 105 H262 M78 215 H262" opacity=".5" />
+    </g>
+  ),
+  experimental: (
+    <g {...stroke}>
+      <path d="M135 50 H205 M150 50 V130 L80 250 Q72 268 92 270 H248 Q268 268 260 250 L190 130 V50" />
+      <path d="M104 210 H236" opacity=".6" />
+      <circle cx="140" cy="235" r="7" />
+      <circle cx="190" cy="222" r="5" />
+      <circle cx="170" cy="245" r="4" />
+    </g>
+  ),
+  automation: (
+    <g {...stroke}>
+      <circle cx="130" cy="150" r="56" />
+      <circle cx="130" cy="150" r="20" />
+      <circle cx="228" cy="210" r="38" />
+      <circle cx="228" cy="210" r="13" />
+      <path d="M40 285 H300" strokeDasharray="10 10" />
+    </g>
+  ),
+  engineering: (
+    <g {...stroke}>
+      <path d="m170 40 110 64v128l-110 64-110-64V104Z" />
+      <path d="m60 104 110 64 110-64M170 168v128" />
+      <path d="M115 136v64l55 32" strokeDasharray="4 6" />
+    </g>
+  ),
+  solutions: (
+    <g {...stroke}>
+      <path d="M170 60a70 70 0 0 1 40 128v30h-80v-30A70 70 0 0 1 170 60Z" />
+      <path d="M140 240h60M148 262h44" />
+      <path d="M170 20v16M90 50l12 12M250 50l-12 12M60 130h16M264 130h16" opacity=".6" />
+    </g>
+  ),
 };
 
-export function artFor(category: string, title = ""): Art {
-  const s = `${category} ${title}`.toLowerCase();
-  if (s.includes("car") || s.includes("autonomous") || s.includes("line")) return arts.car;
-  if (s.includes("vision") || s.includes("track") || s.includes("camera")) return arts.vision;
-  if (s.includes("ai") || s.includes("ml") || s.includes("model")) return arts.ai;
-  if (s.includes("robot") || s.includes("arm")) return arts.robotics;
-  return arts.default;
-}
-
-/** 3D render used as the backdrop for each kind of project (see public/slides). */
-function renderFor(category: string, title: string): string {
+export function kindFor(category: string, title = ""): Kind {
   const t = `${category} ${title}`.toLowerCase();
-  if (t.includes("car") || t.includes("autonomous") || t.includes("line") || t.includes("agri")) return "line-racer";
-  if (t.includes("vision") || t.includes("track") || t.includes("camera")) return "vision-scout";
-  if (t.includes("research") || t.includes("universit")) return "research";
-  if (t.includes("ai") || t.includes("ml") || t.includes("model") || t.includes("education")) return "inside";
-  if (t.includes("arm") || t.includes("industry") || t.includes("automation")) return "robotic-arm";
-  return "nx-1";
+  if (t.includes("vision") || t.includes("camera")) return "vision";
+  if (t.includes("automation")) return "automation";
+  if (t.includes("robot")) return "robotics";
+  if (t.includes("web")) return "web";
+  if (t.includes("software")) return "software";
+  if (t.includes("experiment")) return "experimental";
+  if (t.includes("engineering")) return "engineering";
+  if (t.includes("solution") || t.includes("innovative")) return "solutions";
+  return "ai";
 }
 
+/** Fills its parent with a photo, or with the category illustration when there is none. */
 export function ArtLayer({ category, title, image }: { category: string; title: string; image?: string | null }) {
-  const art = artFor(category, title);
   if (image) {
-    return <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" />;
+    return <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />;
   }
-  // No photo yet: show a 3D render of our robots, tinted with the category colour.
   return (
-    <div className="absolute inset-0" style={{ background: art.bg }}>
-      <img src={`/slides/${renderFor(category, title)}.jpg`} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
-      <div className="absolute inset-0 opacity-40 mix-blend-color" style={{ background: art.bg }} />
+    <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,#1b2a5a_0%,#101827_45%,#080b12_100%)]" aria-hidden="true">
+      <div className="absolute inset-0 bg-[linear-gradient(rgb(0_200_255/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(0_200_255/0.07)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_75%)]" />
+      <div className="absolute top-1/2 left-1/2 h-2/3 w-2/3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgb(0_200_255/0.18),transparent_65%)] blur-xl" />
+      <svg viewBox="0 0 340 320" className="absolute inset-0 m-auto h-[78%] w-[78%] drop-shadow-[0_0_14px_rgb(0_200_255/0.35)]">
+        <defs>
+          <linearGradient id="art-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#8b7bff" />
+            <stop offset="1" stopColor="#00c8ff" />
+          </linearGradient>
+        </defs>
+        {drawings[kindFor(category, title)]}
+      </svg>
     </div>
   );
 }
