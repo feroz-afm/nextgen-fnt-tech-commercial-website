@@ -57,39 +57,60 @@ export const sampleProducts = [
   },
 ];
 
+/**
+ * Project placeholders, one per category. They are labelled on the site and
+ * should be replaced with real projects in the admin panel.
+ */
 export const sampleProjects = [
-  {
-    slug: "robotic-arm-demo",
-    title: "Robotic Arm Demo",
-    category: "Robotics",
-    description: "A controlled arm that picks and places objects.",
-  },
-  {
-    slug: "object-tracking-demo",
-    title: "Object Tracking Demo",
-    category: "Computer Vision",
-    description: "Camera-based detection and tracking in real time.",
-  },
-  {
-    slug: "autonomous-car-demo",
-    title: "Autonomous Car Demo",
-    category: "Robotics",
-    description: "A small car that drives itself along a marked track.",
-  },
-  {
-    slug: "recognition-model-demo",
-    title: "Recognition Model Demo",
-    category: "AI & ML",
-    description: "A model trained on a small custom dataset.",
-  },
+  { slug: "placeholder-ai-ml", title: "AI & ML project", category: "AI & ML", description: "Placeholder: details of our first AI and machine learning project will be published here.", isSample: true },
+  { slug: "placeholder-computer-vision", title: "Computer vision project", category: "Computer Vision", description: "Placeholder: details of our computer vision work will be published here.", isSample: true },
+  { slug: "placeholder-robotics", title: "Robotics project", category: "Robotics", description: "Placeholder: details of our robotics and automation work will be published here.", isSample: true },
+  { slug: "placeholder-software", title: "Software project", category: "Software", description: "Placeholder: details of our software development work will be published here.", isSample: true },
+  { slug: "placeholder-web", title: "Web development project", category: "Web Development", description: "Placeholder: details of our web development work will be published here.", isSample: true },
+  { slug: "placeholder-experimental", title: "Experimental project", category: "Experimental", description: "Placeholder: early experiments and prototypes will be shared here.", isSample: true },
 ];
 
+/** News posts. The first is the real launch announcement; the rest are labelled samples. */
 export const samplePosts = [
   {
     slug: "introducing-nextgen-fnt-tech",
     title: "Introducing NextGen FNT Tech",
-    excerpt: "Welcome to NextGen FNT Tech, a Fikron Group company.",
+    category: "Announcement",
+    isSample: false,
+    excerpt: "Welcome to NextGen FNT Tech, A Fikron Group Company.",
     body:
-      "We are focused on exploring technology, developing innovative ideas, and building practical solutions.\n\nOur areas of focus are AI and machine learning, computer vision, robotics and automation, software development and web development. 3D printing and prototyping is coming soon.\n\nThis is just the beginning. Stay connected and be part of our journey!",
+      "We are focused on exploring technology, developing innovative ideas, and building practical solutions.\n\nOur areas of focus are artificial intelligence and machine learning, computer vision, robotics and automation, software development and web development. 3D printing and prototyping is coming soon.\n\nOur vision is to transform ideas into meaningful innovations through technology, creativity, research, and engineering.\n\nThis is just the beginning. Stay connected and be part of our journey!",
+  },
+  {
+    slug: "sample-research-update",
+    title: "Research update (sample)",
+    category: "Research Update",
+    isSample: true,
+    excerpt: "Sample post: research progress and findings will be shared in posts like this.",
+    body: "This is sample content. Replace it with a real research update from the admin panel.",
+  },
+  {
+    slug: "sample-new-project",
+    title: "New project announcement (sample)",
+    category: "New Project",
+    isSample: true,
+    excerpt: "Sample post: new projects will be announced here when they start.",
+    body: "This is sample content. Replace it with a real project announcement from the admin panel.",
+  },
+  {
+    slug: "sample-technology-insight",
+    title: "Technology insight (sample)",
+    category: "Technology Insight",
+    isSample: true,
+    excerpt: "Sample post: notes and explainers on the technologies we explore.",
+    body: "This is sample content. Replace it with a real article from the admin panel.",
+  },
+  {
+    slug: "sample-upcoming-initiative",
+    title: "Upcoming initiative (sample)",
+    category: "Upcoming Initiative",
+    isSample: true,
+    excerpt: "Sample post: plans such as 3D printing and prototyping will be announced here.",
+    body: "This is sample content. Replace it with a real announcement from the admin panel.",
   },
 ];

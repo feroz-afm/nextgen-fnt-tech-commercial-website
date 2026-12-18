@@ -60,6 +60,8 @@ export const projects = pgTable("projects", {
   description: text("description").notNull().default(""),
   videoUrl: text("video_url"),
   image: text("image"),
+  /** True for placeholder entries that should be replaced with real projects. */
+  isSample: boolean("is_sample").notNull().default(false),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
@@ -69,6 +71,10 @@ export const posts = pgTable("posts", {
   title: varchar("title", { length: 200 }).notNull(),
   excerpt: text("excerpt").notNull().default(""),
   body: text("body").notNull().default(""),
+  /** Announcement, Research Update, New Project, Technology Insight or Upcoming Initiative. */
+  category: varchar("category", { length: 60 }).notNull().default("Announcement"),
+  /** True for sample posts that should be replaced with real news. */
+  isSample: boolean("is_sample").notNull().default(false),
   published: boolean("published").notNull().default(true),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
@@ -79,6 +85,7 @@ export const messages = pgTable("messages", {
   email: varchar("email", { length: 200 }).notNull(),
   phone: varchar("phone", { length: 32 }),
   type: varchar("type", { length: 40 }).notNull().default("general"),
+  subject: varchar("subject", { length: 200 }),
   message: text("message").notNull(),
   read: boolean("read").notNull().default(false),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
