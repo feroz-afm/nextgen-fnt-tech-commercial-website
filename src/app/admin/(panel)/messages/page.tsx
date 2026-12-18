@@ -46,14 +46,15 @@ export default async function AdminMessagesPage() {
               </div>
               <span className="text-xs text-mute">{typeLabels[m.type] ?? m.type} · {formatDate(m.createdAt)}</span>
             </div>
-            <p className="mt-3 whitespace-pre-line text-sm text-white/90">{m.message}</p>
+            {m.subject && <p className="mt-3 font-semibold">{m.subject}</p>}
+            <p className="mt-2 whitespace-pre-line text-sm text-white/90">{m.message}</p>
             <div className="mt-4 flex gap-4 text-sm">
               <form action={toggleRead}>
                 <input type="hidden" name="id" value={m.id} />
                 <input type="hidden" name="read" value={String(!m.read)} />
                 <button className="text-mute hover:text-white">{m.read ? "Mark unread" : "Mark read"}</button>
               </form>
-              <a href={`mailto:${m.email}`} className="text-mute hover:text-white">Reply by email</a>
+              <a href={`mailto:${m.email}${m.subject ? `?subject=${encodeURIComponent(`Re: ${m.subject}`)}` : ""}`} className="text-mute hover:text-white">Reply by email</a>
               <form action={deleteMessage}>
                 <input type="hidden" name="id" value={m.id} />
                 <button className="text-mute hover:text-pink">Delete</button>

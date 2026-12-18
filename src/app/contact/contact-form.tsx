@@ -7,12 +7,17 @@ import { sendMessage } from "./actions";
 
 const initial: FormState = { ok: false, message: "" };
 
-export function ContactForm({ defaultType, product, topic }: { defaultType: string; product?: string; topic?: string }) {
+/** Name, email, subject and message. Submits to a server action that stores the message. */
+export function ContactForm({ subject }: { subject?: string }) {
   const [state, action, pending] = useActionState(sendMessage, initial);
   const errors = state.fieldErrors ?? {};
 
   if (state.ok) {
-    return <p className="rounded-2xl border border-org/40 bg-org/10 p-6 text-center">{state.message}</p>;
+    return (
+      <div role="status" className="rounded-3xl border border-pink/40 bg-pink/10 p-8 text-center">
+        <p className="text-lg font-semibold">{state.message}</p>
+      </div>
+    );
   }
 
   return (
@@ -20,46 +25,28 @@ export function ContactForm({ defaultType, product, topic }: { defaultType: stri
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <div className="grid gap-5 sm:grid-cols-2">
         <label>
-          Full name *
-          <input name="name" required autoComplete="name" />
+          Name *
+          <input name="name" required autoComplete="name" aria-invalid={!!errors.name} />
           <FieldError errors={errors.name} />
         </label>
         <label>
           Email *
-          <input name="email" type="email" required autoComplete="email" />
+          <input name="email" type="email" required autoComplete="email" aria-invalid={!!errors.email} />
           <FieldError errors={errors.email} />
         </label>
       </div>
-      <div className="grid gap-5 sm:grid-cols-2">
-        <label>
-          Phone
-          <input name="phone" type="tel" autoComplete="tel" />
-        </label>
-        <label>
-          I would like to
-          <select name="type" defaultValue={defaultType}>
-            <option value="general">Ask a general question</option>
-            <option value="quote">Request a quote</option>
-            <option value="demo">Request a demo</option>
-            <option value="course">Enrol in a course</option>
-            <option value="lab">Set up a lab or workshop</option>
-            <option value="partnership">Discuss a partnership</option>
-          </select>
-        </label>
-      </div>
+      <label>
+        Subject *
+        <input name="subject" required defaultValue={subject} aria-invalid={!!errors.subject} />
+        <FieldError errors={errors.subject} />
+      </label>
       <label>
         Message *
-        <textarea
-          name="message"
-          rows={6}
-          required
-          defaultValue={topic ? `About: ${topic}\n\n` : product ? `I'm interested in: ${product}\n\n` : ""}
-          placeholder="Tell us about your idea or question"
-        />
+        <textarea name="message" rows={6} required placeholder="Tell us about your idea or question" aria-invalid={!!errors.message} />
         <FieldError errors={errors.message} />
       </label>
       {state.message && (
-        <p role="alert" className="rounded-xl border border-pink/40 bg-pink/10 px-4 py-3 text-sm">{state.message}</p>
+        <p role="alert" className="rounded-xl border border-org/40 bg-org/10 px-4 py-3 text-sm">{state.message}</p>
       )}
       <button className="btn btn-primary justify-self-start" disabled={pending}>
         {pending ? "Sending…" : "Send message"}

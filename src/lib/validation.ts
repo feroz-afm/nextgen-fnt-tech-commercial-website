@@ -30,8 +30,7 @@ export const checkoutSchema = z.object({
 export const contactSchema = z.object({
   name: z.string().trim().min(2, "Enter your name").max(160),
   email: z.email("Enter a valid email").max(200),
-  phone: z.string().trim().max(32),
-  type: z.enum(["general", "quote", "partnership", "demo", "course", "lab"]),
+  subject: z.string().trim().min(3, "Enter a subject").max(200),
   message: z.string().trim().min(10, "Tell us a bit more (at least 10 characters)").max(5000),
 });
 

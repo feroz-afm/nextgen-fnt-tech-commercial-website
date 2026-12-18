@@ -15,6 +15,14 @@ export default async function AdminBlogPage() {
       <form action={createPost} className="mt-6 grid gap-4 glass p-5">
         <h2 className="font-semibold">New post</h2>
         <label>Title *<input name="title" required /></label>
+        <label>
+          Category
+          <select name="category" defaultValue="Announcement">
+            {["Announcement", "Research Update", "New Project", "Technology Insight", "Upcoming Initiative"].map((c) => (
+              <option key={c}>{c}</option>
+            ))}
+          </select>
+        </label>
         <label>Excerpt<input name="excerpt" /></label>
         <label>Body (blank lines separate paragraphs)<textarea name="body" rows={8} /></label>
         <label className="flex items-center gap-2">
@@ -28,7 +36,7 @@ export default async function AdminBlogPage() {
           <li key={p.id} className="glass flex flex-wrap items-center justify-between gap-3 p-4">
             <div>
               <strong>{p.title}</strong>{" "}
-              <span className="text-sm text-mute">· {formatDate(p.createdAt)} · {p.published ? "Published" : "Draft"}</span>
+              <span className="text-sm text-mute">· {p.category} · {formatDate(p.createdAt)} · {p.published ? "Published" : "Draft"}{p.isSample ? " · Sample" : ""}</span>
             </div>
             <div className="flex gap-4 text-sm">
               <form action={togglePublished}>

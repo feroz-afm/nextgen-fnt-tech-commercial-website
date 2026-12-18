@@ -6,9 +6,12 @@ import { schema } from "@/db";
 import { adminDb, str } from "@/lib/admin";
 import { slugify } from "@/lib/format";
 
+const postCategories = ["Announcement", "Research Update", "New Project", "Technology Insight", "Upcoming Initiative"];
+
 function refresh() {
   revalidatePath("/admin/blog");
-  revalidatePath("/blog");
+  revalidatePath("/news");
+  revalidatePath("/");
 }
 
 export async function createPost(formData: FormData): Promise<void> {
@@ -23,6 +26,7 @@ export async function createPost(formData: FormData): Promise<void> {
       slug: slugify(title),
       excerpt: str(formData, "excerpt"),
       body: str(formData, "body"),
+      category: postCategories.includes(str(formData, "category")) ? str(formData, "category") : "Announcement",
       published: formData.get("published") === "on",
     })
     .onConflictDoNothing();

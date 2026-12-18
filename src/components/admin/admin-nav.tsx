@@ -18,7 +18,7 @@ const links = [
   { href: "/admin/products", label: "Products", icon: "products" },
   { href: "/admin/messages", label: "Messages", icon: "messages" },
   { href: "/admin/projects", label: "Projects", icon: "projects" },
-  { href: "/admin/blog", label: "Blog", icon: "blog" },
+  { href: "/admin/blog", label: "News", icon: "blog" },
 ];
 
 export function AdminNav({ unread }: { unread: number }) {
@@ -34,7 +34,7 @@ export function AdminNav({ unread }: { unread: number }) {
             aria-current={active ? "page" : undefined}
             className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition ${
               active
-                ? "bg-gradient-to-r from-mag/80 to-pink/70 text-white shadow-[0_8px_24px_rgb(212_63_217/0.35)]"
+                ? "bg-gradient-to-r from-mag/80 to-pink/70 text-white shadow-[0_8px_24px_rgb(105_87_255/0.35)]"
                 : "text-mute hover:bg-white/5 hover:text-white"
             }`}
           >
