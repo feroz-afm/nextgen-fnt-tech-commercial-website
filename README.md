@@ -4,44 +4,37 @@
 
 # NextGen FNT Tech – Company Website
 
-**Ideas Into Innovation.** · A Fikron Group company
+**Ideas Into Innovation.** · A Fikron Group Company
 
-Robotics, AI and software company website with a 3D robot showcase, 3D configurator, online ordering and an admin panel.
+*Engineering Tomorrow. Innovating Today.*
 
-[Facebook](https://www.facebook.com/profile.php?id=61597350741435) · [Documentation](docs/README.md) · [Getting started](docs/getting-started.md) · [Admin guide](docs/admin-guide.md)
+[Live site](https://nextgen-fnt-tech-commercial-website.vercel.app) · [Facebook](https://www.facebook.com/profile.php?id=61597350741435) · [Documentation](docs/README.md) · [Getting started](docs/getting-started.md)
 
 </div>
 
-![NextGen FNT Tech home page with a 3D robot built piece by piece](docs/images/home-hero.jpg)
+![NextGen FNT Tech home page with the 3D innovation sphere](docs/images/home-hero.jpg)
 
-## Features
+## About
 
-### 3D experience
-| | |
+NextGen FNT Tech is focused on exploring emerging technologies, developing innovative ideas, and building practical solutions through research, creativity, and engineering. It was founded by **Md Feroz Ahmed**, **Md Toufic Hasan** and **Md Naim Babu**, Co-Founders and Computer Science & Engineering students.
+
+## Pages
+
+| Page | What it shows |
 | --- | --- |
-| ![Configurator](docs/images/configurator.jpg) | **3D configurator** (`/configure`): choose a robot, colour and add-ons (arm, camera, battery, LiDAR, case, training). Add-ons fly onto the model, the price updates live, and the configuration can be shared as a link. |
-| ![Exploded view](docs/images/exploded-view.jpg) | **Scroll exploded view**: the robot opens into stacked layers while each part is explained. Plus a 3D viewer on every robot product page and the "built piece by piece" hero. |
+| Home `/` | 3D innovation sphere that follows the mouse, focus areas, vision, research, founders, projects, news and contact |
+| About `/about` | Who we are, what we do, our approach, vision, mission |
+| Technologies `/technologies` | AI & ML, Computer Vision, Robotics & Automation, 3D Printing & Prototyping (coming soon), Software, Web |
+| Research `/research` | Five research interests with animated technical visuals |
+| Projects `/projects` | Category filter and cards with a details dialog. Placeholders are labelled until real projects are added |
+| Founders `/founders` | The three co-founders with their photos |
+| News `/news` | Announcements, research updates, projects, insights and initiatives. Sample posts are labelled |
+| Contact `/contact` | Email, phone, Facebook and a contact form saved to the admin inbox |
+| Admin `/admin` | Projects, news posts and messages (plus the earlier shop tools) |
 
-### Shop and orders
-- Catalog with search and categories, product pages with specs, in-the-box and FAQ
-- Cart in the browser, cash-on-delivery checkout, **server-side pricing** for every item and add-on
-- Order confirmation and tracking with order code + phone number
-- Compare robots side by side
+## Design
 
-### Company and learning
-- Solutions by industry (education, industry, agriculture, research) with demo requests
-- Academy: courses, workshops and school lab setup with an enrolment form
-- Projects slider and gallery, blog, contact and quote form, newsletter
-- Facebook page in the footer, contact and about pages; floating WhatsApp button
-
-### Admin panel (`/admin`)
-| | |
-| --- | --- |
-| ![Dashboard](docs/images/admin-dashboard.jpg) | **Dashboard**: sales today and for 14 days, revenue/orders chart, delivery donut, stock watch. |
-| ![Orders board](docs/images/orders-board.jpg) | **Orders board**: drag orders New → To pack → Packed → Shipped → Delivered. Plus products, messages, newsletter list, projects and blog. |
-
-### Look and feel
-Animated aurora background with a 3D grid floor and an AI node network, hex-pattern page headers, glass panels and a neon admin login. Animations stop for visitors who turn on reduced motion.
+Dark glass interface (`#080B12`, `#101827`) with cyan `#00C8FF` and violet `#6957FF` accents. Space Grotesk headings, Inter body text and JetBrains Mono labels. three.js sphere with a CSS fallback for low-power devices, particle network background, scroll reveals, magnetic buttons, 3D tilt cards and page transitions. All motion stops when the visitor turns on reduced motion. See [docs/design-system.md](docs/design-system.md).
 
 ## Tech stack
 
@@ -49,10 +42,10 @@ Animated aurora background with a 3D grid floor and an AI node network, hex-patt
 | --- | --- |
 | Framework | Next.js 16 (App Router), React 19, TypeScript |
 | Styling | Tailwind CSS 4 |
-| 3D | three.js with bloom post-processing |
+| 3D | three.js |
 | Database | PostgreSQL + Drizzle ORM |
 | Validation & auth | Zod, signed JWT cookie (jose) |
-| CI | GitHub Actions: typecheck and build |
+| Hosting | Vercel |
 
 ## Quick start
 
@@ -60,11 +53,15 @@ Animated aurora background with a 3D grid floor and an AI node network, hex-patt
 npm install
 cp .env.example .env      # set DATABASE_URL, ADMIN_PASSWORD, AUTH_SECRET
 npm run db:push           # create tables
-npm run db:seed           # sample content
+npm run db:seed           # starter content (labelled placeholders)
 npm run dev               # http://localhost:3000  (admin: /admin)
 ```
 
-Step-by-step: [docs/getting-started.md](docs/getting-started.md).
+The site also runs without a database: it shows the starter content and the contact form asks visitors to email instead.
+
+## Deploy
+
+Push to `main` and Vercel builds automatically. `npm run vercel-build` updates the database tables and adds starter content to an empty database before `next build`. Set `DATABASE_URL`, `ADMIN_PASSWORD`, `AUTH_SECRET` and `NEXT_PUBLIC_SITE_URL` in Vercel. Full guide: [docs/deployment.md](docs/deployment.md).
 
 ## Documentation
 
@@ -72,26 +69,16 @@ Step-by-step: [docs/getting-started.md](docs/getting-started.md).
 | --- | --- |
 | Run it locally | [Getting started](docs/getting-started.md) · [Environment variables](docs/environment-variables.md) |
 | Put it online | [Deployment](docs/deployment.md) |
-| Run the business | [Admin guide](docs/admin-guide.md) · [Content editing](docs/content-editing.md) |
-| Understand the code | [Architecture](docs/architecture.md) · [Project structure](docs/project-structure.md) · [Database](docs/database.md) · [Ordering flow](docs/ordering-flow.md) |
-| 3D | [3D showcase](docs/3d-showcase.md) · [Configurator](docs/configurator.md) · [Animated background](docs/animated-background.md) |
-| Quality | [Design system](docs/design-system.md) · [Brand](docs/brand.md) · [SEO](docs/seo.md) · [Security](docs/security.md) · [Performance & accessibility](docs/performance-accessibility.md) · [Testing](docs/testing.md) · [Troubleshooting](docs/troubleshooting.md) |
+| Edit content | [Content editing](docs/content-editing.md) · [Contact form](docs/contact-form.md) · [Admin guide](docs/admin-guide.md) |
+| Understand the code | [Architecture](docs/architecture.md) · [Project structure](docs/project-structure.md) · [Database](docs/database.md) |
+| Quality | [Design system](docs/design-system.md) · [Brand](docs/brand.md) · [SEO](docs/seo.md) · [Security](docs/security.md) · [Performance & accessibility](docs/performance-accessibility.md) · [Testing](docs/testing.md) |
 
-Full index: [docs/README.md](docs/README.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). Changes: [CHANGELOG.md](CHANGELOG.md).
-
-## Before launch
-
-- Replace the sample products, robot specs, add-on prices, courses and contact details ([content editing](docs/content-editing.md))
-- Set strong `ADMIN_PASSWORD` and `AUTH_SECRET` values
-- Set `NEXT_PUBLIC_SITE_URL` to your domain and submit the sitemap ([SEO](docs/seo.md))
-
-## Roadmap
-
-Online payment (bKash, Nagad, SSLCommerz), SMS/email notifications, image uploads, real 3D models and a Bangla version. Details: [docs/roadmap.md](docs/roadmap.md).
+Full index: [docs/README.md](docs/README.md). Changes: [CHANGELOG.md](CHANGELOG.md).
 
 ## Contact
 
-**NextGen FNT Tech**, a Fikron Group company · Dhaka, Bangladesh
+**NextGen FNT Tech**, A Fikron Group Company · Bangladesh
 
-- Facebook: [facebook.com/NextGen FNT Tech](https://www.facebook.com/profile.php?id=61597350741435)
-- Orders, quotes, demos and courses: use the contact page on the website or message us on Facebook.
+- Email: [nextgenfnt@gmail.com](mailto:nextgenfnt@gmail.com)
+- Phone: [01411682959](tel:01411682959)
+- Facebook: [NextGen FNT Tech](https://www.facebook.com/profile.php?id=61597350741435)

@@ -34,7 +34,7 @@ All settings: [environment-variables.md](environment-variables.md).
 
 ```bash
 npm run db:push    # creates the tables from src/db/schema.ts
-npm run db:seed    # adds sample products, projects and a blog post
+npm run db:seed    # adds labelled starter projects and news posts
 ```
 
 ## 5. Start

@@ -1,17 +1,16 @@
 import type { MetadataRoute } from "next";
-import { listPosts, listProducts } from "@/lib/data";
+import { listPosts } from "@/lib/data";
 import { site } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
+/** Public pages of the company site, plus every published news post. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const pages = ["", "/about", "/services", "/products", "/configure", "/compare", "/solutions", "/academy", "/projects", "/blog", "/contact"].map((p) => ({
+  const pages = ["", "/about", "/technologies", "/research", "/projects", "/founders", "/news", "/contact"].map((p) => ({
     url: `${site.url}${p}`,
+    changeFrequency: "monthly" as const,
+    priority: p === "" ? 1 : 0.7,
   }));
-  const [products, posts] = await Promise.all([listProducts(), listPosts()]);
-  return [
-    ...pages,
-    ...products.map((p) => ({ url: `${site.url}/products/${p.slug}` })),
-    ...posts.map((p) => ({ url: `${site.url}/blog/${p.slug}`, lastModified: p.createdAt })),
-  ];
+  const posts = await listPosts();
+  return [...pages, ...posts.map((p) => ({ url: `${site.url}/news/${p.slug}`, lastModified: p.createdAt }))];
 }

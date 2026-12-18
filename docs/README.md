@@ -10,7 +10,7 @@ Everything you need to run, edit and grow the NextGen FNT Tech website.
 | [Environment variables](environment-variables.md) | Every setting in `.env` |
 | [Deployment](deployment.md) | Put the site online |
 | [Admin guide](admin-guide.md) | Daily use of the admin panel |
-| [Content editing](content-editing.md) | Change text, products, courses and prices |
+| [Content editing](content-editing.md) · [Contact form](contact-form.md) | Change text, products, courses and prices |
 
 ## How it works
 

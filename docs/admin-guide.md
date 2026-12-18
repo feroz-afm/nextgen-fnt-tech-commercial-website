@@ -1,6 +1,6 @@
 # Admin guide
 
-**Contents:** [Signing in](#admin-guide) · [Orders](#orders) · [Products](#products) · [Messages](#messages) · [Configured robots](#configured-robots) · [Projects and blog](#projects-and-blog)
+**Contents:** [Signing in](#admin-guide) · [Orders](#orders) · [Products](#products) · [Messages](#messages) · [Configured robots](#configured-robots) · [Projects and news](#projects-and-news)
 
 ![Admin login](images/admin-login.jpg)
 
@@ -51,7 +51,9 @@ Newsletter subscribers are listed at the top of the page; copy the list into you
 
 Orders from the 3D configurator show the colour and add-ons in the item name, for example "Robotics Starter Kit · Magenta · Robotic arm". The add-on prices are set in `src/components/showcase/showcase-data.ts`.
 
-## Projects and blog
+## Projects and news
 
 - Projects: add a title, category, description and a video link. YouTube links play on the page.
-- Blog: write a title, excerpt and body. Leave a blank line between paragraphs. Untick **Publish now** to save a draft.
+- Projects: use one of the categories AI & ML, Computer Vision, Robotics, Software, Web Development or Experimental so the filter on `/projects` finds them. Delete the "Placeholder" entries as real projects are added.
+- News: choose a category, write a title, excerpt and body. Leave a blank line between paragraphs. Untick **Publish now** to save a draft. Delete the "Sample" posts when you publish real news.
+- Messages show the subject the visitor wrote; "Reply by email" fills it in.

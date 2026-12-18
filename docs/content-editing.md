@@ -1,44 +1,48 @@
 # Content editing
 
-Some content is edited in the admin panel, some in code files. After editing a code file, commit and redeploy.
+Some content is edited in the admin panel, some in code files. After editing a code file, commit and push; Vercel redeploys.
 
 ## In the admin panel (`/admin`)
 
-| Content | Page |
+| Content | Admin page |
 | --- | --- |
-| Products: name, price, stock, image link, visible, coming soon | Products |
-| Order status | Orders board |
-| Demo videos and project entries | Projects |
-| Blog posts | Blog |
-| Messages and newsletter list | Messages |
+| Projects: title, category, description, image link, video link | Projects |
+| News posts: title, category, excerpt, body, published | News |
+| Contact messages (with subject) | Messages |
+
+Project categories used by the filter: `AI & ML`, `Computer Vision`, `Robotics`, `Software`, `Web Development`, `Experimental`.
+
+News categories: `Announcement`, `Research Update`, `New Project`, `Technology Insight`, `Upcoming Initiative`.
 
 ## In code
 
 | Content | File |
 | --- | --- |
-| Company name, tagline, address, Facebook page | `src/lib/site.ts` |
-| Email, phone, WhatsApp | `.env` (`NEXT_PUBLIC_CONTACT_*`, `NEXT_PUBLIC_WHATSAPP`) |
-| Menu items | `src/lib/site.ts` → `navGroups` |
-| Services (focus areas) | `src/lib/focus-areas.ts` |
-| 3D robots: names, specs, colours, add-ons and prices | `src/components/showcase/showcase-data.ts` |
-| Robot parts explained in the exploded view | `src/components/showcase/exploded-view.tsx` → `components` |
-| Compare table rows | `src/lib/content.ts` → `compareDetails` |
-| Solutions (industries) | `src/lib/content.ts` → `solutions` |
-| Academy courses | `src/lib/content.ts` → `courses` |
-| Product page FAQ | `src/app/products/[slug]/page.tsx` → `faqs` |
-| Logo and banner | `public/images/logo.png`, `public/images/fikron-banner.png` |
-| Commercial website address | `public/commercial.html` (search for `yourwebsite.com`) |
+| Company name, tagline, headline, vision, parent company, Facebook | `src/lib/site.ts` |
+| Email and phone | `src/lib/site.ts` defaults, or `.env` (`NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE`) |
+| Menu items | `src/lib/site.ts` → `navLinks`, `moreLinks` |
+| Technologies (six areas, "coming soon") | `src/lib/technologies.ts` |
+| Research areas | `src/lib/research.ts` |
+| Founders: names, roles, departments, photos | `src/lib/founders.ts`, photos in `public/founders/` |
+| About page text (approach, mission) | `src/app/about/page.tsx` |
+| Starter content for a new database | `src/lib/sample-data.ts` |
+| Logo, banner and share image | `public/images/logo.png`, `fikron-banner.png`, `og.jpg` |
 
-## Placeholders to replace before launch
+## Placeholders to replace
 
-- Sample products, prices and stock (admin → Products)
-- Robot specs, add-on prices and course details (files above)
-- Contact email, phone and WhatsApp (`.env`)
-- Demo videos (admin → Projects; YouTube links play on the page)
-- Product photos (admin → Products → image URL)
+The starter content is clearly labelled so visitors are never misled:
 
-## Writing tips
+- **Projects** marked `Placeholder` (stored with `is_sample = true`). Delete them in admin → Projects as real projects are added.
+- **News posts** marked `Sample` (`is_sample = true`). Delete them in admin → News and publish real updates.
 
-- Keep product summaries to one sentence; put details in the description.
-- Use real photos of your robots where you can; they build more trust than renders.
-- Write prices in whole taka (8500, not 8,500).
+If the live database was created before this redesign, it may still hold the earlier sample projects, posts and products. Delete those in the admin panel; new starter content is only added to an empty database.
+
+## Founder photos
+
+Portraits are 800 × 1000 JPEG (4:5). To change one, replace the file in `public/founders/` with the same name and size.
+
+## Writing rules
+
+- Do not add achievements, clients, statistics or institutions that are not real.
+- Describe research as interests and questions until there are results to share.
+- Keep "3D Printing & Prototyping" marked "Coming Soon" until it is available.

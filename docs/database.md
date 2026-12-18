@@ -76,4 +76,4 @@ Turn on automatic backups at your database host. Before big schema changes, take
 
 ## Sample data
 
-`npm run db:seed` inserts the sample products, projects and the first blog post from `src/lib/sample-data.ts`. It skips rows that already exist.
+`npm run db:seed` inserts starter content (labelled placeholder projects, the launch announcement and labelled sample news posts, plus the earlier shop products) from `src/lib/sample-data.ts`. It skips rows that already exist.

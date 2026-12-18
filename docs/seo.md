@@ -5,11 +5,13 @@
 | Feature | Where |
 | --- | --- |
 | Page titles (`Page – NextGen FNT Tech`) and descriptions | `metadata` in each page and `src/app/layout.tsx` |
-| Social preview image (Fikron banner) | `openGraph` in `layout.tsx` |
-| Sitemap with pages, products and posts | `src/app/sitemap.ts` → `/sitemap.xml` |
-| robots.txt (admin, checkout and order pages hidden) | `src/app/robots.ts` |
+| Social preview image 1200 × 630 (`public/images/og.jpg`) and Twitter card | `openGraph` / `twitter` in `layout.tsx` |
+| Favicon from the logo | `icons` in `layout.tsx` |
+| Sitemap with the company pages and news posts | `src/app/sitemap.ts` → `/sitemap.xml` |
+| robots.txt (admin and earlier shop pages hidden) | `src/app/robots.ts` |
 | Organisation data with logo and Facebook page | JSON-LD script in `layout.tsx` |
-| Clean URLs (`/products/robotics-starter-kit`) | slugs in the database |
+| Clean URLs (`/news/introducing-nextgen-fnt-tech`) and redirects (`/blog` → `/news`, `/services` → `/technologies`) | slugs in the database, `next.config.ts` |
+| Alt text on logo and founder photos; lazy-loaded images below the fold | components |
 
 ## After launch
 
@@ -20,7 +22,7 @@
 
 ## Writing for search
 
-- Product names should say what they are: "Line Follower Robot Car" beats "LF-2".
-- Write a real description for every product (two or three sentences).
-- Blog about projects, workshops and competitions; each post is a new page Google can find.
+- Project titles should say what they are: "Face mask detection with a webcam" beats "Project 3".
+- Write a real description for every project and news post (two or three sentences).
+- Post news about projects, workshops and competitions; each post is a new page Google can find.
 - Use Bangla and English keywords people search for, such as "robotics kit Bangladesh" or "Arduino course Dhaka".
