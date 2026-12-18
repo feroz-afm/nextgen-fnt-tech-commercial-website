@@ -39,7 +39,7 @@ export default function AcademyPage() {
               <p className="mt-2 text-mute">{c.summary}</p>
               <ul className="mt-5 grid grid-cols-2 gap-2 text-sm">
                 {c.topics.map((t) => (
-                  <li key={t} className="rounded-lg border border-white/10 bg-[#11122e]/70 backdrop-blur-md px-3 py-2">{t}</li>
+                  <li key={t} className="rounded-lg border border-white/10 bg-[#101827]/70 backdrop-blur-md px-3 py-2">{t}</li>
                 ))}
               </ul>
               <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-sm">

@@ -34,7 +34,7 @@ export function ProductViewer({ modelId }: { modelId: string }) {
   }, [model]);
 
   return (
-    <div className="relative aspect-square overflow-hidden rounded-3xl border border-white/10 bg-[#0a0b1f]">
+    <div className="relative aspect-square overflow-hidden rounded-3xl border border-white/10 bg-[#080b12]">
       <div ref={stageRef} className="absolute inset-0 cursor-grab active:cursor-grabbing" />
       {failed && <div className="absolute inset-0 grid place-items-center text-mute">3D view is not supported in this browser.</div>}
       <span className="pointer-events-none absolute top-4 left-4 rounded-full border border-white/10 bg-black/30 px-3 py-1 text-[11px] text-mute backdrop-blur">

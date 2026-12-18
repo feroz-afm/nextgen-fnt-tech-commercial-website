@@ -56,7 +56,7 @@ export function RobotShowcase({ heading = true }: { heading?: boolean }) {
 
   return (
     <section
-      className="relative isolate h-[88vh] min-h-[600px] w-full overflow-hidden bg-[#0a0b1f]"
+      className="relative isolate h-[88vh] min-h-[600px] w-full overflow-hidden bg-[#080b12]"
       aria-label="3D robot showcase"
       tabIndex={0}
       onKeyDown={(e) => {

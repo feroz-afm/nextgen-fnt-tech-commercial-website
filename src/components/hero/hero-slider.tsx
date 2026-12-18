@@ -146,7 +146,7 @@ export function HeroSlider() {
 
   return (
     <section
-      className="relative isolate h-[calc(100svh-72px)] min-h-[620px] w-full overflow-hidden bg-[#0a0b22]"
+      className="relative isolate h-[calc(100svh-72px)] min-h-[620px] w-full overflow-hidden bg-[#080b12]"
       aria-roledescription="carousel"
       aria-label="NextGen robots"
       onMouseEnter={() => setPaused(true)}
@@ -191,8 +191,8 @@ export function HeroSlider() {
       })}
 
       {/* Shading so the title reads well */}
-      <div className="pointer-events-none absolute inset-0 z-[5] bg-gradient-to-r from-[#07081a]/90 via-[#07081a]/30 to-transparent max-md:bg-gradient-to-t max-md:from-[#07081a] max-md:via-[#07081a]/50" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-40 bg-gradient-to-t from-[#07081a]/80 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 z-[5] bg-gradient-to-r from-[#05070d]/90 via-[#05070d]/30 to-transparent max-md:bg-gradient-to-t max-md:from-[#05070d] max-md:via-[#05070d]/50" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-40 bg-gradient-to-t from-[#05070d]/80 to-transparent" />
 
       {/* Title and actions */}
       <div className="pointer-events-none relative z-30 flex h-full items-end pb-28 md:items-center md:pb-0">

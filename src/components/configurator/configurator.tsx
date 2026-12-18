@@ -127,7 +127,7 @@ export function Configurator({ products }: { products: Record<string, ConfigProd
   return (
     <div className="grid lg:h-[calc(100vh-72px)] lg:grid-cols-[1fr_440px]">
       {/* 3D stage */}
-      <div className="relative h-[52vh] min-h-[340px] overflow-hidden bg-[#0a0b1f] lg:h-full">
+      <div className="relative h-[52vh] min-h-[340px] overflow-hidden bg-[#080b12] lg:h-full">
         <div ref={stageRef} className="absolute inset-0 cursor-grab active:cursor-grabbing" />
         {failed && <div className="absolute inset-0 grid place-items-center text-mute">3D view is not supported in this browser.</div>}
         <div className="pointer-events-none absolute top-5 left-5 right-5 flex items-start justify-between gap-4">
@@ -231,7 +231,7 @@ export function Configurator({ products }: { products: Record<string, ConfigProd
         </div>
 
         {/* Summary, always visible */}
-        <div className="sticky bottom-0 z-10 border-t border-white/10 bg-[#0e0f2a]/95 p-6 backdrop-blur lg:static">
+        <div className="sticky bottom-0 z-10 border-t border-white/10 bg-[#0c1220]/95 p-6 backdrop-blur lg:static">
           <dl className="grid gap-1 text-sm">
             <div className="flex justify-between text-mute">
               <dt>{model.name}</dt>

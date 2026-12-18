@@ -22,7 +22,7 @@ export default async function ComparePage() {
         lead="Compare our robots side by side, then build yours in 3D."
       />
       <section className="container-x pb-20">
-        <div className="overflow-x-auto rounded-3xl border border-white/10 bg-[#11122e]/70 backdrop-blur-md">
+        <div className="overflow-x-auto rounded-3xl border border-white/10 bg-[#101827]/70 backdrop-blur-md">
           <table className="w-full min-w-[720px] text-left text-sm">
             <thead>
               <tr>

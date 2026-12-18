@@ -118,7 +118,7 @@ export function OrderBoard({ initial }: { initial: BoardOrder[] }) {
                       e.dataTransfer.setData("text/plain", String(o.id));
                     }}
                     onDragEnd={() => setDragId(null)}
-                    className={`cursor-grab rounded-xl border border-white/10 bg-[#15163a]/80 p-3 text-sm shadow-lg transition active:cursor-grabbing ${
+                    className={`cursor-grab rounded-xl border border-white/10 bg-[#121b2c]/80 p-3 text-sm shadow-lg transition active:cursor-grabbing ${
                       dragId === o.id ? "opacity-40" : "hover:border-white/25"
                     }`}
                   >

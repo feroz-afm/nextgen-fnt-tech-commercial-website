@@ -43,8 +43,8 @@ export function AnimatedBackground() {
         vx: (Math.random() - 0.5) * 0.25,
         vy: (Math.random() - 0.5) * 0.25,
         r: Math.random() * 1.6 + 0.6,
-        // Brand range: magenta (300) to orange (25).
-        hue: Math.random() < 0.6 ? 300 + Math.random() * 40 : 15 + Math.random() * 20,
+        // Brand range: electric cyan (188-198) and violet (245-255).
+        hue: Math.random() < 0.65 ? 188 + Math.random() * 10 : 245 + Math.random() * 10,
       }));
     };
 
@@ -77,7 +77,7 @@ export function AnimatedBackground() {
           const dy = a.y - b.y;
           const d = Math.hypot(dx, dy);
           if (d < linkDist) {
-            ctx.strokeStyle = `hsla(${a.hue}, 90%, 65%, ${(1 - d / linkDist) * 0.22})`;
+            ctx.strokeStyle = `hsla(${a.hue}, 90%, 65%, ${(1 - d / linkDist) * 0.18})`;
             ctx.lineWidth = 0.7;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -128,7 +128,7 @@ export function AnimatedBackground() {
   }, []);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#0b0c24]">
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#080b12]">
       {/* Aurora glows */}
       <div className="aurora aurora-1" />
       <div className="aurora aurora-2" />
@@ -141,7 +141,7 @@ export function AnimatedBackground() {
       </div>
 
       {/* Horizon light line */}
-      <div className="absolute inset-x-0 bottom-[34%] h-px bg-gradient-to-r from-transparent via-pink/50 to-transparent blur-[1px]" />
+      <div className="absolute inset-x-0 bottom-[34%] h-px bg-gradient-to-r from-transparent via-pink/40 to-transparent blur-[1px]" />
 
       <canvas ref={canvasRef} className="absolute inset-0" />
 

@@ -1,13 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy: #1d1e4b;
-  --color-deep: #12133a;
-  --color-mag: #d43fd9;
-  --color-pink: #ff4f86;
-  --color-org: #ffa04d;
-  --color-mute: #c3c5e8;
-  --font-sans: "Poppins", "Segoe UI", Arial, sans-serif;
+  /* NextGen FNT Tech design tokens (see docs/design-system.md). */
+  --color-navy: #101827; /* secondary background */
+  --color-deep: #080b12; /* page background */
+  --color-mag: #6957ff; /* secondary accent: violet */
+  --color-pink: #00c8ff; /* primary accent: electric cyan */
+  --color-org: #f5b544; /* status: coming soon */
+  --color-mute: #a0aec0; /* muted text */
+  --color-ink: #f5f7fa; /* text */
+  --font-sans: "Inter", "Segoe UI", Arial, sans-serif;
+  --font-display: "Space Grotesk", "Inter", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 
 @layer base {
@@ -16,7 +20,14 @@
   }
   body {
     /* The animated background component paints behind everything. */
-    @apply bg-[#0b0c24] text-white antialiased;
+    @apply bg-[#080b12] text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
   }
   input,
   textarea,
@@ -32,14 +43,14 @@
 }
 
 @utility text-gradient {
-  background: linear-gradient(90deg, var(--color-mag), var(--color-pink), var(--color-org));
+  background: linear-gradient(90deg, #8b7bff, var(--color-pink) 70%, #7ae7ff);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 @utility bg-brand {
-  background: linear-gradient(90deg, var(--color-mag), var(--color-pink), var(--color-org));
+  background: linear-gradient(90deg, var(--color-mag), var(--color-pink));
 }
 
 @layer components {
@@ -47,16 +58,16 @@
     @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition hover:-translate-y-0.5 disabled:opacity-60;
   }
   .btn-primary {
-    @apply bg-brand text-white shadow-[0_10px_30px_rgb(212_63_217/0.3)];
+    @apply bg-brand text-white shadow-[0_10px_30px_rgb(0_200_255/0.28)];
   }
   .btn-ghost {
     @apply border border-white/10 bg-white/5 text-white;
   }
   .card {
-    @apply rounded-2xl border border-white/10 bg-[#11122e]/80 bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-7 backdrop-blur-md transition hover:-translate-y-1 hover:border-pink/50;
+    @apply rounded-2xl border border-white/10 bg-[#101827]/80 bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-7 backdrop-blur-md transition hover:-translate-y-1 hover:border-pink/50;
   }
   .kicker {
-    @apply text-xs font-semibold uppercase tracking-[0.2em] text-pink;
+    @apply font-mono text-xs font-medium uppercase tracking-[0.22em] text-pink;
   }
   .container-x {
     @apply mx-auto w-full max-w-6xl px-6;
@@ -103,7 +114,7 @@
   position: relative;
   isolation: isolate;
   border-radius: 22px;
-  background: #11122e;
+  background: #101827;
 }
 .neon-card::before,
 .neon-card::after {
@@ -116,8 +127,8 @@
     from var(--neon-angle),
     transparent 0% 55%,
     var(--color-mag) 70%,
-    var(--color-pink) 80%,
-    var(--color-org) 88%,
+    var(--color-pink) 82%,
+    #7ae7ff 88%,
     transparent 96%
   );
   animation: neon-spin 4s linear infinite;
@@ -128,7 +139,7 @@
 }
 .neon-card > .neon-inner {
   border-radius: 20px;
-  background: #11122e;
+  background: #101827;
 }
 @keyframes neon-spin {
   to {
@@ -168,7 +179,7 @@
 
 /* Admin glass panels */
 .glass {
-  @apply rounded-2xl border border-white/10 bg-[#11122e]/60 backdrop-blur-xl;
+  @apply rounded-2xl border border-white/10 bg-[#101827]/60 backdrop-blur-xl;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 20px 50px rgb(0 0 0 / 0.35);
 }
 
@@ -178,7 +189,7 @@
   position: absolute;
   border-radius: 9999px;
   filter: blur(90px);
-  opacity: 0.55;
+  opacity: 0.4;
   will-change: transform;
 }
 .aurora-1 {
@@ -186,7 +197,7 @@
   height: 46vmax;
   left: -12vmax;
   top: -14vmax;
-  background: radial-gradient(circle, #d43fd9 0%, transparent 65%);
+  background: radial-gradient(circle, #6957ff 0%, transparent 65%);
   animation: aurora-a 26s ease-in-out infinite alternate;
 }
 .aurora-2 {
@@ -194,8 +205,8 @@
   height: 40vmax;
   right: -12vmax;
   top: 8vmax;
-  background: radial-gradient(circle, #ff8a3d 0%, transparent 65%);
-  opacity: 0.38;
+  background: radial-gradient(circle, #00c8ff 0%, transparent 65%);
+  opacity: 0.28;
   animation: aurora-b 32s ease-in-out infinite alternate;
 }
 .aurora-3 {
@@ -203,7 +214,7 @@
   height: 50vmax;
   left: 20vmax;
   bottom: -30vmax;
-  background: radial-gradient(circle, #3b3bff 0%, transparent 65%);
+  background: radial-gradient(circle, #1f4dff 0%, transparent 65%);
   opacity: 0.4;
   animation: aurora-c 38s ease-in-out infinite alternate;
 }
@@ -212,8 +223,8 @@
   height: 28vmax;
   left: 45%;
   top: 30%;
-  background: radial-gradient(circle, #ff4f86 0%, transparent 65%);
-  opacity: 0.25;
+  background: radial-gradient(circle, #00c8ff 0%, transparent 65%);
+  opacity: 0.14;
   animation: aurora-a 30s ease-in-out -8s infinite alternate-reverse;
 }
 @keyframes aurora-a {
@@ -247,8 +258,8 @@
   transform: rotateX(68deg);
   transform-origin: top center;
   background-image:
-    linear-gradient(rgb(255 79 134 / 0.22) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(212 63 217 / 0.18) 1px, transparent 1px);
+    linear-gradient(rgb(0 200 255 / 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(105 87 255 / 0.14) 1px, transparent 1px);
   background-size: 64px 64px;
   animation: grid-move 4s linear infinite;
 }
@@ -266,4 +277,48 @@
 .hex-pattern {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'><path d='M28 66 0 50V18L28 2l28 16v32zm0 32L0 82' fill='none' stroke='%23ffffff' stroke-opacity='0.09' stroke-width='1.2'/></svg>");
   background-size: 56px 98px;
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes scrollDot {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+}
+
+@keyframes scan {
+  from {
+    top: -4rem;
+  }
+  to {
+    top: 100%;
+  }
 }

@@ -46,7 +46,7 @@ export default function CartPage() {
             ))}
           </ul>
 
-          <aside className="h-fit rounded-2xl border border-white/10 bg-[#11122e]/70 backdrop-blur-md p-6">
+          <aside className="h-fit rounded-2xl border border-white/10 bg-[#101827]/70 backdrop-blur-md p-6">
             <div className="flex justify-between text-mute">
               <span>Subtotal</span>
               <span className="font-semibold text-white">{formatPrice(subtotal)}</span>

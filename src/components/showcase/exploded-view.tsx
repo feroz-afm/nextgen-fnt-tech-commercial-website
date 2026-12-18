@@ -69,7 +69,7 @@ export function ExplodedView() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative h-[340vh] bg-[#0a0b1f]" aria-label="Inside the NX-1 Rover">
+    <section ref={sectionRef} className="relative h-[340vh] bg-[#080b12]" aria-label="Inside the NX-1 Rover">
       <div className="sticky top-[72px] grid h-[calc(100vh-72px)] overflow-hidden lg:grid-cols-[calc(max(1.5rem,(100vw_-_72rem)/2)_+_25rem)_1fr]">
         <div className="relative z-10 order-2 flex flex-col justify-end p-6 lg:order-1 lg:justify-center lg:pl-[max(1.5rem,calc((100vw_-_72rem)/2))] lg:pr-8">
           <span className="kicker">Inside the NX-1</span>
