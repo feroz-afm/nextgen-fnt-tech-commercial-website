@@ -1,64 +1,117 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { navGroups, navLinks, site } from "@/lib/site";
-import { CartLink } from "@/components/cart/cart-link";
-import { MobileMenu } from "@/components/mobile-menu";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Magnetic } from "@/components/magnetic";
+import { navLinks, site } from "@/lib/site";
 
-/** Sticky header: logo, dropdown menus from `navGroups`, cart link, Build in 3D button and mobile menu. */
+/** Sticky glass navbar: logo, menu from `navLinks`, Let's Talk button, and a full-screen mobile menu. */
 export function SiteHeader() {
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Close the mobile menu on navigation and lock page scroll while it is open.
+  useEffect(() => setOpen(false), [path]);
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+
   return (
-    <header className="sticky top-0 z-30 border-b border-white/10 bg-deep/70 backdrop-blur-md">
-      <div className="container-x flex h-18 items-center justify-between gap-4 py-3">
-        <Link href="/" className="flex items-center gap-3 font-bold">
-          <Image src="/images/logo.png" alt={`${site.name} logo`} width={44} height={44} className="rounded-xl" />
+    <header className={`sticky top-0 z-50 border-b transition-colors duration-300 ${scrolled || open ? "border-white/10" : "border-transparent"}`}>
+      {/* Glass layer. The blur sits on a child, not the header itself: backdrop-filter on the header
+          would make it the containing block of the fixed mobile menu and collapse it. */}
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 -z-10 transition-colors duration-300 ${
+          scrolled || open ? "bg-[#080b12]/75 backdrop-blur-xl" : "bg-[#080b12]/30 backdrop-blur-md"
+        }`}
+      />
+      <div className="container-x flex h-[72px] items-center justify-between gap-4">
+        <Link href="/" className="flex items-center gap-3" aria-label={`${site.name} home`}>
+          <Image src="/images/logo.png" alt={`${site.name} logo`} width={42} height={42} className="rounded-xl" priority />
           <span className="leading-tight">
-            {site.name}
-            <small className="hidden text-[11px] font-medium tracking-widest text-mute sm:block">A FIKRON GROUP COMPANY</small>
+            <span className="font-[family-name:var(--font-display)] text-[15px] font-bold tracking-tight">{site.name}</span>
+            <small className="hidden font-mono text-[10px] uppercase tracking-[0.16em] text-mute sm:block">{site.parent}</small>
           </span>
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
-          {navGroups.map((g) =>
-            g.items ? (
-              <div key={g.label} className="group relative">
-                <button
-                  type="button"
-                  className="flex items-center gap-1 rounded-full px-3 py-2 text-sm text-mute transition group-focus-within:text-white group-hover:text-white"
-                  aria-haspopup="true"
-                >
-                  {g.label}
-                  <svg viewBox="0 0 12 12" className="h-3 w-3 transition group-hover:rotate-180" aria-hidden="true">
-                    <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" />
-                  </svg>
-                </button>
-                <div className="invisible absolute top-full left-1/2 w-72 -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-                  <ul className="grid gap-1 rounded-2xl border border-white/10 bg-deep/95 p-2 shadow-2xl backdrop-blur-xl">
-                    {g.items.map((i) => (
-                      <li key={i.href}>
-                        <Link href={i.href} className="block rounded-xl px-3 py-2.5 transition hover:bg-white/5">
-                          <span className="text-sm font-semibold">{i.label}</span>
-                          {i.note && <span className="block text-xs text-mute">{i.note}</span>}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ) : (
-              <Link key={g.label} href={g.href!} className="rounded-full px-3 py-2 text-sm text-mute transition hover:text-white">
-                {g.label}
-              </Link>
-            ),
-          )}
+          {navLinks.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              aria-current={isActive(l.href) ? "page" : undefined}
+              className={`relative rounded-full px-3.5 py-2 text-sm transition ${
+                isActive(l.href) ? "text-white" : "text-mute hover:text-white"
+              }`}
+            >
+              {l.label}
+              {isActive(l.href) && <span className="bg-brand absolute inset-x-3.5 -bottom-0.5 h-px rounded-full" />}
+            </Link>
+          ))}
         </nav>
 
-        <div className="flex items-center gap-3">
-          <CartLink />
-          <Link href="/configure" className="btn btn-primary hidden px-5 py-2 text-sm sm:inline-flex">
-            Build in 3D
-          </Link>
-          <MobileMenu links={navLinks} />
+        <div className="flex items-center gap-2">
+          <span className="hidden sm:inline-block">
+            <Magnetic>
+              <Link href="/contact" className="btn btn-primary px-5 py-2.5 text-sm">
+                Let&apos;s Talk
+              </Link>
+            </Magnetic>
+          </span>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="relative grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/5 lg:hidden"
+          >
+            <span className={`absolute h-0.5 w-5 rounded bg-white transition ${open ? "rotate-45" : "-translate-y-1.5"}`} />
+            <span className={`absolute h-0.5 w-5 rounded bg-white transition ${open ? "opacity-0" : ""}`} />
+            <span className={`absolute h-0.5 w-5 rounded bg-white transition ${open ? "-rotate-45" : "translate-y-1.5"}`} />
+          </button>
         </div>
+      </div>
+
+      {/* Mobile menu */}
+      <div
+        id="mobile-menu"
+        className={`fixed inset-x-0 top-[72px] bottom-0 z-40 overflow-y-auto bg-[#080b12]/95 backdrop-blur-xl transition-all duration-300 lg:hidden ${
+          open ? "visible opacity-100" : "invisible -translate-y-2 opacity-0"
+        }`}
+      >
+        <nav className="container-x flex flex-col gap-1 py-8" aria-label="Mobile">
+          {navLinks.map((l, i) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className={`flex items-center justify-between border-b border-white/5 py-4 font-[family-name:var(--font-display)] text-2xl font-semibold transition ${
+                isActive(l.href) ? "text-pink" : "text-white"
+              }`}
+            >
+              {l.label}
+              <span className="font-mono text-xs text-mute">0{i + 1}</span>
+            </Link>
+          ))}
+          <Link href="/contact" className="btn btn-primary mt-8">Let&apos;s Talk</Link>
+          <p className="mt-6 font-mono text-xs text-mute">{site.contact.email} · {site.contact.phone}</p>
+        </nav>
       </div>
     </header>
   );

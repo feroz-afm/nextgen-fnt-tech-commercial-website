@@ -9,14 +9,17 @@ import { AnimatedBackground } from "@/components/background/animated-background"
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} – ${site.tagline}`, template: `%s – ${site.name}` },
+  title: { default: `${site.name} – ${site.headline}`, template: `%s – ${site.name}` },
   description: site.description,
   icons: { icon: "/images/logo.png" },
   openGraph: {
-    title: site.name,
+    type: "website",
+    siteName: site.name,
+    title: `${site.name} – ${site.tagline}`,
     description: site.description,
-    images: ["/images/fikron-banner.png"],
+    images: [{ url: "/images/og.jpg", width: 1200, height: 630, alt: `${site.name} – ${site.tagline}` }],
   },
+  twitter: { card: "summary_large_image", title: site.name, description: site.description, images: ["/images/og.jpg"] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -27,7 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
