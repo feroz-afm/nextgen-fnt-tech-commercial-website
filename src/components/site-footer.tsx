@@ -1,79 +1,111 @@
+import { Lightbulb, Mail, MapPin, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { FacebookIcon } from "@/components/social-links";
+import T from "@/i18n/T";
 import { emailHref, moreLinks, navLinks, phoneHref, site } from "@/lib/site";
 import { technologies } from "@/lib/technologies";
+import { FacebookIcon } from "./social-links";
+import { Scene3D } from "./ui/scene-3d";
 
-/** Site footer: brand, quick navigation, technology links and official contacts. */
+/** Coloured footer with 3D hover chips (same style as the ASD site). */
 export function SiteFooter() {
+  const contacts = [
+    { icon: <Mail className="h-5 w-5" />, label: site.contact.email, href: emailHref },
+    { icon: <Phone className="h-5 w-5" />, label: site.contact.phone, href: phoneHref },
+    { icon: <FacebookIcon className="h-5 w-5" />, label: "NextGen FNT Tech on Facebook", href: site.social.facebook, external: true },
+    { icon: <MapPin className="h-5 w-5" />, label: site.contact.address },
+  ];
+
   return (
-    <footer className="relative mt-24 border-t border-white/10 bg-[#05070d]/80 text-sm text-mute backdrop-blur">
-      <div className="bg-brand absolute inset-x-0 top-0 h-px opacity-60" />
-      <div className="container-x grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.2fr_1.4fr]">
+    <footer className="footer-bg tint-orange border-t border-line pt-14 pb-24">
+      <div className="page-x relative z-10 grid items-start gap-10 md:grid-cols-2 lg:grid-cols-[1.35fr_13rem_1fr]">
         <div>
-          <Link href="/" className="flex items-center gap-3">
+          <Link href="/" className="focus-ring inline-flex items-center gap-3 rounded-2xl">
             <Image src="/images/logo.png" alt={`${site.name} logo`} width={52} height={52} className="rounded-2xl" />
             <span>
-              <strong className="block font-[family-name:var(--font-display)] text-lg text-white">{site.name}</strong>
-              <span className="text-pink">{site.tagline}</span>
+              <span className="block font-[family-name:var(--font-display)] text-2xl font-bold">{site.name}</span>
+              <span className="block font-mono text-xs text-muted uppercase tracking-telemetry">{site.tagline}</span>
             </span>
           </Link>
-          <p className="mt-4 font-mono text-xs uppercase tracking-[0.16em]">{site.parent}</p>
-          <p className="mt-4 max-w-xs leading-relaxed">{site.vision}</p>
-        </div>
-
-        <div>
-          <h4 className="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-white">Navigate</h4>
-          <ul className="grid gap-2.5">
-            {[...navLinks, ...moreLinks].map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="transition hover:text-white">{l.label}</Link>
+          <span className="title-bar mt-5" aria-hidden />
+          <p className="mt-4 max-w-xl text-lg leading-8 text-fg/85">
+            <T>{site.vision}</T>
+          </p>
+          <ul className="mt-5 grid gap-3 text-base">
+            {contacts.map((c, i) => (
+              <li key={c.label}>
+                {c.href ? (
+                  <a
+                    href={c.href}
+                    {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className={`focus-ring foot-card c${i % 4}`}
+                  >
+                    <span className="foot-ico" aria-hidden>
+                      {c.icon}
+                    </span>
+                    <span className="min-w-0 break-all">
+                      <T>{c.label}</T>
+                    </span>
+                  </a>
+                ) : (
+                  <div className={`foot-card c${i % 4}`}>
+                    <span className="foot-ico" aria-hidden>
+                      {c.icon}
+                    </span>
+                    <T>{c.label}</T>
+                  </div>
+                )}
               </li>
             ))}
           </ul>
         </div>
 
-        <div>
-          <h4 className="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-white">Technologies</h4>
-          <ul className="grid gap-2.5">
-            {technologies.map((t) => (
-              <li key={t.id}>
-                <Link href={`/technologies#${t.id}`} className="transition hover:text-white">
-                  {t.title}
-                  {t.comingSoon && <span className="ml-2 font-mono text-[10px] uppercase text-org">Soon</span>}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <Scene3D icon={<Lightbulb className="h-10 w-10" strokeWidth={1.6} />} className="mx-auto hidden lg:block" />
 
-        <div>
-          <h4 className="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-white">Contact</h4>
-          <ul className="grid gap-3">
-            <li>
-              <span className="block font-mono text-[11px] uppercase tracking-widest">Email</span>
-              <a href={emailHref} className="text-white transition hover:text-pink">{site.contact.email}</a>
-            </li>
-            <li>
-              <span className="block font-mono text-[11px] uppercase tracking-widest">Phone</span>
-              <a href={phoneHref} className="text-white transition hover:text-pink">{site.contact.phone}</a>
-            </li>
-            <li>
-              <a
-                href={site.social.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-1 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-white transition hover:border-[#1877f2] hover:bg-[#1877f2]"
-              >
-                <FacebookIcon className="h-4 w-4" /> Facebook page
-              </a>
-            </li>
-          </ul>
+        <div className="grid gap-8">
+          <nav aria-label="Footer">
+            <p className="eyebrow">
+              <T>Quick links</T>
+            </p>
+            <ul className="mt-4 flex flex-wrap gap-2.5">
+              {[...navLinks, ...moreLinks].map((l, i) => (
+                <li key={l.href}>
+                  <Link href={l.href} className={`focus-ring foot-chip c${i % 4}`}>
+                    <T>{l.label}</T>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="Technologies">
+            <p className="eyebrow">
+              <T>Technologies</T>
+            </p>
+            <ul className="mt-4 flex flex-wrap gap-2.5">
+              {technologies.map((t, i) => (
+                <li key={t.id}>
+                  <Link href={`/technologies#${t.id}`} className={`focus-ring foot-chip c${(i + 1) % 4}`}>
+                    <T>{t.short}</T>
+                    {t.comingSoon ? (
+                      <span className="rounded-full bg-amber-100 px-1.5 text-[0.65rem] font-semibold text-amber-800">
+                        <T>Soon</T>
+                      </span>
+                    ) : null}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
-      <div className="container-x flex flex-wrap items-center justify-between gap-3 border-t border-white/10 py-6 text-xs">
-        <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
-        <span className="font-mono uppercase tracking-[0.16em]">{site.tagline} · {site.parent}</span>
+
+      <div className="page-x relative z-10 mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 text-sm text-muted">
+        <p>
+          © {new Date().getFullYear()} {site.name} · <T>{site.parent}</T>
+        </p>
+        <p className="font-mono text-xs uppercase tracking-telemetry">
+          <T>{site.tagline}</T>
+        </p>
       </div>
     </footer>
   );
