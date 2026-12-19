@@ -114,7 +114,7 @@ export function HomeHero() {
                         className="h-full w-full rounded-full object-cover object-top"
                       />
                     </div>
-                    <p className="mx-auto mt-2.5 w-fit rounded-full border border-line bg-surface px-3 py-1 text-center text-xs font-semibold whitespace-nowrap shadow-soft">
+                    <p className="relative z-10 mx-auto mt-2.5 w-fit rounded-full border border-line bg-surface px-2.5 py-1 text-center text-[0.68rem] font-semibold whitespace-nowrap shadow-soft sm:px-3 sm:text-xs">
                       {f.name}
                     </p>
                   </div>
@@ -123,7 +123,7 @@ export function HomeHero() {
             ))}
 
             {highlights.map((h, i) => (
-              <div key={h.label} className={`absolute ${h.pos} [transform-style:preserve-3d]`} style={{ transform: "translateZ(110px)" }}>
+              <div key={h.label} className={`absolute ${h.pos} hidden [transform-style:preserve-3d] sm:block`} style={{ transform: "translateZ(110px)" }}>
                 <div className="animate-float" style={{ animationDelay: `${-i * 1.7 - 1}s` }}>
                   <div className="flex items-center gap-3 rounded-2xl border border-line bg-surface px-3.5 py-2.5 shadow-soft">
                     <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl text-white ${h.color} bg-[linear-gradient(135deg,rgb(var(--c1)),rgb(var(--c2)))]`}>
@@ -143,7 +143,7 @@ export function HomeHero() {
             ))}
 
             {tiles.map((t) => (
-              <span key={t.pos} aria-hidden className={`absolute ${t.pos}`} style={{ transform: "translateZ(140px)" }}>
+              <span key={t.pos} aria-hidden className={`absolute ${t.pos} hidden sm:block`} style={{ transform: "translateZ(140px)" }}>
                 <span
                   className={`animate-float grid h-11 w-11 place-items-center rounded-2xl text-white shadow-soft ${t.color} bg-[linear-gradient(135deg,rgb(var(--c1)),rgb(var(--c2)))]`}
                   style={{ animationDelay: t.delay }}
