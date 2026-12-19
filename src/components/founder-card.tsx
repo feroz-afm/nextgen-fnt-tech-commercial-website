@@ -1,43 +1,33 @@
+import { GraduationCap } from "lucide-react";
 import Image from "next/image";
+import T, { N } from "@/i18n/T";
 import type { Founder } from "@/lib/founders";
-import { TiltCard } from "@/components/tilt-card";
 
-/** Premium founder profile: portrait with blue lighting, name, role and department. */
-export function FounderCard({ founder, index, compact = false }: { founder: Founder; index: number; compact?: boolean }) {
+/** Founder card (ASD team-card style): portrait with zoom on hover, role, name and department. */
+export function FounderCard({ founder, index }: { founder: Founder; index: number }) {
   return (
-    <TiltCard className="h-full rounded-[28px]">
-      <article className="relative h-full overflow-hidden rounded-[28px] border border-white/10 bg-[#101827]/80 p-3 backdrop-blur-md transition-colors duration-300 group-hover/tilt:border-pink/40">
-        {/* Gradient frame light */}
-        <div className="bg-brand pointer-events-none absolute -inset-px -z-10 rounded-[28px] opacity-0 blur-md transition-opacity duration-500 group-hover/tilt:opacity-40" />
-        <div className="relative aspect-[4/5] overflow-hidden rounded-[22px]">
-          <Image
-            src={founder.photo}
-            alt={`Portrait of ${founder.name}, ${founder.role} of NextGen FNT Tech`}
-            fill
-            sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 90vw"
-            className="object-cover transition duration-700 ease-out group-hover/tilt:scale-[1.04]"
-          />
-          {/* Blue light and dark fade so the name reads well */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#080b12] via-[#080b12]/10 to-transparent" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_0%,rgb(0_200_255/0.28),transparent_55%)] mix-blend-screen" />
-          <span className="absolute top-4 left-4 rounded-full border border-white/15 bg-black/35 px-3 py-1 font-mono text-[10px] tracking-[0.2em] text-white/80 backdrop-blur">
-            FOUNDER 0{index + 1}
-          </span>
-          <div className="absolute inset-x-0 bottom-0 p-5">
-            <h3 className={`font-bold text-white ${compact ? "text-xl" : "text-2xl"}`}>{founder.name}</h3>
-            <p className="mt-1 text-sm font-semibold text-pink">{founder.role}</p>
-          </div>
-        </div>
-        {!compact && (
-          <div className="flex items-center gap-3 px-3 pt-4 pb-2">
-            <span className="bg-brand h-8 w-1 rounded-full" />
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-mute">Department</p>
-              <p className="text-sm font-medium text-white">{founder.department}</p>
-            </div>
-          </div>
-        )}
-      </article>
-    </TiltCard>
+    <article data-tilt="7" className="panel group flex h-full min-w-0 flex-col p-5">
+      <div className="relative overflow-hidden rounded-xl border border-line bg-raised">
+        <Image
+          src={founder.photo}
+          alt={`Portrait of ${founder.name}, ${founder.role} of NextGen FNT Tech`}
+          width={800}
+          height={1000}
+          sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 90vw"
+          className="aspect-[4/5] w-full object-cover object-top transition duration-500 group-hover:scale-[1.04]"
+        />
+        <span className="absolute top-3 left-3 rounded-full bg-surface/90 px-3 py-1 font-mono text-[0.68rem] text-accent-text uppercase tracking-telemetry shadow-soft">
+          <T>Founder</T> <N>{String(index + 1).padStart(2, "0")}</N>
+        </span>
+      </div>
+      <p className="mt-6 font-mono text-[0.72rem] font-medium text-accent-text uppercase tracking-telemetry">
+        <T>{founder.role}</T>
+      </p>
+      <h3 className="mt-2 text-2xl leading-snug font-semibold tracking-tight">{founder.name}</h3>
+      <p className="mt-4 flex items-center gap-2.5 border-t border-line pt-4 text-[0.95rem] text-muted">
+        <GraduationCap size={17} aria-hidden className="shrink-0 text-accent2" />
+        <T>{founder.department}</T>
+      </p>
+    </article>
   );
 }
