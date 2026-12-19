@@ -36,10 +36,13 @@ export function MobileMenu() {
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen((o) => !o)}
-        className="btn btn-primary focus-ring !gap-1.5 !px-4 !py-2"
+        aria-label="Menu"
+        className="btn btn-primary focus-ring !gap-1.5 !px-3 !py-2 sm:!px-4"
       >
         {open ? <X size={16} aria-hidden /> : <Menu size={16} aria-hidden />}
-        <T>Menu</T>
+        <span className="hidden sm:inline">
+          <T>Menu</T>
+        </span>
       </button>
       {open ? (
         <nav
