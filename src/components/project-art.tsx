@@ -6,7 +6,6 @@ type Kind = "ai" | "vision" | "robotics" | "software" | "web" | "experimental" |
 
 const stroke = {
   fill: "none",
-  stroke: "url(#art-grad)",
   strokeWidth: 2,
   strokeLinecap: "round",
   strokeLinejoin: "round",
@@ -20,14 +19,14 @@ const drawings: Record<Kind, React.ReactNode> = {
       {[130, 190].map((y) => <circle key={`c${y}`} cx="270" cy={y} r="11" />)}
       {[70, 130, 190, 250].flatMap((y) => [100, 160, 220].map((y2) => <path key={`${y}-${y2}`} d={`M79 ${y} L161 ${y2}`} opacity=".45" />))}
       {[100, 160, 220].flatMap((y) => [130, 190].map((y2) => <path key={`x${y}-${y2}`} d={`M179 ${y} L259 ${y2}`} opacity=".6" />))}
-      <circle cx="170" cy="160" r="4" fill="#00c8ff" className="animate-pulse" />
+      <circle cx="170" cy="160" r="4" fill="currentColor" className="animate-pulse" />
     </g>
   ),
   vision: (
     <g {...stroke}>
       <path d="M40 160 Q170 60 300 160 Q170 260 40 160 Z" />
       <circle cx="170" cy="160" r="44" />
-      <circle cx="170" cy="160" r="16" fill="#00c8ff" opacity=".5" />
+      <circle cx="170" cy="160" r="16" fill="currentColor" opacity=".5" />
       <path d="M30 70 V40 H60 M280 40 H310 V70 M310 250 V280 H280 M60 280 H30 V250" />
       <rect x="210" y="80" width="70" height="52" strokeDasharray="6 6" className="animate-pulse" />
     </g>
@@ -107,23 +106,58 @@ export function kindFor(category: string, title = ""): Kind {
   return "ai";
 }
 
-/** Fills its parent with a photo, or with the category illustration when there is none. */
-export function ArtLayer({ category, title, image }: { category: string; title: string; image?: string | null }) {
+/**
+ * Fills its parent with a photo, or with the category illustration when there is none.
+ * `tone="light"` (default) suits the light company pages; `tone="dark"` the earlier dark pages.
+ */
+export function ArtLayer({
+  category,
+  title,
+  image,
+  tone = "light",
+}: {
+  category: string;
+  title: string;
+  image?: string | null;
+  tone?: "light" | "dark";
+}) {
   if (image) {
     return <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />;
   }
+  const dark = tone === "dark";
+  const gid = dark ? "art-grad-dark" : "art-grad-light";
   return (
-    <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,#1b2a5a_0%,#101827_45%,#080b12_100%)]" aria-hidden="true">
-      <div className="absolute inset-0 bg-[linear-gradient(rgb(0_200_255/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(0_200_255/0.07)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_75%)]" />
-      <div className="absolute top-1/2 left-1/2 h-2/3 w-2/3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgb(0_200_255/0.18),transparent_65%)] blur-xl" />
-      <svg viewBox="0 0 340 320" className="absolute inset-0 m-auto h-[78%] w-[78%] drop-shadow-[0_0_14px_rgb(0_200_255/0.35)]">
+    <div
+      className={`absolute inset-0 ${
+        dark
+          ? "bg-[radial-gradient(circle_at_70%_20%,#1b2a5a_0%,#101827_45%,#080b12_100%)]"
+          : "bg-[radial-gradient(circle_at_75%_15%,#ffe3cf_0%,#fff7f1_40%,#eef3ff_100%)]"
+      }`}
+      aria-hidden="true"
+    >
+      <div
+        className={`absolute inset-0 [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_75%)] ${
+          dark
+            ? "bg-[linear-gradient(rgb(0_200_255/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(0_200_255/0.07)_1px,transparent_1px)]"
+            : "bg-[linear-gradient(rgb(59_108_230/0.09)_1px,transparent_1px),linear-gradient(90deg,rgb(59_108_230/0.09)_1px,transparent_1px)]"
+        }`}
+      />
+      <div
+        className={`absolute top-1/2 left-1/2 h-2/3 w-2/3 -translate-x-1/2 -translate-y-1/2 rounded-full blur-xl ${
+          dark ? "bg-[radial-gradient(circle,rgb(0_200_255/0.18),transparent_65%)]" : "bg-[radial-gradient(circle,rgb(240_100_14/0.14),transparent_65%)]"
+        }`}
+      />
+      <svg
+        viewBox="0 0 340 320"
+        className={`absolute inset-0 m-auto h-[78%] w-[78%] ${dark ? "text-[#00c8ff]" : "text-[#3b6ce6]"} ${dark ? "drop-shadow-[0_0_14px_rgb(0_200_255/0.35)]" : "drop-shadow-[0_8px_14px_rgb(240_100_14/0.25)]"}`}
+      >
         <defs>
-          <linearGradient id="art-grad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#8b7bff" />
-            <stop offset="1" stopColor="#00c8ff" />
+          <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor={dark ? "#8b7bff" : "#f0640e"} />
+            <stop offset="1" stopColor={dark ? "#00c8ff" : "#3b6ce6"} />
           </linearGradient>
         </defs>
-        {drawings[kindFor(category, title)]}
+        <g stroke={`url(#${gid})`}>{drawings[kindFor(category, title)]}</g>
       </svg>
     </div>
   );

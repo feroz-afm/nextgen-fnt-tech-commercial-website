@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArtLayer } from "@/components/card-slider/project-art";
+import { ArtLayer } from "@/components/project-art";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
 import { solutions } from "@/lib/content";
@@ -32,7 +32,7 @@ export default function SolutionsPage() {
           <Reveal key={s.slug}>
             <article id={s.slug} className="grid scroll-mt-28 overflow-hidden rounded-3xl border border-white/10 bg-[#101827]/70 backdrop-blur-md md:grid-cols-2">
               <div className={`relative min-h-[260px] ${i % 2 ? "md:order-2" : ""}`}>
-                <ArtLayer category={s.category} title={s.title} />
+                <ArtLayer tone="dark" category={s.category} title={s.title} />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                 <span className="absolute bottom-5 left-6 text-5xl font-extrabold text-white/90">0{i + 1}</span>
               </div>
