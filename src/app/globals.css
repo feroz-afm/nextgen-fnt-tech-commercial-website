@@ -147,3 +147,132 @@ a [data-l="bn"],
 label [data-l="bn"] {
   line-height: 1.4;
 }
+
+@layer components {
+  .page-x {
+    @apply mx-auto w-full max-w-[72rem] px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply font-mono text-[0.8rem] font-medium uppercase tracking-telemetry text-muted;
+  }
+  .kicker-line {
+    @apply inline-flex items-center gap-2.5 font-mono text-[0.78rem] font-medium uppercase tracking-telemetry text-accent-text;
+  }
+
+  /* Card with a soft light that follows the pointer (PointerFX sets --mx/--my). */
+  .panel {
+    @apply relative isolate rounded-2xl border border-line bg-surface shadow-soft;
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.3s ease,
+      transform 0.25s ease-out;
+    transform-style: preserve-3d;
+  }
+  .panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+      22rem circle at var(--mx, 50%) var(--my, 50%),
+      rgb(var(--accent) / 0.12),
+      rgb(var(--accent2) / 0.05) 45%,
+      transparent 65%
+    );
+  }
+  .panel:hover::before {
+    opacity: 1;
+  }
+  /* thin colour rim along the top edge */
+  .panel::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    border-radius: 1rem 1rem 0 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgb(var(--accent)), rgb(var(--accent2)) 55%, rgb(var(--teal)));
+    opacity: 0.8;
+  }
+  .panel.no-rim::after,
+  .panel.border-dashed::after {
+    display: none;
+  }
+  .panel:hover {
+    border-color: rgb(var(--accent) / 0.45);
+    box-shadow:
+      0 2px 4px rgb(20 20 40 / 0.04),
+      0 30px 60px -24px rgb(240 100 14 / 0.28);
+    will-change: transform;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-fg/25 bg-transparent px-6 py-3 text-sm font-semibold text-fg disabled:opacity-60;
+    transition:
+      transform 0.2s ease-out,
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .btn:hover {
+    @apply border-accent bg-accent text-on-accent;
+  }
+  .btn-primary {
+    @apply relative overflow-hidden border-accent bg-accent text-on-accent;
+  }
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%);
+    transform: translateX(-120%);
+  }
+  .btn-primary:hover::after {
+    transform: translateX(120%);
+    transition: transform 0.7s ease;
+  }
+  .btn-primary:hover {
+    box-shadow: var(--shadow-glow);
+  }
+  /* Phitron-style yellow call to action */
+  .btn-sun {
+    @apply border-transparent bg-[#fcd34d] text-[#1b1b23];
+    box-shadow:
+      0 0 0 6px rgb(252 211 77 / 0.25),
+      0 18px 36px -16px rgb(234 179 8 / 0.8);
+  }
+  .btn-sun:hover {
+    @apply border-transparent bg-[#fbbf24] text-[#1b1b23];
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+  }
+
+  /* big outlined word behind hero headings */
+  .ghost-text {
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(var(--fg) / 0.09);
+    user-select: none;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-line bg-bg px-4 py-3 text-[0.95rem] text-fg outline-none transition placeholder:text-muted/70 focus:border-accent focus:ring-4 focus:ring-accent/15;
+  }
+  .field-label {
+    @apply grid gap-2 text-sm font-medium text-fg;
+  }
+}
+
+[data-tilt] {
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out;
+  will-change: transform;
+}
+.magnetic {
+  transition: transform 0.2s ease-out;
+}
