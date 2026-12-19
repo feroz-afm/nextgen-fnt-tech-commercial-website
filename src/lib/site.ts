@@ -25,18 +25,29 @@ export const site = {
 export const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, "")}`;
 export const emailHref = `mailto:${site.contact.email}`;
 
-export type NavItem = { href: string; label: string };
+export type NavItem = { href: string; label: string; summary?: string };
 
-/** Main menu, in the order of the brief. */
+/** Main menu, in the order of the brief. The summary line shows in the mobile menu. */
 export const navLinks: NavItem[] = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/technologies", label: "Technologies" },
-  { href: "/research", label: "Research" },
-  { href: "/projects", label: "Projects" },
-  { href: "/founders", label: "Founders" },
-  { href: "/contact", label: "Contact" },
+  { href: "/", label: "Home", summary: "Start here: who we are and what we build" },
+  { href: "/about", label: "About", summary: "Who we are, our approach, vision and mission" },
+  { href: "/technologies", label: "Technologies", summary: "The six technology areas we work in" },
+  { href: "/research", label: "Research", summary: "The questions we want to explore" },
+  { href: "/projects", label: "Projects", summary: "Our projects and portfolio" },
+  { href: "/founders", label: "Founders", summary: "Meet the three founders" },
+  { href: "/contact", label: "Contact", summary: "Email, phone, Facebook and a message form" },
 ];
 
-/** Footer-only links. */
+/** Footer and mobile-menu extras. */
 export const moreLinks: NavItem[] = [{ href: "/news", label: "News & Updates" }];
+
+/** Words in the scrolling ticker on the home page. */
+export const marqueeItems = [
+  "AI & Machine Learning",
+  "Computer Vision",
+  "Robotics & Automation",
+  "Software Development",
+  "Web Development",
+  "3D Printing: coming soon",
+  "A Fikron Group Company",
+];
