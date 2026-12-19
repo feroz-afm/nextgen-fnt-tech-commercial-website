@@ -20,11 +20,15 @@ News categories: `Announcement`, `Research Update`, `New Project`, `Technology I
 | --- | --- |
 | Company name, tagline, headline, vision, parent company, Facebook | `src/lib/site.ts` |
 | Email and phone | `src/lib/site.ts` defaults, or `.env` (`NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE`) |
-| Menu items | `src/lib/site.ts` → `navLinks`, `moreLinks` |
+| Menu items (and the line under each in the mobile menu) | `src/lib/site.ts` → `navLinks`, `moreLinks` |
+| Words in the home ticker | `src/lib/site.ts` → `marqueeItems` |
+| Bangla text for everything | `src/i18n/bn.ts` ([i18n.md](i18n.md)) |
+| Home page sections | `src/components/home/` |
 | Technologies (six areas, "coming soon") | `src/lib/technologies.ts` |
 | Research areas | `src/lib/research.ts` |
-| Founders: names, roles, departments, photos | `src/lib/founders.ts`, photos in `public/founders/` |
+| Founders: names, roles (all three are "Founder"), departments, photos | `src/lib/founders.ts`, photos in `public/founders/` |
 | About page text (approach, mission) | `src/app/about/page.tsx` |
+| Facts on the home page (3 founders, 6 areas…) | `src/components/home/about.tsx` |
 | Starter content for a new database | `src/lib/sample-data.ts` |
 | Logo, banner and share image | `public/images/logo.png`, `fikron-banner.png`, `og.jpg` |
 
@@ -40,6 +44,10 @@ If the live database was created before this redesign, it may still hold the ear
 ## Founder photos
 
 Portraits are 800 × 1000 JPEG (4:5). To change one, replace the file in `public/founders/` with the same name and size.
+
+## Translating new content
+
+When you add a project or news post in the admin panel, its title shows in English in both languages until you add the same English text with its Bangla to `src/i18n/bn.ts`.
 
 ## Writing rules
 
