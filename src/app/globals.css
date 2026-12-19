@@ -90,3 +90,33 @@ html {
     outline-offset: 2px;
   }
 }
+
+/* ------------------------------------------------------------------
+   CALM MODE – stops animation and transitions across the site.
+   Set before first paint (layout.tsx), also on for reduced motion.
+   ------------------------------------------------------------------ */
+html[data-calm="true"] *,
+html[data-calm="true"] *::before,
+html[data-calm="true"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+html[data-calm="true"] [data-tilt],
+html[data-calm="true"] .magnetic,
+html[data-calm="true"] .btn,
+html[data-calm="true"] .foot-chip,
+html[data-calm="true"] .foot-card {
+  transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
