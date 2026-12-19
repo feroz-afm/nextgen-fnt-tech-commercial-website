@@ -19,9 +19,9 @@ export function HomeResearch() {
         intro: "The questions we want to explore, from intelligent systems to hands-on engineering. These are interests, not finished results.",
       }}
     >
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
         {researchAreas.map((r, i) => (
-          <Reveal key={r.id} delay={(i % 3) * 80} className={i === 0 ? "h-full lg:row-span-2" : "h-full"}>
+          <Reveal key={r.id} delay={(i % 3) * 80} className={`h-full ${i < 3 ? "lg:col-span-2" : "lg:col-span-3"} ${i === 4 ? "md:col-span-2 lg:col-span-3" : ""}`}>
             <Link href={`/research#${r.id}`} className="panel group flex h-full flex-col p-6">
               <div className="flex items-start justify-between gap-3">
                 <ResearchIcon id={r.id} />
@@ -33,16 +33,10 @@ export function HomeResearch() {
               <p className="mt-3 flex-1 leading-7 text-muted">
                 <T>{r.summary}</T>
               </p>
-              {i === 0 ? (
-                <ul className="mt-5 grid gap-2 border-t border-line pt-5 text-sm">
-                  {r.questions.map((q) => (
-                    <li key={q} className="flex gap-2.5">
-                      <span className="font-semibold text-accent">?</span>
-                      <T>{q}</T>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
+              <p className="mt-4 flex gap-2.5 border-t border-line pt-4 text-sm leading-6">
+                <span className="font-semibold text-accent">?</span>
+                <T>{r.questions[0]}</T>
+              </p>
               <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent-text">
                 <T>Read more</T> <ArrowRight size={15} aria-hidden className="transition group-hover:translate-x-1" />
               </span>
