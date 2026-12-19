@@ -1,6 +1,7 @@
+import { FolderKanban, Info } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { PageHero } from "@/components/page-hero";
+import T from "@/i18n/T";
+import { PageShell } from "@/components/page-shell";
 import { listProjects } from "@/lib/data";
 import { ProjectGrid } from "./project-grid";
 
@@ -11,25 +12,30 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 /** Projects & Portfolio with a category filter. Placeholders are labelled until real projects are added. */
-export default async function ProjectsPage() {
-  const projects = await listProjects();
+export default async function ProjectsPage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
+  const [{ category }, projects] = await Promise.all([searchParams, listProjects()]);
   const hasSamples = projects.some((p) => p.isSample);
 
   return (
-    <>
-      <PageHero
-        kicker="Projects & portfolio"
-        title={<>From idea to <span className="text-gradient">prototype.</span></>}
-        lead="Our projects across AI, computer vision, robotics, software and the web. Filter by category and open any card for details."
-      />
-      <section className="container-x pb-16">
-        {hasSamples && (
-          <p className="mb-8 rounded-2xl border border-org/30 bg-org/5 px-5 py-4 text-sm text-mute">
-            <strong className="text-org">Note:</strong> cards marked “Placeholder” show where real projects will appear. They are not
-            completed projects.
+    <PageShell
+      crumb="Projects"
+      tint="teal"
+      icon={<FolderKanban size={34} strokeWidth={1.6} />}
+      eyebrow="Projects & portfolio"
+      title="From idea to prototype."
+      intro="Our projects across AI, computer vision, robotics, software and the web. Filter by category and open any card for details."
+    >
+      <section className="page-x pb-20">
+        {hasSamples ? (
+          <p className="mb-8 flex gap-3 rounded-2xl border border-amber-300 bg-amber-50 px-5 py-4 text-sm leading-6 text-amber-900">
+            <Info size={18} aria-hidden className="mt-0.5 shrink-0" />
+            <span>
+              <T>Cards marked “Placeholder” show where real projects will appear. They are not completed projects.</T>
+            </span>
           </p>
-        )}
+        ) : null}
         <ProjectGrid
+          initial={category}
           projects={projects.map((p) => ({
             id: p.id,
             title: p.title,
@@ -41,10 +47,6 @@ export default async function ProjectsPage() {
           }))}
         />
       </section>
-      <section className="container-x py-16 text-center">
-        <h2 className="text-3xl font-bold">Have a project idea?</h2>
-        <Link href="/contact" className="btn btn-primary mt-6">Let&apos;s talk</Link>
-      </section>
-    </>
+    </PageShell>
   );
 }
