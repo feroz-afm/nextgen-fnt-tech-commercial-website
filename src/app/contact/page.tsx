@@ -1,6 +1,10 @@
+import { Mail, MapPin, MessageSquare, Phone } from "lucide-react";
 import type { Metadata } from "next";
-import { PageHero } from "@/components/page-hero";
+import T from "@/i18n/T";
+import { InquiryPanel } from "@/components/inquiry-panel";
+import { PageShell } from "@/components/page-shell";
 import { FacebookIcon } from "@/components/social-links";
+import { Block } from "@/components/ui/section";
 import { hasDatabase } from "@/db";
 import { emailHref, phoneHref, site } from "@/lib/site";
 import { ContactForm } from "./contact-form";
@@ -11,85 +15,89 @@ export const metadata: Metadata = {
 };
 export const dynamic = "force-dynamic";
 
-const channels = [
-  {
-    label: "Email",
-    value: site.contact.email,
-    href: emailHref,
-    icon: <path d="M3 6h18v12H3zM3 7l9 6 9-6" />,
-  },
-  {
-    label: "Phone",
-    value: site.contact.phone,
-    href: phoneHref,
-    icon: <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />,
-  },
-];
-
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ topic?: string }> }) {
   const { topic } = await searchParams;
   const formReady = hasDatabase();
 
+  const channels = [
+    { icon: <Mail className="h-5 w-5" />, label: "Email", value: site.contact.email, href: emailHref },
+    { icon: <Phone className="h-5 w-5" />, label: "Phone", value: site.contact.phone, href: phoneHref },
+    { icon: <FacebookIcon className="h-5 w-5" />, label: "Facebook", value: "NextGen FNT Tech", href: site.social.facebook, external: true },
+    { icon: <MapPin className="h-5 w-5" />, label: "Location", value: site.contact.address },
+  ];
+
   return (
-    <>
-      <PageHero
-        kicker="Contact"
-        title={<>Let&apos;s build <span className="text-gradient">together.</span></>}
-        lead="Have an idea, a question or a collaboration in mind? Reach us directly or send a message."
-      />
-      <section className="container-x grid items-start gap-8 pb-20 lg:grid-cols-[1fr_380px]">
-        <div className="rounded-[28px] border border-white/10 bg-[#101827]/70 p-6 backdrop-blur-md sm:p-10">
-          <h2 className="text-2xl font-bold">Send a message</h2>
+    <PageShell
+      crumb="Contact"
+      tint="teal"
+      icon={<MessageSquare size={34} strokeWidth={1.6} />}
+      eyebrow="Contact"
+      title="Let's build together."
+      intro="Have an idea, a question or a collaboration in mind? Reach us directly or send a message."
+      cta={false}
+    >
+      <section className="page-x grid items-start gap-8 pb-20 lg:grid-cols-[1fr_22rem]">
+        <div className="panel p-6 sm:p-9" data-tilt="0">
+          <h2 className="text-2xl font-semibold">
+            <T>Send a message</T>
+          </h2>
           {formReady ? (
-            <p className="mt-2 mb-8 text-sm text-mute">Messages go straight to our team inbox.</p>
+            <p className="mt-2 mb-8 text-sm text-muted">
+              <T>Messages go straight to our team inbox.</T>
+            </p>
           ) : (
-            <p className="mt-3 mb-8 rounded-xl border border-org/30 bg-org/5 px-4 py-3 text-sm text-mute">
-              The online form is not connected yet. Until it is, please email us at{" "}
-              <a href={emailHref} className="text-pink underline">{site.contact.email}</a>.
+            <p className="mt-3 mb-8 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+              <T>The online form is not connected yet. Until it is, please email us at</T>{" "}
+              <a href={emailHref} className="font-semibold underline">
+                {site.contact.email}
+              </a>
             </p>
           )}
           <ContactForm subject={topic?.slice(0, 120)} />
         </div>
 
-        <div className="grid gap-4">
-          {channels.map((c) => (
-            <a
-              key={c.label}
-              href={c.href}
-              className="group flex items-center gap-4 rounded-3xl border border-white/10 bg-[#101827]/70 p-5 backdrop-blur-md transition hover:border-pink/40"
-            >
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-pink/30 bg-pink/10 text-pink">
-                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
+        <ul className="grid gap-3">
+          {channels.map((c, i) => {
+            const body = (
+              <>
+                <span className="foot-ico" aria-hidden>
                   {c.icon}
-                </svg>
-              </span>
-              <span className="min-w-0">
-                <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-mute">{c.label}</span>
-                <span className="block truncate font-semibold group-hover:text-pink">{c.value}</span>
-              </span>
-            </a>
-          ))}
-          <a
-            href={site.social.facebook}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-center gap-4 rounded-3xl border border-white/10 bg-[#101827]/70 p-5 backdrop-blur-md transition hover:border-pink/40"
-          >
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-pink/30 bg-pink/10 text-pink">
-              <FacebookIcon className="h-5 w-5" />
-            </span>
-            <span>
-              <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-mute">Facebook</span>
-              <span className="block font-semibold group-hover:text-pink">NextGen FNT Tech</span>
-            </span>
-          </a>
-          <div className="rounded-3xl border border-white/10 p-5 text-sm text-mute">
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em]">Location</p>
-            <p className="mt-1 text-white">{site.contact.address}</p>
-            <p className="mt-3">{site.name} · {site.parent}</p>
-          </div>
-        </div>
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-mono text-[0.68rem] uppercase tracking-telemetry opacity-70">
+                    <T>{c.label}</T>
+                  </span>
+                  <span className="block font-semibold break-all">
+                    <T>{c.value}</T>
+                  </span>
+                </span>
+              </>
+            );
+            return (
+              <li key={c.label}>
+                {c.href ? (
+                  <a
+                    href={c.href}
+                    {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className={`focus-ring foot-card c${i % 4}`}
+                  >
+                    {body}
+                  </a>
+                ) : (
+                  <div className={`foot-card c${i % 4}`}>{body}</div>
+                )}
+              </li>
+            );
+          })}
+          <li className="panel no-rim mt-2 p-5 text-sm text-muted">
+            {site.name} · <T>{site.parent}</T>
+          </li>
+        </ul>
       </section>
-    </>
+
+      <Block title="Or prepare an email" intro="Pick a topic and we will write the first lines for you." muted>
+        <InquiryPanel />
+      </Block>
+    </PageShell>
   );
 }
