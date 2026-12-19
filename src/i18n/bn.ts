@@ -135,4 +135,55 @@ export const bn: Record<string, string> = {
   "What we plan to explore": "যা নিয়ে কাজের পরিকল্পনা আছে",
   "3D printing and prototyping is not available yet. Follow our news for updates.":
     "থ্রিডি প্রিন্টিং ও প্রোটোটাইপিং এখনো চালু হয়নি। আপডেটের জন্য আমাদের খবর দেখুন।",
+
+  // ---- Way of working
+  "From an idea": "একটি আইডিয়া থেকে",
+  "to innovation": "উদ্ভাবন পর্যন্ত",
+  "Every project at NextGen FNT Tech follows the same four steps.": "নেক্সটজেন এফএনটি টেকের প্রতিটি প্রজেক্ট একই চারটি ধাপে এগোয়।",
+  Explore: "অন্বেষণ",
+  Experiment: "পরীক্ষা",
+  Engineer: "নির্মাণ",
+  Share: "শেয়ার",
+  "Study emerging technologies and the problems they can solve.": "নতুন প্রযুক্তি আর তা দিয়ে কোন সমস্যার সমাধান হয় তা শেখা।",
+  "Turn ideas into quick prototypes, test them and learn.": "আইডিয়া থেকে দ্রুত প্রোটোটাইপ বানানো, পরীক্ষা করা আর শেখা।",
+  "Develop what works into reliable, practical solutions.": "যা কাজ করে তাকে নির্ভরযোগ্য, বাস্তব সমাধানে পরিণত করা।",
+  "Document what we learn and share progress openly.": "যা শিখি তা লিখে রাখা আর অগ্রগতি খোলাখুলি শেয়ার করা।",
+
+  // ---- Research
+  "Research & innovation": "গবেষণা ও উদ্ভাবন",
+  "Research & Innovation": "গবেষণা ও উদ্ভাবন",
+  "Curious by design.": "কৌতূহলই আমাদের চালিকাশক্তি।",
+  "The questions we want to explore, from intelligent systems to hands-on engineering. These are interests, not finished results.":
+    "বুদ্ধিমান সিস্টেম থেকে হাতে-কলমে প্রকৌশল, যে প্রশ্নগুলোর উত্তর আমরা খুঁজতে চাই। এগুলো আগ্রহের বিষয়, শেষ হওয়া ফলাফল নয়।",
+  Exploring: "অন্বেষণ চলছে",
+  "Status: exploring": "অবস্থা: অন্বেষণ চলছে",
+  "Read more": "আরও পড়ুন",
+  "Artificial Intelligence Research": "কৃত্রিম বুদ্ধিমত্তা গবেষণা",
+  "Studying how learning systems can be made more accurate, efficient and useful in everyday problems.":
+    "শেখার সিস্টেমকে কীভাবে আরও নির্ভুল, দক্ষ আর দৈনন্দিন সমস্যায় কাজের করা যায়, তা নিয়ে পড়াশোনা।",
+  "How can small datasets train reliable models?": "ছোট ডেটাসেট দিয়ে কীভাবে নির্ভরযোগ্য মডেল শেখানো যায়?",
+  "Where can AI support people's decisions?": "মানুষের সিদ্ধান্তে এআই কোথায় সাহায্য করতে পারে?",
+  "Computer Vision Applications": "কম্পিউটার ভিশনের প্রয়োগ",
+  "Exploring how cameras and vision models can recognise, measure and track the world around them.":
+    "ক্যামেরা ও ভিশন মডেল কীভাবে চারপাশের জিনিস চিনতে, মাপতে আর অনুসরণ করতে পারে তা অন্বেষণ।",
+  "Which tasks can run in real time on low-cost hardware?": "কম দামের হার্ডওয়্যারে কোন কাজগুলো রিয়েল টাইমে চালানো যায়?",
+  "How do we keep vision systems robust in real conditions?": "বাস্তব পরিবেশে ভিশন সিস্টেমকে কীভাবে মজবুত রাখা যায়?",
+  "Intelligent Automation": "বুদ্ধিমান অটোমেশন",
+  "Combining sensors, control and AI so machines can take on repetitive work safely.":
+    "সেন্সর, নিয়ন্ত্রণ আর এআই মিলিয়ে যন্ত্র যেন নিরাপদে একঘেয়ে কাজ করতে পারে।",
+  "Which manual processes are good candidates for automation?": "কোন হাতের কাজগুলো অটোমেশনের জন্য উপযুক্ত?",
+  "How do robots and people work side by side?": "রোবট আর মানুষ কীভাবে পাশাপাশি কাজ করে?",
+  "Engineering Experiments": "প্রকৌশল পরীক্ষা",
+  "Building and testing prototypes to learn quickly what works, and why.": "প্রোটোটাইপ বানিয়ে ও পরীক্ষা করে দ্রুত শেখা কী কাজ করে, আর কেন।",
+  "How fast can an idea become a working prototype?": "একটি আইডিয়া কত দ্রুত চালু প্রোটোটাইপ হতে পারে?",
+  "What do we learn when a design fails?": "কোনো ডিজাইন ব্যর্থ হলে আমরা কী শিখি?",
+  "Innovative Technology Solutions": "উদ্ভাবনী প্রযুক্তি সমাধান",
+  "Connecting AI, hardware and software to explore practical answers to real problems.":
+    "এআই, হার্ডওয়্যার আর সফটওয়্যার জুড়ে বাস্তব সমস্যার কার্যকর উত্তর খোঁজা।",
+  "Which local problems can technology help with?": "দেশের কোন সমস্যায় প্রযুক্তি সাহায্য করতে পারে?",
+  "How do we keep solutions simple and affordable?": "সমাধান কীভাবে সহজ আর সাশ্রয়ী রাখা যায়?",
+  "Questions that drive us.": "যে প্রশ্নগুলো আমাদের এগিয়ে নেয়।",
+  "These are the areas we are interested in exploring. As our research develops, we will share progress and results in News & Updates.":
+    "এগুলো আমাদের আগ্রহের ক্ষেত্র। গবেষণা যত এগোবে, অগ্রগতি ও ফলাফল খবর ও আপডেটে শেয়ার করব।",
+  "Questions we want to explore": "যে প্রশ্নগুলোর উত্তর খুঁজতে চাই",
 };
