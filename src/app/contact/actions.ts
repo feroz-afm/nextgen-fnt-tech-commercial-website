@@ -1,7 +1,6 @@
 "use server";
 
 import { getDb, hasDatabase, schema } from "@/db";
-import { site } from "@/lib/site";
 import { contactSchema, fieldErrors, type FormState } from "@/lib/validation";
 
 /**
@@ -24,7 +23,7 @@ export async function sendMessage(_prev: FormState, formData: FormData): Promise
   if (!hasDatabase()) {
     return {
       ok: false,
-      message: `The online form is not connected yet, so this message was not sent. Please email us at ${site.contact.email} instead.`,
+      message: "The online form is not connected yet, so this message was not sent. Please email us instead.",
     };
   }
 
