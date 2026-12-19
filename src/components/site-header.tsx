@@ -16,11 +16,11 @@ export function SiteHeader() {
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:pt-5">
       <div className="pointer-events-auto relative w-full max-w-6xl rounded-[1.75rem] border border-line bg-bg/80 shadow-soft backdrop-blur-xl min-[1180px]:rounded-full">
-        <div className="flex items-center gap-2 px-3 py-2 sm:gap-3 sm:px-4">
+        <div className="flex items-center gap-1.5 px-2.5 py-2 sm:gap-3 sm:px-4">
           <Link href="/" className="focus-ring flex shrink-0 items-center gap-2.5 rounded-full" aria-label={`${site.name}, home`}>
-            <Image src="/images/logo.png" alt="" width={38} height={38} className="rounded-xl" priority />
+            <Image src="/images/logo.png" alt="" width={38} height={38} className="h-9 w-9 rounded-xl sm:h-[38px] sm:w-[38px]" priority />
             <span className="leading-none">
-              <span className="block font-[family-name:var(--font-display)] text-[1.02rem] font-bold tracking-tight">
+              <span className="block font-[family-name:var(--font-display)] text-[0.95rem] font-bold tracking-tight whitespace-nowrap sm:text-[1.02rem]">
                 NextGen <span className="text-accent">FNT</span> Tech
               </span>
               <span className="mt-1 hidden font-mono text-[0.6rem] text-muted uppercase tracking-telemetry sm:block">{site.tagline}</span>
@@ -42,7 +42,7 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <div className="ml-auto flex items-center gap-2 min-[1180px]:ml-2">
+          <div className="ml-auto flex items-center gap-1.5 sm:gap-2 min-[1180px]:ml-2">
             <LangToggle />
             <Link href="/contact" className="btn btn-primary focus-ring hidden !px-5 !py-2.5 min-[1180px]:inline-flex">
               <T>Let&apos;s Talk</T>
