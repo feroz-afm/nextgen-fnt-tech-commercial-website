@@ -69,14 +69,14 @@ export function PageShell({
           <div className="page-x flex flex-wrap items-center justify-between gap-6">
             <Reveal className="max-w-2xl">
               <p className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight sm:text-3xl">
-                <T>Have an idea, a question or a project in mind?</T>
+                <T>Have a project in mind?</T>
               </p>
               <p className="mt-2 text-muted">
-                <T>Tell us what you are thinking. We read every message.</T>
+                <T>Tell us about it. We read every message.</T>
               </p>
             </Reveal>
             <Link href="/contact" className="btn btn-primary focus-ring">
-              <T>Start a conversation</T> <ArrowRight size={16} aria-hidden />
+              <T>Start your project</T> <ArrowRight size={16} aria-hidden />
             </Link>
           </div>
         </section>

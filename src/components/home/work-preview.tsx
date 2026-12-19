@@ -18,7 +18,7 @@ export function HomeWork({ posts }: { posts: PostItem[] }) {
         id: "work",
         eyebrow: "Projects & news",
         title: "Our work is just beginning.",
-        intro: "Projects across AI, computer vision, robotics, software and the web will be published here as they take shape.",
+        intro: "Projects across AI & ML, robotics, software and the web will be published here as they take shape.",
       }}
     >
       <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr]">
@@ -27,7 +27,7 @@ export function HomeWork({ posts }: { posts: PostItem[] }) {
             <p className="eyebrow">
               <T>Project categories</T>
             </p>
-            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <div className="mt-5 grid grid-cols-2 gap-3">
               {projectCategories.map((c) => (
                 <Link
                   key={c}

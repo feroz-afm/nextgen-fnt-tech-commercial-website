@@ -13,9 +13,9 @@ const lines = [
 ];
 
 const highlights = [
-  { icon: BrainCircuit, label: "AI & ML", value: "Learning from data", pos: "left-[-3%] top-[3%]", color: "c0" },
-  { icon: Bot, label: "Robotics", value: "Machines that move", pos: "right-[-4%] top-[13%]", color: "c2" },
-  { icon: Globe, label: "Web & Software", value: "Tools people use", pos: "left-[-7%] bottom-[16%]", color: "c1" },
+  { icon: BrainCircuit, label: "AI & ML", value: "Smart solutions", pos: "left-[-3%] top-[3%]", color: "c0" },
+  { icon: Bot, label: "Robotics", value: "Automation", pos: "right-[-4%] top-[13%]", color: "c2" },
+  { icon: Globe, label: "Web & Software", value: "Apps & websites", pos: "left-[-7%] bottom-[16%]", color: "c1" },
 ];
 
 /** Portrait positions inside the arch (percent of the visual). */
@@ -74,7 +74,7 @@ export function HomeHero() {
             <T>Exploring technology, developing innovative ideas, and building practical solutions for a smarter future.</T>
           </p>
           <p style={{ animationDelay: "0.65s" }} className="rise mt-4 max-w-xl text-sm leading-7 text-muted/85">
-            <T>We are a young company of three founders. Our first projects are on the way, and we share them here as they take shape.</T>
+            <T>We design and build AI & ML, robotics, software and web solutions, from the first idea to a working product.</T>
           </p>
 
           <div style={{ animationDelay: "0.75s" }} className="rise mt-10 flex flex-wrap gap-3 sm:gap-4">

@@ -13,14 +13,14 @@ import { technologies } from "@/lib/technologies";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "NextGen FNT Tech, A Fikron Group Company, explores emerging technologies and builds practical solutions through research, creativity and engineering.",
+    "NextGen FNT Tech, A Fikron Group Company, builds AI & ML, robotics, software and web solutions.",
 };
 
 const approach = [
-  { title: "Explore", text: "Study emerging technologies and the problems they can help solve." },
-  { title: "Experiment", text: "Turn ideas into prototypes quickly, test them and learn from the results." },
-  { title: "Engineer", text: "Develop what works into reliable, well-built, practical solutions." },
-  { title: "Share", text: "Document what we learn and share progress openly as we grow." },
+  { title: "Discover", text: "We listen to your idea and understand what you need." },
+  { title: "Design", text: "We plan the solution and design how it will look and work." },
+  { title: "Develop", text: "We build it, test it and improve it step by step." },
+  { title: "Deliver", text: "We launch it and help you get started." },
 ];
 
 /** About: who we are, what we do, our approach, vision and mission. */
@@ -32,7 +32,7 @@ export default function AboutPage() {
       icon={<Building2 size={34} strokeWidth={1.6} />}
       eyebrow="About us"
       title="Building the future through technology."
-      intro="NextGen FNT Tech is focused on exploring emerging technologies, developing innovative ideas, and building practical solutions through research, creativity, and engineering."
+      intro="NextGen FNT Tech is focused on exploring emerging technologies, developing innovative ideas, and building practical solutions through creativity and engineering."
     >
       <Block title="Who we are">
         <div className="grid items-center gap-10 lg:grid-cols-2">
@@ -66,10 +66,10 @@ export default function AboutPage() {
         </div>
       </Block>
 
-      <Block title="What we do" intro="We work in six areas of technology." muted>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <Block title="What we do" intro="We work in four areas of technology, and 3D printing is coming soon." muted>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {technologies.map((t, i) => (
-            <Reveal key={t.id} delay={(i % 3) * 70}>
+            <Reveal key={t.id} delay={i * 70}>
               <li>
                 <Link href={`/technologies#${t.id}`} className="panel flex items-center gap-4 p-4">
                   <TechIcon id={t.id} size={20} />
@@ -90,7 +90,7 @@ export default function AboutPage() {
         </ul>
       </Block>
 
-      <Block title="Our approach" intro="Research, creativity and engineering, in four steps.">
+      <Block title="How we work" intro="From your idea to a working product, in four steps.">
         <ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {approach.map((a, i) => (
             <Reveal key={a.title} delay={i * 90} className="h-full">
@@ -134,7 +134,7 @@ export default function AboutPage() {
                 <T>Our mission</T>
               </p>
               <p className="mt-3 font-[family-name:var(--font-display)] text-2xl leading-snug font-medium sm:text-3xl">
-                <T>To explore emerging technologies, develop innovative ideas, and build practical solutions that make a real difference.</T>
+                <T>To build practical technology solutions that make a real difference for people and businesses.</T>
               </p>
             </div>
           </Reveal>

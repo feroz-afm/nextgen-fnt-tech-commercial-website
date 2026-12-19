@@ -1,56 +1,57 @@
 export type Technology = {
-  id: "ai-ml" | "computer-vision" | "robotics" | "3d-printing" | "software" | "web";
+  id: "ai-ml" | "robotics" | "software" | "web" | "3d-printing";
   title: string;
   short: string;
   description: string;
-  /** What we explore in this area (interests, not delivered products). */
-  explores: string[];
+  /** What we build in this area. */
+  builds: string[];
   comingSoon?: boolean;
 };
 
-/** The six focus areas of NextGen FNT Tech. */
+/**
+ * The four technology areas of NextGen FNT Tech (as on the Fikron Group banner),
+ * plus 3D printing & prototyping, which is coming soon.
+ */
 export const technologies: Technology[] = [
   {
     id: "ai-ml",
     title: "Artificial Intelligence & Machine Learning",
     short: "AI & ML",
-    description: "Exploring models that learn from data to recognise patterns, make predictions and support better decisions.",
-    explores: ["Machine learning models", "Data analysis and prediction", "Natural language and intelligent assistants"],
-  },
-  {
-    id: "computer-vision",
-    title: "Computer Vision",
-    short: "Computer Vision",
-    description: "Teaching machines to see: detecting, recognising and tracking objects in images and video.",
-    explores: ["Object detection and tracking", "Image classification", "Real-time camera applications"],
+    description: "Smart systems that learn from data to recognise patterns, make predictions and automate decisions.",
+    builds: ["Machine learning models for your data", "Prediction and data analysis tools", "Chatbots and intelligent assistants"],
   },
   {
     id: "robotics",
     title: "Robotics & Automation",
     short: "Robotics",
-    description: "Designing machines and control systems that sense, move and automate repetitive work.",
-    explores: ["Robot design and control", "Sensors and embedded systems", "Intelligent automation"],
-  },
-  {
-    id: "3d-printing",
-    title: "3D Printing & Prototyping",
-    short: "3D Printing",
-    description: "Turning designs into physical prototypes to test ideas quickly before production.",
-    explores: ["Rapid prototyping", "3D modelling for print", "Custom parts and enclosures"],
-    comingSoon: true,
+    description: "Robots and control systems that sense, move and take repetitive work off people's hands.",
+    builds: ["Custom robots and controllers", "Sensors and embedded systems", "Process automation"],
   },
   {
     id: "software",
     title: "Software Development",
     short: "Software",
-    description: "Building reliable, maintainable software that turns ideas into tools people can use.",
-    explores: ["Desktop and backend applications", "APIs and integrations", "Clean, scalable architecture"],
+    description: "Reliable, maintainable software that turns ideas into tools people use every day.",
+    builds: ["Desktop and backend applications", "APIs and integrations", "Business and management systems"],
   },
   {
     id: "web",
     title: "Web Development",
     short: "Web",
-    description: "Creating fast, accessible websites and web applications with modern technology.",
-    explores: ["Modern web applications", "Interactive 3D web experiences", "Performance and accessibility"],
+    description: "Fast, accessible websites and web applications built with modern technology.",
+    builds: ["Company websites and landing pages", "Web applications and dashboards", "Interactive 3D web experiences"],
+  },
+  {
+    id: "3d-printing",
+    title: "3D Printing & Prototyping",
+    short: "3D Printing",
+    description: "Turning designs into physical prototypes and parts, quickly and accurately.",
+    builds: ["Rapid prototyping", "3D modelling for print", "Custom parts and enclosures"],
+    comingSoon: true,
   },
 ];
+
+/** The four areas we work in today. */
+export const activeTechnologies = technologies.filter((t) => !t.comingSoon);
+/** Areas that are on the way. */
+export const upcomingTechnologies = technologies.filter((t) => t.comingSoon);

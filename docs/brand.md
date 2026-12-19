@@ -23,7 +23,7 @@ Light paper background with orange actions and blue and teal tints, the same fam
 
 ## Voice
 
-- Clear and practical: say what we explore and why it matters.
+- Clear and practical: say what we build and who it helps. We are a technology company, not a research lab.
 - Honest: no invented clients, statistics or achievements; label placeholders.
 - Bilingual: every page in English and বাংলা ([i18n.md](i18n.md)).
 - Short sentences, no hype words.

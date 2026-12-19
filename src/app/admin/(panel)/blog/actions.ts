@@ -6,7 +6,7 @@ import { schema } from "@/db";
 import { adminDb, str } from "@/lib/admin";
 import { slugify } from "@/lib/format";
 
-const postCategories = ["Announcement", "Research Update", "New Project", "Technology Insight", "Upcoming Initiative"];
+const postCategories = ["Announcement", "Company Update", "New Project", "Technology Insight", "Upcoming Initiative"];
 
 function refresh() {
   revalidatePath("/admin/blog");

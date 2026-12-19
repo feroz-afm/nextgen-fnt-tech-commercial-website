@@ -4,8 +4,8 @@ Pages, layouts and server actions (Next.js App Router). Each folder is a URL.
 
 | Folder | URL | What it is |
 | --- | --- | --- |
-| `page.tsx` | `/` | Home: hero with founders, who we are + 3D sphere, technologies, way of working, research, founders, projects & news, contact |
-| `about/`, `technologies/`, `research/`, `founders/` | `/about`, … | Company pages (`/services` redirects to `/technologies`) |
+| `page.tsx` | `/` | Home: hero with founders, who we are + 3D sphere, technologies, way of working, founders, projects & news, contact |
+| `about/`, `services/`, `technologies/`, `founders/` | `/about`, … | Company pages (`/research` redirects to `/technologies`) |
 | `products/` | `/products`, `/products/[slug]` | Catalog and product pages with 3D viewer |
 | `configure/` | `/configure` | 3D configurator |
 | `compare/` | `/compare` | Robots side by side |

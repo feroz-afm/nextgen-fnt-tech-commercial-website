@@ -16,19 +16,19 @@
 
 ## About
 
-NextGen FNT Tech is focused on exploring emerging technologies, developing innovative ideas, and building practical solutions through research, creativity, and engineering. It was founded by **Md Feroz Ahmed**, **Md Toufic Hasan** and **Md Naim Babu**, Founders and Computer Science & Engineering students.
+NextGen FNT Tech is focused on exploring emerging technologies, developing innovative ideas, and building practical solutions through creativity and engineering. It was founded by **Md Feroz Ahmed**, **Md Toufic Hasan** and **Md Naim Babu**, Founders and Computer Science & Engineering students.
 
 ## Pages
 
 | Page | What it shows |
 | --- | --- |
-| Home `/` | Founders hero with 3D tilt, who we are with the interactive 3D sphere, technologies, way of working, research, founders, projects, news and contact |
-| About `/about` | Who we are, what we do, our approach, vision, mission |
-| Technologies `/technologies` | AI & ML, Computer Vision, Robotics & Automation, 3D Printing & Prototyping (coming soon), Software, Web |
-| Research `/research` | Five research interests with animated technical visuals |
+| Home `/` | Founders hero with 3D tilt, who we are with the interactive 3D sphere, technologies, way of working, founders, projects, news and contact |
+| Services `/services` | Five service categories (web, software, AI & ML, robotics & automation, 3D printing coming soon) with "Ask about this service" buttons |
+| About `/about` | Who we are, what we do, how we work, vision, mission |
+| Technologies `/technologies` | Four areas: AI & ML, Robotics & Automation, Software Development, Web Development. 3D Printing & Prototyping is coming soon |
 | Projects `/projects` | Category filter and cards with a details dialog. Placeholders are labelled until real projects are added |
 | Founders `/founders` | The three founders with their photos |
-| News `/news` | Announcements, research updates, projects, insights and initiatives. Sample posts are labelled |
+| News `/news` | Announcements, company updates, projects, insights and initiatives. Sample posts are labelled |
 | Contact `/contact` | Email, phone, Facebook and a contact form saved to the admin inbox |
 | Admin `/admin` | Projects, news posts and messages (plus the earlier shop tools) |
 

@@ -18,7 +18,7 @@ export default async function AdminBlogPage() {
         <label>
           Category
           <select name="category" defaultValue="Announcement">
-            {["Announcement", "Research Update", "New Project", "Technology Insight", "Upcoming Initiative"].map((c) => (
+            {["Announcement", "Company Update", "New Project", "Technology Insight", "Upcoming Initiative"].map((c) => (
               <option key={c}>{c}</option>
             ))}
           </select>

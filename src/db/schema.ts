@@ -71,7 +71,7 @@ export const posts = pgTable("posts", {
   title: varchar("title", { length: 200 }).notNull(),
   excerpt: text("excerpt").notNull().default(""),
   body: text("body").notNull().default(""),
-  /** Announcement, Research Update, New Project, Technology Insight or Upcoming Initiative. */
+  /** Announcement, Company Update, New Project, Technology Insight or Upcoming Initiative. */
   category: varchar("category", { length: 60 }).notNull().default("Announcement"),
   /** True for sample posts that should be replaced with real news. */
   isSample: boolean("is_sample").notNull().default(false),

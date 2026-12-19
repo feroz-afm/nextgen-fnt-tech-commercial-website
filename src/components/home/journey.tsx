@@ -1,15 +1,15 @@
-import { ChevronsRight, FlaskConical, Lightbulb, Share2, Wrench } from "lucide-react";
+import { ChevronsRight, CodeXml, PenTool, Rocket, Search } from "lucide-react";
 import T, { N } from "@/i18n/T";
 import { Reveal } from "@/components/reveal";
 
 const steps = [
-  { icon: Lightbulb, title: "Explore", text: "Study emerging technologies and the problems they can solve.", color: "c0" },
-  { icon: FlaskConical, title: "Experiment", text: "Turn ideas into quick prototypes, test them and learn.", color: "c1" },
-  { icon: Wrench, title: "Engineer", text: "Develop what works into reliable, practical solutions.", color: "c2" },
-  { icon: Share2, title: "Share", text: "Document what we learn and share progress openly.", color: "c3" },
+  { icon: Search, title: "Discover", text: "We listen to your idea and understand what you need.", color: "c0" },
+  { icon: PenTool, title: "Design", text: "We plan the solution and design how it will look and work.", color: "c1" },
+  { icon: CodeXml, title: "Develop", text: "We build it, test it and improve it step by step.", color: "c2" },
+  { icon: Rocket, title: "Deliver", text: "We launch it and help you get started.", color: "c3" },
 ];
 
-/** Phitron-style statement with a hand-drawn highlight, then our four-step way of working as a roadmap. */
+/** Phitron-style statement with a hand-drawn highlight, then how we work with clients in four steps. */
 export function HomeJourney() {
   return (
     <section aria-labelledby="journey-title" className="border-t border-line bg-surface/50 py-24 sm:py-32">
@@ -17,11 +17,11 @@ export function HomeJourney() {
         <Reveal>
           <h2 id="journey-title" className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center text-4xl leading-tight font-bold tracking-tight sm:text-6xl">
             <span>
-              <T>From an idea</T>
+              <T>From your idea</T>
             </span>
             <ChevronsRight aria-hidden className="h-10 w-10 text-teal sm:h-14 sm:w-14" strokeWidth={2.4} />
             <span className="scribble">
-              <T>to innovation</T>
+              <T>to a working product</T>
             </span>
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-center text-lg leading-8 text-muted">

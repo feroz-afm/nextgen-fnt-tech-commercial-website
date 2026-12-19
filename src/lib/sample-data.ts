@@ -63,11 +63,9 @@ export const sampleProducts = [
  */
 export const sampleProjects = [
   { slug: "placeholder-ai-ml", title: "AI & ML project", category: "AI & ML", description: "Placeholder: details of our first AI and machine learning project will be published here.", isSample: true },
-  { slug: "placeholder-computer-vision", title: "Computer vision project", category: "Computer Vision", description: "Placeholder: details of our computer vision work will be published here.", isSample: true },
   { slug: "placeholder-robotics", title: "Robotics project", category: "Robotics", description: "Placeholder: details of our robotics and automation work will be published here.", isSample: true },
   { slug: "placeholder-software", title: "Software project", category: "Software", description: "Placeholder: details of our software development work will be published here.", isSample: true },
   { slug: "placeholder-web", title: "Web development project", category: "Web Development", description: "Placeholder: details of our web development work will be published here.", isSample: true },
-  { slug: "placeholder-experimental", title: "Experimental project", category: "Experimental", description: "Placeholder: early experiments and prototypes will be shared here.", isSample: true },
 ];
 
 /** News posts. The first is the real launch announcement; the rest are labelled samples. */
@@ -79,15 +77,15 @@ export const samplePosts = [
     isSample: false,
     excerpt: "Welcome to NextGen FNT Tech, A Fikron Group Company.",
     body:
-      "We are focused on exploring technology, developing innovative ideas, and building practical solutions.\n\nOur areas of focus are artificial intelligence and machine learning, computer vision, robotics and automation, software development and web development. 3D printing and prototyping is coming soon.\n\nOur vision is to transform ideas into meaningful innovations through technology, creativity, research, and engineering.\n\nThis is just the beginning. Stay connected and be part of our journey!",
+      "We are focused on exploring technology, developing innovative ideas, and building practical solutions.\n\nOur areas of focus are artificial intelligence and machine learning, robotics and automation, software development and web development. 3D printing and prototyping is coming soon.\n\nOur vision is to transform ideas into meaningful innovations through technology, creativity, and engineering.\n\nThis is just the beginning. Stay connected and be part of our journey!",
   },
   {
-    slug: "sample-research-update",
-    title: "Research update (sample)",
-    category: "Research Update",
+    slug: "sample-company-update",
+    title: "Company update (sample)",
+    category: "Company Update",
     isSample: true,
-    excerpt: "Sample post: research progress and findings will be shared in posts like this.",
-    body: "This is sample content. Replace it with a real research update from the admin panel.",
+    excerpt: "Sample post: company news and progress will be shared in posts like this.",
+    body: "This is sample content. Replace it with a real company update from the admin panel.",
   },
   {
     slug: "sample-new-project",
@@ -102,7 +100,7 @@ export const samplePosts = [
     title: "Technology insight (sample)",
     category: "Technology Insight",
     isSample: true,
-    excerpt: "Sample post: notes and explainers on the technologies we explore.",
+    excerpt: "Sample post: notes and explainers on the technologies we work with.",
     body: "This is sample content. Replace it with a real article from the admin panel.",
   },
   {

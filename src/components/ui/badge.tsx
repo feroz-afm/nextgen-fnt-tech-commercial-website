@@ -10,7 +10,7 @@ const TONES: Record<Tone, string> = {
   blue: "border-accent2/50 text-accent2",
 };
 
-/** Small mono status label, e.g. "Exploring", "Coming soon", "Placeholder", "Sample". */
+/** Small mono status label, e.g. "Coming soon", "Placeholder", "Sample". */
 export function Badge({ tone = "muted", children }: { tone?: Tone; children: string }) {
   return (
     <span

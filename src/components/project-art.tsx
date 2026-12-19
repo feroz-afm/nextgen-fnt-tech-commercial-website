@@ -1,4 +1,4 @@
-// Abstract technical illustrations used when a project or research area has
+// Abstract technical illustrations used when a project or technology has
 // no real photo. They are clearly illustrations, never presented as project
 // photos. Each category has its own drawing on a dark blue gradient.
 

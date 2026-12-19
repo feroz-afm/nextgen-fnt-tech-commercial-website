@@ -54,6 +54,6 @@ Orders from the 3D configurator show the colour and add-ons in the item name, fo
 ## Projects and news
 
 - Projects: add a title, category, description and a video link. YouTube links play on the page.
-- Projects: use one of the categories AI & ML, Computer Vision, Robotics, Software, Web Development or Experimental so the filter on `/projects` finds them. Delete the "Placeholder" entries as real projects are added.
+- Projects: use one of the categories AI & ML, Robotics, Software or Web Development so the filter on `/projects` finds them. Delete the "Placeholder" entries as real projects are added.
 - News: choose a category, write a title, excerpt and body. Leave a blank line between paragraphs. Untick **Publish now** to save a draft. Delete the "Sample" posts when you publish real news.
 - Messages show the subject the visitor wrote; "Reply by email" fills it in.

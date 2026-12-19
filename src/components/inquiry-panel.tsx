@@ -6,9 +6,10 @@ import T from "@/i18n/T";
 import { site } from "@/lib/site";
 
 const topics = [
-  { id: "project", label: "A project idea", subject: "Project idea", body: "I have a project idea I would like to discuss with you." },
-  { id: "collab", label: "Collaboration", subject: "Collaboration", body: "I would like to explore working together." },
-  { id: "research", label: "Research", subject: "Research", body: "I am interested in your research areas." },
+  { id: "project", label: "A new project", subject: "New project", body: "I would like to start a project with NextGen FNT Tech." },
+  { id: "web", label: "A website or app", subject: "Website or app", body: "I need a website or an app." },
+  { id: "ai", label: "AI or machine learning", subject: "AI solution", body: "I am interested in an AI or machine learning solution." },
+  { id: "robotics", label: "Robotics or automation", subject: "Robotics", body: "I am interested in robotics or automation." },
   { id: "join", label: "Joining the team", subject: "Joining the team", body: "I would like to know about opportunities to join NextGen FNT Tech." },
   { id: "other", label: "Something else", subject: "Question", body: "I have a question." },
 ];

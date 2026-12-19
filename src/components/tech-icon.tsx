@@ -1,23 +1,21 @@
-import { Bot, BrainCircuit, CodeXml, Globe, Printer, ScanEye, type LucideIcon } from "lucide-react";
+import { Bot, BrainCircuit, CodeXml, Globe, Printer, type LucideIcon } from "lucide-react";
 import type { Technology } from "@/lib/technologies";
 
 const icons: Record<Technology["id"], LucideIcon> = {
   "ai-ml": BrainCircuit,
-  "computer-vision": ScanEye,
   robotics: Bot,
-  "3d-printing": Printer,
   software: CodeXml,
   web: Globe,
+  "3d-printing": Printer,
 };
 
 /** Colour pair class (.c0–.c3) for each technology, used by icon chips and accents. */
 export const techColor: Record<Technology["id"], string> = {
   "ai-ml": "c0",
-  "computer-vision": "c1",
   robotics: "c2",
-  "3d-printing": "c3",
   software: "c1",
-  web: "c2",
+  web: "c3",
+  "3d-printing": "c0",
 };
 
 /** Gradient icon chip for a technology, lifted in 3D inside tilting cards. */

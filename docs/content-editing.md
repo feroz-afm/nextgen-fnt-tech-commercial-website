@@ -10,9 +10,9 @@ Some content is edited in the admin panel, some in code files. After editing a c
 | News posts: title, category, excerpt, body, published | News |
 | Contact messages (with subject) | Messages |
 
-Project categories used by the filter: `AI & ML`, `Computer Vision`, `Robotics`, `Software`, `Web Development`, `Experimental`.
+Project categories used by the filter: `AI & ML`, `Robotics`, `Software`, `Web Development`.
 
-News categories: `Announcement`, `Research Update`, `New Project`, `Technology Insight`, `Upcoming Initiative`.
+News categories: `Announcement`, `Company Update`, `New Project`, `Technology Insight`, `Upcoming Initiative`.
 
 ## In code
 
@@ -24,8 +24,8 @@ News categories: `Announcement`, `Research Update`, `New Project`, `Technology I
 | Words in the home ticker | `src/lib/site.ts` → `marqueeItems` |
 | Bangla text for everything | `src/i18n/bn.ts` ([i18n.md](i18n.md)) |
 | Home page sections | `src/components/home/` |
-| Technologies (six areas, "coming soon") | `src/lib/technologies.ts` |
-| Research areas | `src/lib/research.ts` |
+| Technologies (four areas, plus 3D printing marked `comingSoon`) | `src/lib/technologies.ts` |
+| Services (five categories and the services in each) | `src/lib/services.ts` |
 | Founders: names, roles (all three are "Founder"), departments, photos | `src/lib/founders.ts`, photos in `public/founders/` |
 | About page text (approach, mission) | `src/app/about/page.tsx` |
 | Facts on the home page (3 founders, 6 areas…) | `src/components/home/about.tsx` |
@@ -52,5 +52,4 @@ When you add a project or news post in the admin panel, its title shows in Engli
 ## Writing rules
 
 - Do not add achievements, clients, statistics or institutions that are not real.
-- Describe research as interests and questions until there are results to share.
 - Keep "3D Printing & Prototyping" marked "Coming Soon" until it is available.

@@ -5,7 +5,8 @@ Settings, content and server helpers.
 | File | What it holds |
 | --- | --- |
 | `site.ts` | Company name, contact details, Facebook page, menu, ticker words |
-| `technologies.ts`, `research.ts`, `founders.ts` | The six technologies, five research areas and three founders |
+| `technologies.ts`, `founders.ts` | The four technology areas (plus 3D printing, coming soon) and the three founders |
+| `services.ts` | The five service categories shown on `/services` |
 | `categories.ts` | Project and news categories |
 | `preferences.ts`, `preference-keys.ts` | Language and calm-mode hooks, and the startup script |
 | `content.ts` | Compare rows, solutions and courses |

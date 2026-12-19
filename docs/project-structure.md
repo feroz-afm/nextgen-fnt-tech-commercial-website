@@ -14,7 +14,7 @@
 │   │   ├── configure/       3D configurator
 │   │   ├── products/        Catalog and product pages
 │   │   ├── checkout/        Checkout form and order server action
-│   │   └── …                about, technologies, research, projects, founders,
+│   │   └── …                about, technologies, projects, founders,
 │   │                        news, contact (+ earlier shop pages: products, cart, …)
 │   ├── components/          Reusable UI
 │   │   ├── admin/           Admin sidebar and dashboard charts
@@ -41,7 +41,7 @@
 | Change the 3D robots' names, specs, colours or add-on prices | `src/components/showcase/showcase-data.ts` |
 | Change comparison rows, solutions or courses | `src/lib/content.ts` |
 | Change the technologies | `src/lib/technologies.ts` |
-| Change research areas or founders | `src/lib/research.ts`, `src/lib/founders.ts` |
+| Change the founders | `src/lib/founders.ts` |
 | Add projects or news posts | The admin panel (`/admin`) |
 | Change colours and shared styles | `src/app/globals.css` |
 | Add or change Bangla text | `src/i18n/bn.ts` |

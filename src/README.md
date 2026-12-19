@@ -8,8 +8,8 @@ Pages use the Next.js App Router: each folder is a URL.
 
 | Route | File | Notes |
 | --- | --- | --- |
-| `/` | `app/page.tsx` | Home: founders hero, 3D sphere, technologies, research, contact |
-| `/about`, `/technologies`, `/research`, `/founders` | `app/about`, … | Company pages |
+| `/` | `app/page.tsx` | Home: founders hero, 3D sphere, technologies, founders, contact |
+| `/about`, `/technologies`, `/founders` | `app/about`, … | Company pages |
 | `/products`, `/products/[slug]` | `app/products` | Catalog, search, filters, product page |
 | `/cart` | `app/cart/page.tsx` | Client component, uses the cart context |
 | `/checkout` | `app/checkout` | Form plus `placeOrder` server action |
@@ -45,4 +45,4 @@ Showcase and slider:
 - `auth.ts`: admin session (signed JWT cookie), password check and login rate limit
 - `admin.ts`: `adminDb()` guard and form helpers
 - `validation.ts`: Zod schemas for checkout, contact and tracking
-- `site.ts`, `technologies.ts`, `research.ts`, `founders.ts`, `sample-data.ts`, `format.ts`: content and helpers
+- `site.ts`, `technologies.ts`, `founders.ts`, `sample-data.ts`, `format.ts`: content and helpers

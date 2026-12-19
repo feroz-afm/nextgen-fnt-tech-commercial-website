@@ -5,24 +5,24 @@ import { SphereCard } from "./sphere-card";
 
 const points = [
   {
-    title: "We explore emerging technology",
-    text: "Artificial intelligence, computer vision, robotics, software and the web: we study what is new and what it can do.",
+    title: "We build AI and machine learning solutions",
+    text: "Smart systems that learn from data and make predictions, made for real everyday use.",
   },
   {
-    title: "We turn ideas into working prototypes",
-    text: "An idea becomes real when it is built and tested. We prototype quickly, learn from the results and improve.",
+    title: "We develop software and websites",
+    text: "Web applications, websites and software that are fast, reliable and easy to use.",
   },
   {
-    title: "We build practical solutions",
-    text: "Research, creativity and engineering come together in solutions that are simple, useful and made to last.",
+    title: "We automate with robotics",
+    text: "Robots, sensors and control systems that take repetitive work off people's hands.",
   },
 ];
 
 /** Facts about the company today (not performance figures). */
 const facts = [
   { value: "3", label: "Founders", color: "text-[#facc15]" },
-  { value: "6", label: "Technology areas", color: "text-[#34d399]" },
-  { value: "5", label: "Research interests", color: "text-[#38bdf8]" },
+  { value: "4", label: "Technology areas", color: "text-[#34d399]" },
+  { value: "4", label: "Steps from idea to solution", color: "text-[#38bdf8]" },
   { value: "1", label: "Parent company: Fikron Group", color: "text-[#ff8a3d]" },
 ];
 
@@ -34,7 +34,7 @@ export function HomeAbout() {
         eyebrow: "Who we are",
         title: "Ideas become innovation here.",
         intro:
-          "NextGen FNT Tech is focused on exploring emerging technologies, developing innovative ideas, and building practical solutions through research, creativity, and engineering.",
+          "NextGen FNT Tech is focused on exploring emerging technologies, developing innovative ideas, and building practical solutions through creativity and engineering.",
       }}
     >
       <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-2">
@@ -79,9 +79,6 @@ export function HomeAbout() {
           </ul>
         </div>
       </Reveal>
-      <p className="mt-4 text-sm leading-7 text-muted">
-        <T>These are simple facts about the company today, not results or statistics.</T>
-      </p>
     </Section>
   );
 }

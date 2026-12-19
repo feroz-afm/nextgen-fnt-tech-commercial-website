@@ -8,9 +8,9 @@ import type { InnovationSphere } from "./innovation-sphere";
 
 const tags = [
   { text: "AI · ML", className: "top-[10%] left-[8%]" },
-  { text: "VISION", className: "top-[18%] right-[8%]" },
+  { text: "SOFTWARE", className: "top-[18%] right-[8%]" },
   { text: "ROBOTICS", className: "bottom-[24%] left-[6%]" },
-  { text: "SOFTWARE · WEB", className: "bottom-[16%] right-[8%]" },
+  { text: "WEB", className: "bottom-[16%] right-[8%]" },
 ];
 
 /** CSS stand-in where WebGL is missing or the device is low on power. */

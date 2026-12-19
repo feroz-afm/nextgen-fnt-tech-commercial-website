@@ -11,13 +11,13 @@ import { formatDate } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "News & Updates",
-  description: "Announcements, research updates, new projects, technology insights and upcoming initiatives from NextGen FNT Tech.",
+  description: "Announcements, company updates, new projects, technology insights and upcoming initiatives from NextGen FNT Tech.",
 };
 export const dynamic = "force-dynamic";
 
 const artFor: Record<string, string> = {
   Announcement: "Solutions",
-  "Research Update": "AI",
+  "Company Update": "AI",
   "New Project": "Experimental",
   "Technology Insight": "Software",
   "Upcoming Initiative": "Engineering",
@@ -45,7 +45,7 @@ export default async function NewsPage() {
       icon={<Newspaper size={34} strokeWidth={1.6} />}
       eyebrow="News & updates"
       title="What's new."
-      intro="Announcements, research updates, new projects, technology insights and upcoming initiatives."
+      intro="Announcements, company updates, new projects, technology insights and upcoming initiatives."
     >
       <section className="page-x pb-20">
         {!lead ? (

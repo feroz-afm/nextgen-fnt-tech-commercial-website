@@ -33,7 +33,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
       icon={<MessageSquare size={34} strokeWidth={1.6} />}
       eyebrow="Contact"
       title="Let's build together."
-      intro="Have an idea, a question or a collaboration in mind? Reach us directly or send a message."
+      intro="Have a project in mind? Reach us directly or send a message, and we will get back to you."
       cta={false}
     >
       <section className="page-x grid items-start gap-8 pb-20 lg:grid-cols-[1fr_22rem]">
