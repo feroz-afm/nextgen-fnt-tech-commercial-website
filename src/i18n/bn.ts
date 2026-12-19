@@ -186,4 +186,93 @@ export const bn: Record<string, string> = {
   "These are the areas we are interested in exploring. As our research develops, we will share progress and results in News & Updates.":
     "এগুলো আমাদের আগ্রহের ক্ষেত্র। গবেষণা যত এগোবে, অগ্রগতি ও ফলাফল খবর ও আপডেটে শেয়ার করব।",
   "Questions we want to explore": "যে প্রশ্নগুলোর উত্তর খুঁজতে চাই",
+
+  // ---- Founders
+  Founder: "প্রতিষ্ঠাতা",
+  "The people behind the ideas.": "আইডিয়ার পেছনের মানুষেরা।",
+  "Three Computer Science & Engineering students who founded NextGen FNT Tech together.":
+    "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিংয়ের তিন শিক্ষার্থী, যাঁরা একসাথে নেক্সটজেন এফএনটি টেক প্রতিষ্ঠা করেছেন।",
+  "Meet the founders": "প্রতিষ্ঠাতাদের সাথে পরিচিত হোন",
+  "Founders & team": "প্রতিষ্ঠাতা ও টিম",
+  "The minds behind NextGen FNT Tech.": "নেক্সটজেন এফএনটি টেকের পেছনের মানুষেরা।",
+  "NextGen FNT Tech was founded by three Computer Science & Engineering students with a shared passion for technology and innovation.":
+    "প্রযুক্তি ও উদ্ভাবনের প্রতি একই ভালোবাসা নিয়ে কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিংয়ের তিন শিক্ষার্থী নেক্সটজেন এফএনটি টেক প্রতিষ্ঠা করেছেন।",
+
+  // ---- Projects & news
+  "Projects & news": "প্রজেক্ট ও খবর",
+  "Our work is just beginning.": "আমাদের কাজ সবে শুরু।",
+  "Projects across AI, computer vision, robotics, software and the web will be published here as they take shape.":
+    "এআই, কম্পিউটার ভিশন, রোবটিক্স, সফটওয়্যার আর ওয়েবের প্রজেক্টগুলো তৈরি হতে থাকলে এখানে প্রকাশ করা হবে।",
+  "Project categories": "প্রজেক্টের ধরন",
+  "Cards marked “Placeholder” show where real projects will appear.": "“নমুনা জায়গা” লেখা কার্ডগুলো দেখায় আসল প্রজেক্ট কোথায় আসবে।",
+  "Cards marked “Placeholder” show where real projects will appear. They are not completed projects.":
+    "“নমুনা জায়গা” লেখা কার্ডগুলো দেখায় আসল প্রজেক্ট কোথায় আসবে। এগুলো সম্পন্ন প্রজেক্ট নয়।",
+  "Latest updates": "সাম্প্রতিক আপডেট",
+  "All news": "সব খবর",
+  Experimental: "পরীক্ষামূলক",
+  Placeholder: "নমুনা জায়গা",
+  Sample: "নমুনা",
+  All: "সব",
+  "Projects & portfolio": "প্রজেক্ট ও পোর্টফোলিও",
+  "From idea to prototype.": "আইডিয়া থেকে প্রোটোটাইপ।",
+  "Our projects across AI, computer vision, robotics, software and the web. Filter by category and open any card for details.":
+    "এআই, কম্পিউটার ভিশন, রোবটিক্স, সফটওয়্যার আর ওয়েবে আমাদের প্রজেক্ট। ধরন অনুযায়ী বাছুন, বিস্তারিত দেখতে যেকোনো কার্ড খুলুন।",
+  "No projects in this category yet. They will appear here as work is published.":
+    "এই ধরনে এখনো কোনো প্রজেক্ট নেই। কাজ প্রকাশ হলে এখানে দেখা যাবে।",
+  "View Details": "বিস্তারিত দেখুন",
+  "Open project link": "প্রজেক্টের লিংক খুলুন",
+  "AI & ML project": "এআই ও এমএল প্রজেক্ট",
+  "Computer vision project": "কম্পিউটার ভিশন প্রজেক্ট",
+  "Robotics project": "রোবটিক্স প্রজেক্ট",
+  "Software project": "সফটওয়্যার প্রজেক্ট",
+  "Web development project": "ওয়েব ডেভেলপমেন্ট প্রজেক্ট",
+  "Experimental project": "পরীক্ষামূলক প্রজেক্ট",
+  "Placeholder: details of our first AI and machine learning project will be published here.":
+    "নমুনা: আমাদের প্রথম এআই ও মেশিন লার্নিং প্রজেক্টের বিস্তারিত এখানে প্রকাশ করা হবে।",
+  "Placeholder: details of our computer vision work will be published here.": "নমুনা: আমাদের কম্পিউটার ভিশনের কাজের বিস্তারিত এখানে প্রকাশ করা হবে।",
+  "Placeholder: details of our robotics and automation work will be published here.":
+    "নমুনা: আমাদের রোবটিক্স ও অটোমেশনের কাজের বিস্তারিত এখানে প্রকাশ করা হবে।",
+  "Placeholder: details of our software development work will be published here.":
+    "নমুনা: আমাদের সফটওয়্যার ডেভেলপমেন্টের কাজের বিস্তারিত এখানে প্রকাশ করা হবে।",
+  "Placeholder: details of our web development work will be published here.": "নমুনা: আমাদের ওয়েব ডেভেলপমেন্টের কাজের বিস্তারিত এখানে প্রকাশ করা হবে।",
+  "Placeholder: early experiments and prototypes will be shared here.": "নমুনা: প্রথম দিকের পরীক্ষা ও প্রোটোটাইপ এখানে শেয়ার করা হবে।",
+
+  Announcement: "ঘোষণা",
+  "Research Update": "গবেষণার আপডেট",
+  "New Project": "নতুন প্রজেক্ট",
+  "Technology Insight": "প্রযুক্তি ভাবনা",
+  "Upcoming Initiative": "আসন্ন উদ্যোগ",
+  "News & updates": "খবর ও আপডেট",
+  "What's new.": "নতুন কী।",
+  "Announcements, research updates, new projects, technology insights and upcoming initiatives.":
+    "ঘোষণা, গবেষণার আপডেট, নতুন প্রজেক্ট, প্রযুক্তি ভাবনা আর আসন্ন উদ্যোগ।",
+  "No updates yet. Check back soon.": "এখনো কোনো আপডেট নেই। শিগগিরই আবার দেখুন।",
+  "Sample post: this shows the layout of a future update and is not a real announcement.":
+    "নমুনা পোস্ট: এটি ভবিষ্যতের আপডেট দেখতে কেমন হবে তা দেখায়, এটি আসল ঘোষণা নয়।",
+  "Introducing NextGen FNT Tech": "পরিচয়: নেক্সটজেন এফএনটি টেক",
+  "Welcome to NextGen FNT Tech, A Fikron Group Company.": "নেক্সটজেন এফএনটি টেকে স্বাগতম, ফিকরন গ্রুপের একটি প্রতিষ্ঠান।",
+  "We are focused on exploring technology, developing innovative ideas, and building practical solutions.":
+    "আমরা প্রযুক্তি অন্বেষণ, উদ্ভাবনী আইডিয়া তৈরি আর বাস্তব সমাধান গড়ায় মনোযোগী।",
+  "Our areas of focus are artificial intelligence and machine learning, computer vision, robotics and automation, software development and web development. 3D printing and prototyping is coming soon.":
+    "আমাদের কাজের ক্ষেত্র কৃত্রিম বুদ্ধিমত্তা ও মেশিন লার্নিং, কম্পিউটার ভিশন, রোবটিক্স ও অটোমেশন, সফটওয়্যার ডেভেলপমেন্ট আর ওয়েব ডেভেলপমেন্ট। থ্রিডি প্রিন্টিং ও প্রোটোটাইপিং শিগগিরই আসছে।",
+  "Our vision is to transform ideas into meaningful innovations through technology, creativity, research, and engineering.":
+    "আমাদের ভিশন: প্রযুক্তি, সৃজনশীলতা, গবেষণা ও প্রকৌশলের মাধ্যমে আইডিয়াকে অর্থবহ উদ্ভাবনে রূপ দেওয়া।",
+  "This is just the beginning. Stay connected and be part of our journey!": "এটা কেবল শুরু। সাথে থাকুন, আমাদের যাত্রার অংশ হোন!",
+  "Research update (sample)": "গবেষণার আপডেট (নমুনা)",
+  "Sample post: research progress and findings will be shared in posts like this.":
+    "নমুনা পোস্ট: গবেষণার অগ্রগতি ও ফলাফল এমন পোস্টে শেয়ার করা হবে।",
+  "New project announcement (sample)": "নতুন প্রজেক্টের ঘোষণা (নমুনা)",
+  "Sample post: new projects will be announced here when they start.": "নমুনা পোস্ট: নতুন প্রজেক্ট শুরু হলে এখানে ঘোষণা করা হবে।",
+  "Technology insight (sample)": "প্রযুক্তি ভাবনা (নমুনা)",
+  "Sample post: notes and explainers on the technologies we explore.": "নমুনা পোস্ট: আমরা যে প্রযুক্তি নিয়ে কাজ করি তার ব্যাখ্যা ও নোট।",
+  "Upcoming initiative (sample)": "আসন্ন উদ্যোগ (নমুনা)",
+  "Sample post: plans such as 3D printing and prototyping will be announced here.":
+    "নমুনা পোস্ট: থ্রিডি প্রিন্টিং ও প্রোটোটাইপিংয়ের মতো পরিকল্পনা এখানে ঘোষণা করা হবে।",
+  "This is sample content. Replace it with a real research update from the admin panel.":
+    "এটি নমুনা লেখা। অ্যাডমিন প্যানেল থেকে আসল গবেষণার আপডেট দিয়ে বদলে দিন।",
+  "This is sample content. Replace it with a real project announcement from the admin panel.":
+    "এটি নমুনা লেখা। অ্যাডমিন প্যানেল থেকে আসল প্রজেক্টের ঘোষণা দিয়ে বদলে দিন।",
+  "This is sample content. Replace it with a real article from the admin panel.": "এটি নমুনা লেখা। অ্যাডমিন প্যানেল থেকে আসল লেখা দিয়ে বদলে দিন।",
+  "This is sample content. Replace it with a real announcement from the admin panel.":
+    "এটি নমুনা লেখা। অ্যাডমিন প্যানেল থেকে আসল ঘোষণা দিয়ে বদলে দিন।",
 };
