@@ -10,7 +10,8 @@ export function Reveal({ children, delay = 0, className = "" }: { children: Reac
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (!("IntersectionObserver" in window)) {
+    // Calm mode (or no IntersectionObserver): show at once.
+    if (document.documentElement.dataset.calm === "true" || !("IntersectionObserver" in window)) {
       setShown(true);
       return;
     }
