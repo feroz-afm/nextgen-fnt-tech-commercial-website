@@ -18,12 +18,13 @@
 │   │                        news, contact (+ earlier shop pages: products, cart, …)
 │   ├── components/          Reusable UI
 │   │   ├── admin/           Admin sidebar and dashboard charts
-│   │   ├── background/      Animated site background
-│   │   ├── card-slider/     Card-opening project slider
+│   │   ├── home/            Home page sections and the 3D sphere
+│   │   ├── ui/              Design-system pieces (cube, ticker, switches…)
 │   │   ├── cart/            Cart context and buttons
 │   │   ├── configurator/    3D configurator UI
 │   │   ├── newsletter/      Newsletter form and action
 │   │   └── showcase/        three.js robots, engine, hero, exploded view
+│   ├── i18n/                <T> and the Bangla dictionary
 │   ├── db/                  Database schema, client and seed script
 │   └── lib/                 Data access, auth, validation, content, settings
 ├── drizzle.config.ts        Database tool settings
@@ -43,6 +44,8 @@
 | Change research areas or founders | `src/lib/research.ts`, `src/lib/founders.ts` |
 | Add projects or news posts | The admin panel (`/admin`) |
 | Change colours and shared styles | `src/app/globals.css` |
+| Add or change Bangla text | `src/i18n/bn.ts` |
+| Change home page sections | `src/components/home/` |
 | Change the logo | Replace `public/images/logo.png` (same name) |
 
 Each source folder also has its own `README.md`.
