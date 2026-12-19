@@ -303,3 +303,28 @@ label [data-l="bn"] {
   background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'><path d='M2 10 C 50 2, 120 2, 198 8' fill='none' stroke='%233b6ce6' stroke-width='3.2' stroke-linecap='round'/></svg>")
     center / 100% 100% no-repeat;
 }
+
+/* slow drifting colour glows behind the page */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3rem, 2rem, 0) scale(1.08);
+  }
+}
+.orb {
+  animation: drift 22s ease-in-out infinite;
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow 60s linear infinite;
+}
+.ghost-move {
+  transform: translate3d(calc(var(--sy, 0) * -0.12px), 0, 0);
+}
