@@ -1,26 +1,37 @@
-# 3D showcase
+# 3D
 
-The 3D scenes use [three.js](https://threejs.org). All code is in `src/components/showcase/`.
+The site has two kinds of 3D:
+
+1. **Company pages:** the interactive **innovation sphere** on the home page and a turning **glass cube** on every page.
+2. **Earlier shop pages:** the three.js **robot showcase** on product pages and the configurator.
+
+## Innovation sphere (home page)
+
+`src/components/home/innovation-sphere.ts` (engine) and `sphere-card.tsx` (the dark card around it).
+
+- 220 nodes on a sphere, each linked to its nearest neighbours, with signals travelling along the links.
+- A wireframe core, three tilted orbit rings with satellites and a field of particles.
+- The sphere leans towards the mouse. It pauses off screen, in hidden tabs and in calm mode.
+- Devices with little power, or without WebGL, get a CSS sphere instead.
+- Colours: `CYAN`, `VIOLET`, `ICE` constants at the top of the engine (now orange, blue and pale teal).
+
+## Glass cube (every page)
+
+`src/components/ui/scene-3d.tsx`: pure CSS (no WebGL), so it costs almost nothing. Its colour follows the page tint, and it carries an icon for each page.
+
+## Robot showcase (shop pages)
+
+The robot scenes use [three.js](https://threejs.org). All code is in `src/components/showcase/`.
 
 | File | Role |
 | --- | --- |
 | `showcase-data.ts` | Robot names, taglines, specs, colours, add-ons and prices |
 | `robot-models.ts` | Builds each robot from three.js shapes, part by part |
 | `showcase-engine.ts` | The scene: sky, floor grid, glowing ring, lights, bloom, animation |
-| `robot-showcase.tsx` | Home page hero ("Built piece by piece") |
-| `exploded-view.tsx` | Scroll section that opens the robot into layers |
+| `robot-showcase.tsx` | Robot hero section (not on the company home page any more) |
 | `product-viewer.tsx` | Square viewer on product pages |
 
-![Home page 3D hero](images/home-hero.jpg)
-
-## Where the 3D appears
-
-- **Home hero:** the robot assembles part by part on the ring; arrows switch robots, swatches change colour, drag to rotate.
-- **Exploded view:** a tall section on the home page. Scrolling spreads the NX-1 into stacked layers and highlights each part.
-- **Configurator:** `/configure` (see [configurator.md](configurator.md)).
-- **Product pages:** robot products show a 3D viewer with colour preview.
-
-![Scroll exploded view](images/exploded-view.jpg)
+Where it appears: the configurator (`/configure`, see [configurator.md](configurator.md)) and robot product pages.
 
 ## How assembly works
 
@@ -34,7 +45,6 @@ Engine modes:
 | `show(kind, colour, extras, "new")` | Swap instantly and fly in only new parts (add-ons) |
 | `setColor(hex)` | Change the body colour |
 | `rebuild()` | Replay the assembly |
-| `showExploded(...)` + `setExplode(0…1)` | Scroll-driven exploded view |
 
 ## Using your real 3D models
 
