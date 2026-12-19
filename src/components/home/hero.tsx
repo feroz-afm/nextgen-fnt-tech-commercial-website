@@ -15,7 +15,7 @@ const lines = [
 const highlights = [
   { icon: BrainCircuit, label: "AI & ML", value: "Learning from data", pos: "left-[-3%] top-[3%]", color: "c0" },
   { icon: Bot, label: "Robotics", value: "Machines that move", pos: "right-[-4%] top-[13%]", color: "c2" },
-  { icon: Globe, label: "Web & Software", value: "Tools people use", pos: "left-[0%] bottom-[5%]", color: "c1" },
+  { icon: Globe, label: "Web & Software", value: "Tools people use", pos: "left-[-7%] bottom-[16%]", color: "c1" },
 ];
 
 /** Portrait positions inside the arch (percent of the visual). */
@@ -57,7 +57,7 @@ export function HomeHero() {
             <T>{site.tagline}</T>
           </p>
 
-          <h1 className="mt-3 text-[2.9rem] leading-[1.04] font-semibold tracking-[-0.03em] sm:text-7xl">
+          <h1 className="mt-3 text-[2.7rem] leading-[1.06] font-semibold tracking-[-0.03em] sm:text-6xl xl:text-[4.1rem]">
             <span className="sr-only">
               <T>{site.headline}</T>
             </span>
