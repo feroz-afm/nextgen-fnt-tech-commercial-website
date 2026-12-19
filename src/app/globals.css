@@ -1,324 +1,92 @@
 @import "tailwindcss";
 
+/* ==================================================================
+   NextGen FNT Tech design system (see docs/design-system.md)
+   Light paper background, orange actions, blue and teal tints – the
+   same family as the ASD Behavior Analysis BD site – with a Phitron
+   style grid, Bangla-first headings and hand-drawn highlights.
+   ================================================================== */
+
+:root {
+  /* RGB triplets so CSS can mix alpha: rgb(var(--accent) / 0.2) */
+  --bg: 251 250 248;
+  --surface: 255 255 255;
+  --raised: 245 242 238;
+  --fg: 24 24 32;
+  --muted: 92 99 112;
+  --line: 230 226 220;
+  --accent: 240 100 14;
+  --accent2: 59 108 230;
+  --teal: 13 148 136;
+  --accent-text: 194 65 12;
+  --soft: 255 237 222;
+  --navy: 8 27 58;
+  color-scheme: light;
+}
+
 @theme {
-  /* NextGen FNT Tech design tokens (see docs/design-system.md). */
-  --color-navy: #101827; /* secondary background */
-  --color-deep: #080b12; /* page background */
-  --color-mag: #6957ff; /* secondary accent: violet */
-  --color-pink: #00c8ff; /* primary accent: electric cyan */
-  --color-org: #f5b544; /* status: coming soon */
-  --color-mute: #a0aec0; /* muted text */
-  --color-ink: #f5f7fa; /* text */
-  --font-sans: "Inter", "Segoe UI", Arial, sans-serif;
-  --font-display: "Space Grotesk", "Inter", "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  /* Company pages */
+  --color-bg: rgb(var(--bg));
+  --color-surface: rgb(var(--surface));
+  --color-raised: rgb(var(--raised));
+  --color-fg: rgb(var(--fg));
+  --color-muted: rgb(var(--muted));
+  --color-line: rgb(var(--line));
+  --color-accent: rgb(var(--accent));
+  --color-accent2: rgb(var(--accent2));
+  --color-teal: rgb(var(--teal));
+  --color-accent-text: rgb(var(--accent-text));
+  --color-soft: rgb(var(--soft));
+  --color-night: rgb(var(--navy));
+  --color-on-accent: #181820;
+
+  /* Earlier dark pages (shop, admin) – used inside .legacy only */
+  --color-deep: #080b12;
+  --color-navy: #101827;
+  --color-mag: #6957ff;
+  --color-pink: #00c8ff;
+  --color-org: #f5b544;
+  --color-mute: #a0aec0;
+  --color-ink: #f5f7fa;
+
+  --font-sans: "Inter", "Noto Sans Bengali", "Segoe UI", Arial, sans-serif;
+  --font-display: "Space Grotesk", "Inter", "Noto Sans Bengali", "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-bn: "Noto Sans Bengali", "Hind Siliguri", "Nirmala UI", system-ui, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(20 20 40 / 0.05), 0 22px 44px -22px rgb(30 30 70 / 0.2);
+  --shadow-glow: 0 18px 50px -16px rgb(240 100 14 / 0.55);
+  --tracking-telemetry: 0.08em;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pop: pop 0.7s ease-out both;
+}
+
+/* A little larger than the browser default for easier reading. */
+html {
+  font-size: 106.25%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
   body {
-    /* The animated background component paints behind everything. */
-    @apply bg-[#080b12] text-ink antialiased;
+    background: rgb(var(--bg));
+    color: rgb(var(--fg));
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
   }
   h1,
   h2,
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
   }
-  input,
-  textarea,
-  select {
-    @apply w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none transition focus:border-pink;
+  ::selection {
+    background: rgb(var(--accent) / 0.3);
   }
-  select option {
-    @apply bg-deep;
-  }
-  label {
-    @apply grid gap-2 text-sm text-mute;
-  }
-}
-
-@utility text-gradient {
-  background: linear-gradient(90deg, #8b7bff, var(--color-pink) 70%, #7ae7ff);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-@utility bg-brand {
-  background: linear-gradient(90deg, var(--color-mag), var(--color-pink));
-}
-
-@layer components {
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition hover:-translate-y-0.5 disabled:opacity-60;
-  }
-  .btn-primary {
-    @apply bg-brand text-white shadow-[0_10px_30px_rgb(0_200_255/0.28)];
-  }
-  .btn-ghost {
-    @apply border border-white/10 bg-white/5 text-white;
-  }
-  .card {
-    @apply rounded-2xl border border-white/10 bg-[#101827]/80 bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-7 backdrop-blur-md transition hover:-translate-y-1 hover:border-pink/50;
-  }
-  .kicker {
-    @apply font-mono text-xs font-medium uppercase tracking-[0.22em] text-pink;
-  }
-  .container-x {
-    @apply mx-auto w-full max-w-6xl px-6;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes grow {
-  from {
-    width: 0%;
-  }
-  to {
-    width: 100%;
-  }
-}
-
-/* Neon card: a gradient light that runs around the border (admin login). */
-@property --neon-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-.neon-card {
-  position: relative;
-  isolation: isolate;
-  border-radius: 22px;
-  background: #101827;
-}
-.neon-card::before,
-.neon-card::after {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  z-index: -1;
-  border-radius: inherit;
-  background: conic-gradient(
-    from var(--neon-angle),
-    transparent 0% 55%,
-    var(--color-mag) 70%,
-    var(--color-pink) 82%,
-    #7ae7ff 88%,
-    transparent 96%
-  );
-  animation: neon-spin 4s linear infinite;
-}
-.neon-card::after {
-  filter: blur(22px);
-  opacity: 0.7;
-}
-.neon-card > .neon-inner {
-  border-radius: 20px;
-  background: #101827;
-}
-@keyframes neon-spin {
-  to {
-    --neon-angle: 360deg;
-  }
-}
-
-/* Underlined input with a label that floats up on focus or when filled. */
-.float-field {
-  position: relative;
-  display: block;
-}
-.float-field input {
-  border: 0;
-  border-bottom: 2px solid rgb(255 255 255 / 0.25);
-  border-radius: 0;
-  background: transparent;
-  padding: 1.4rem 0 0.5rem;
-}
-.float-field input:focus {
-  border-bottom-color: var(--color-pink);
-}
-.float-field span {
-  position: absolute;
-  left: 0;
-  top: 1.35rem;
-  color: var(--color-mute);
-  pointer-events: none;
-  transition: all 0.25s ease;
-}
-.float-field input:focus + span,
-.float-field input:not(:placeholder-shown) + span {
-  top: 0;
-  font-size: 0.75rem;
-  color: var(--color-pink);
-}
-
-/* Admin glass panels */
-.glass {
-  @apply rounded-2xl border border-white/10 bg-[#101827]/60 backdrop-blur-xl;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 20px 50px rgb(0 0 0 / 0.35);
-}
-
-
-/* ---------- Animated site background ---------- */
-.aurora {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(90px);
-  opacity: 0.4;
-  will-change: transform;
-}
-.aurora-1 {
-  width: 46vmax;
-  height: 46vmax;
-  left: -12vmax;
-  top: -14vmax;
-  background: radial-gradient(circle, #6957ff 0%, transparent 65%);
-  animation: aurora-a 26s ease-in-out infinite alternate;
-}
-.aurora-2 {
-  width: 40vmax;
-  height: 40vmax;
-  right: -12vmax;
-  top: 8vmax;
-  background: radial-gradient(circle, #00c8ff 0%, transparent 65%);
-  opacity: 0.28;
-  animation: aurora-b 32s ease-in-out infinite alternate;
-}
-.aurora-3 {
-  width: 50vmax;
-  height: 50vmax;
-  left: 20vmax;
-  bottom: -30vmax;
-  background: radial-gradient(circle, #1f4dff 0%, transparent 65%);
-  opacity: 0.4;
-  animation: aurora-c 38s ease-in-out infinite alternate;
-}
-.aurora-4 {
-  width: 28vmax;
-  height: 28vmax;
-  left: 45%;
-  top: 30%;
-  background: radial-gradient(circle, #00c8ff 0%, transparent 65%);
-  opacity: 0.14;
-  animation: aurora-a 30s ease-in-out -8s infinite alternate-reverse;
-}
-@keyframes aurora-a {
-  to {
-    transform: translate(18vw, 12vh) scale(1.15);
-  }
-}
-@keyframes aurora-b {
-  to {
-    transform: translate(-16vw, 18vh) scale(0.9);
-  }
-}
-@keyframes aurora-c {
-  to {
-    transform: translate(-12vw, -14vh) scale(1.2);
-  }
-}
-
-/* Synthwave-style grid floor in perspective, scrolling towards the viewer. */
-.grid-floor-wrap {
-  position: absolute;
-  inset: auto -50% -6% -50%;
-  height: 40%;
-  perspective: 420px;
-  perspective-origin: 50% 0%;
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 35%, #000 100%);
-}
-.grid-floor {
-  position: absolute;
-  inset: 0 0 -100% 0;
-  transform: rotateX(68deg);
-  transform-origin: top center;
-  background-image:
-    linear-gradient(rgb(0 200 255 / 0.16) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(105 87 255 / 0.14) 1px, transparent 1px);
-  background-size: 64px 64px;
-  animation: grid-move 4s linear infinite;
-}
-@keyframes grid-move {
-  to {
-    background-position: 0 64px;
-  }
-}
-
-.grain {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-}
-
-/* Hexagon pattern (from the Fikron Group banner) for page headers. */
-.hex-pattern {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'><path d='M28 66 0 50V18L28 2l28 16v32zm0 32L0 82' fill='none' stroke='%23ffffff' stroke-opacity='0.09' stroke-width='1.2'/></svg>");
-  background-size: 56px 98px;
-}
-
-@keyframes pageIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes scrollDot {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, 0);
-  }
-  30% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, 14px);
-  }
-}
-
-@keyframes scan {
-  from {
-    top: -4rem;
-  }
-  to {
-    top: 100%;
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
   }
 }
