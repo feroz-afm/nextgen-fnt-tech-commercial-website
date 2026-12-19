@@ -12,29 +12,35 @@
 
 </div>
 
-![NextGen FNT Tech home page with the 3D innovation sphere](docs/images/home-hero.jpg)
+![NextGen FNT Tech home page with the three founders](docs/images/home-hero.jpg)
 
 ## About
 
-NextGen FNT Tech is focused on exploring emerging technologies, developing innovative ideas, and building practical solutions through research, creativity, and engineering. It was founded by **Md Feroz Ahmed**, **Md Toufic Hasan** and **Md Naim Babu**, Co-Founders and Computer Science & Engineering students.
+NextGen FNT Tech is focused on exploring emerging technologies, developing innovative ideas, and building practical solutions through research, creativity, and engineering. It was founded by **Md Feroz Ahmed**, **Md Toufic Hasan** and **Md Naim Babu**, Founders and Computer Science & Engineering students.
 
 ## Pages
 
 | Page | What it shows |
 | --- | --- |
-| Home `/` | 3D innovation sphere that follows the mouse, focus areas, vision, research, founders, projects, news and contact |
+| Home `/` | Founders hero with 3D tilt, who we are with the interactive 3D sphere, technologies, way of working, research, founders, projects, news and contact |
 | About `/about` | Who we are, what we do, our approach, vision, mission |
 | Technologies `/technologies` | AI & ML, Computer Vision, Robotics & Automation, 3D Printing & Prototyping (coming soon), Software, Web |
 | Research `/research` | Five research interests with animated technical visuals |
 | Projects `/projects` | Category filter and cards with a details dialog. Placeholders are labelled until real projects are added |
-| Founders `/founders` | The three co-founders with their photos |
+| Founders `/founders` | The three founders with their photos |
 | News `/news` | Announcements, research updates, projects, insights and initiatives. Sample posts are labelled |
 | Contact `/contact` | Email, phone, Facebook and a contact form saved to the admin inbox |
 | Admin `/admin` | Projects, news posts and messages (plus the earlier shop tools) |
 
 ## Design
 
-Dark glass interface (`#080B12`, `#101827`) with cyan `#00C8FF` and violet `#6957FF` accents. Space Grotesk headings, Inter body text and JetBrains Mono labels. three.js sphere with a CSS fallback for low-power devices, particle network background, scroll reveals, magnetic buttons, 3D tilt cards and page transitions. All motion stops when the visitor turns on reduced motion. See [docs/design-system.md](docs/design-system.md).
+The same design family as the **ASD Behavior Analysis BD** site, with touches from **Phitron**: a light paper background, orange buttons, blue and teal tints, glass cards that light up and tilt under the mouse, a turning 3D glass cube on every page, a three.js innovation sphere on the home page, a scrolling ticker and a coloured footer. Space Grotesk headings, Inter body text, Geist Mono labels and Noto Sans Bengali for Bangla.
+
+- **English and বাংলা:** the switch in the header changes every page instantly ([docs/i18n.md](docs/i18n.md)).
+- **Calm mode:** one button stops all animation and 3D motion; it also follows the device's reduced-motion setting.
+- The earlier shop and admin pages keep their dark look.
+
+See [docs/design-system.md](docs/design-system.md).
 
 ## Tech stack
 
@@ -42,7 +48,9 @@ Dark glass interface (`#080B12`, `#101827`) with cyan `#00C8FF` and violet `#695
 | --- | --- |
 | Framework | Next.js 16 (App Router), React 19, TypeScript |
 | Styling | Tailwind CSS 4 |
-| 3D | three.js |
+| 3D | three.js and CSS 3D |
+| Icons | lucide-react |
+| Languages | English and Bangla (`src/i18n`) |
 | Database | PostgreSQL + Drizzle ORM |
 | Validation & auth | Zod, signed JWT cookie (jose) |
 | Hosting | Vercel |
@@ -71,7 +79,7 @@ Push to `main` and Vercel builds automatically. `npm run vercel-build` updates t
 | Put it online | [Deployment](docs/deployment.md) |
 | Edit content | [Content editing](docs/content-editing.md) · [Contact form](docs/contact-form.md) · [Admin guide](docs/admin-guide.md) |
 | Understand the code | [Architecture](docs/architecture.md) · [Project structure](docs/project-structure.md) · [Database](docs/database.md) |
-| Quality | [Design system](docs/design-system.md) · [Brand](docs/brand.md) · [SEO](docs/seo.md) · [Security](docs/security.md) · [Performance & accessibility](docs/performance-accessibility.md) · [Testing](docs/testing.md) |
+| Quality | [Design system](docs/design-system.md) · [English and Bangla](docs/i18n.md) · [Motion](docs/motion.md) · [Brand](docs/brand.md) · [SEO](docs/seo.md) · [Security](docs/security.md) · [Performance & accessibility](docs/performance-accessibility.md) · [Testing](docs/testing.md) |
 
 Full index: [docs/README.md](docs/README.md). Changes: [CHANGELOG.md](CHANGELOG.md).
 
