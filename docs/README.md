@@ -10,7 +10,8 @@ Everything you need to run, edit and grow the NextGen FNT Tech website.
 | [Environment variables](environment-variables.md) | Every setting in `.env` |
 | [Deployment](deployment.md) | Put the site online |
 | [Admin guide](admin-guide.md) | Daily use of the admin panel |
-| [Content editing](content-editing.md) · [Contact form](contact-form.md) | Change text, products, courses and prices |
+| [Content editing](content-editing.md) · [Contact form](contact-form.md) | Change text, projects, news and contact details |
+| [English and Bangla](i18n.md) | Add or change Bangla translations |
 
 ## How it works
 
@@ -20,9 +21,9 @@ Everything you need to run, edit and grow the NextGen FNT Tech website.
 | [Project structure](project-structure.md) | Where every file lives |
 | [Database](database.md) | Tables and how to change them |
 | [Ordering flow](ordering-flow.md) | Cart → checkout → admin → tracking |
-| [3D showcase](3d-showcase.md) | The three.js robots and scenes |
+| [3D](3d-showcase.md) | Innovation sphere, glass cube and the robot scenes |
 | [Configurator](configurator.md) | Add-ons, prices and the share link |
-| [Animated background](animated-background.md) | Aurora, grid floor and node network |
+| [Motion and calm mode](motion.md) | Background, animations and the calm-mode switch |
 
 ## Quality
 
@@ -41,8 +42,8 @@ Everything you need to run, edit and grow the NextGen FNT Tech website.
 
 | | |
 | --- | --- |
-| ![3D hero](images/home-hero.jpg) | ![Exploded view](images/exploded-view.jpg) |
-| Home page: robot built piece by piece | Scroll exploded view |
+| ![Home page](images/home-hero.jpg) | ![Exploded view](images/exploded-view.jpg) |
+| Home page: founders, 3D tilt and EN/বাংলা | Earlier robot exploded view (shop) |
 | ![Configurator](images/configurator.jpg) | ![Product page](images/product-page.jpg) |
 | 3D configurator with add-ons and live price | Product page with 3D viewer |
 | ![Solutions](images/solutions.jpg) | ![Academy](images/academy.jpg) |
