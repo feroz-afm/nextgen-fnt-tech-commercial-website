@@ -37,9 +37,10 @@ function fibonacciSphere(n: number, r: number): THREE.Vector3[] {
   return pts;
 }
 
-const CYAN = new THREE.Color("#00c8ff");
-const VIOLET = new THREE.Color("#6957ff");
-const ICE = new THREE.Color("#7ae7ff");
+// Brand palette on the dark card: warm orange, bright blue and a pale teal.
+const CYAN = new THREE.Color("#ff8a3d");
+const VIOLET = new THREE.Color("#4f7dff");
+const ICE = new THREE.Color("#8ff0e0");
 
 /**
  * The hero's 3D centerpiece: a "digital innovation sphere". A neural network
@@ -63,6 +64,8 @@ export class InnovationSphere {
   private tilt = { x: 0, y: 0 };
   private frame = 0;
   private visible = true;
+  /** Set by calm mode: keeps the last frame on screen and stops drawing. */
+  paused = false;
   private last = performance.now();
   private opts: SphereOptions;
   private disposables: { dispose: () => void }[] = [];
@@ -150,7 +153,7 @@ export class InnovationSphere {
 
     // Core: a dark faceted body with a glowing wireframe and an inner light.
     const coreGeo = new THREE.IcosahedronGeometry(1.05, 1);
-    const coreMat = new THREE.MeshBasicMaterial({ color: "#0b1530", transparent: true, opacity: 0.85 });
+    const coreMat = new THREE.MeshBasicMaterial({ color: "#081b3a", transparent: true, opacity: 0.85 });
     this.core = new THREE.Mesh(coreGeo, coreMat);
     const wire = new THREE.LineSegments(
       new THREE.EdgesGeometry(coreGeo),
@@ -299,7 +302,7 @@ export class InnovationSphere {
     const now = performance.now();
     const dt = Math.min((now - this.last) / 1000, 0.05);
     this.last = now;
-    if (!this.visible || document.hidden) return;
+    if (!this.visible || this.paused || document.hidden) return;
     this.update(now / 1000, dt);
     this.renderer.render(this.scene, this.camera);
   };
