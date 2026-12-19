@@ -20,7 +20,7 @@ The robot's linked product is missing, hidden, out of stock or has no price. Che
 - Look for errors in the browser console (F12).
 
 ### The site feels slow on an old phone
-Visitors can turn on "reduce motion" in their phone settings; the site then stops animations. You can also lower the background `count` and `linkDist` (see [animated-background.md](animated-background.md)).
+Visitors can press **Calm mode** (bottom right) or turn on "reduce motion" in their phone settings; the site then stops animations and pauses the 3D sphere (see [motion.md](motion.md)).
 
 ### Can't sign in to admin
 - Check `ADMIN_PASSWORD` on the server (no extra spaces).
