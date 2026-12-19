@@ -734,3 +734,58 @@ label [data-l="bn"] {
   background: #fff;
   color: rgb(240 100 14);
 }
+
+/* ==================================================================
+   LEGACY – the earlier dark shop and admin pages keep their look.
+   Their route layouts wrap them in <div class="legacy">.
+   ================================================================== */
+.legacy {
+  @apply min-h-screen bg-deep pt-24 text-ink;
+  color-scheme: dark;
+  line-height: 1.5;
+  font-size: 0.94rem;
+}
+.legacy h1,
+.legacy h2,
+.legacy h3,
+.legacy h4 {
+  letter-spacing: -0.02em;
+}
+.legacy input,
+.legacy textarea,
+.legacy select {
+  @apply w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none transition focus:border-pink;
+}
+.legacy select option {
+  @apply bg-deep;
+}
+.legacy label {
+  @apply grid gap-2 text-sm text-mute;
+}
+.legacy .btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-0 px-6 py-3 font-semibold transition hover:-translate-y-0.5 disabled:opacity-60;
+}
+.legacy .btn-primary {
+  @apply text-white;
+  background: linear-gradient(90deg, var(--color-mag), var(--color-pink));
+  box-shadow: 0 10px 30px rgb(0 200 255 / 0.28);
+}
+.legacy .btn-primary::after {
+  display: none;
+}
+.legacy .btn-ghost {
+  @apply border border-white/10 bg-white/5 text-white;
+}
+.legacy .card {
+  @apply rounded-2xl border border-white/10 bg-[#101827]/80 bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-7 backdrop-blur-md transition hover:-translate-y-1 hover:border-pink/50;
+}
+.legacy .kicker {
+  @apply font-mono text-xs font-medium uppercase tracking-[0.22em] text-pink;
+}
+.legacy .text-gradient {
+  background: linear-gradient(90deg, #8b7bff, var(--color-pink) 70%, #7ae7ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: none;
+}
