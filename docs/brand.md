@@ -19,11 +19,13 @@ Keep clear space around the logo of at least the height of the "N" mark. Don't s
 
 ## Colours
 
-Navy backgrounds with the magenta → pink → orange gradient from the logo. See [design-system.md](design-system.md).
+Light paper background with orange actions and blue and teal tints, the same family as the ASD Behavior Analysis BD site; the orange echoes the logo. See [design-system.md](design-system.md).
 
 ## Voice
 
-- Clear and practical: say what a robot does and who it is for.
+- Clear and practical: say what we explore and why it matters.
+- Honest: no invented clients, statistics or achievements; label placeholders.
+- Bilingual: every page in English and বাংলা ([i18n.md](i18n.md)).
 - Short sentences, no hype words.
 - Friendly to students and schools, credible for industry.
 
