@@ -16,9 +16,29 @@ Run the same two commands locally before pushing.
 
 Test on a desktop browser **and** a phone, against a test database.
 
-### Shop
-- [ ] Home page: 3D robot assembles; arrows, colours and drag work
-- [ ] Scroll the exploded view: robot opens into layers, part labels change
+### Company pages
+- [ ] Every page in the menu opens; no sideways scrolling on a phone
+- [ ] Header: menu opens and closes on a phone, "Let's Talk" opens Contact
+- [ ] `EN | বাংলা`: the whole page switches language; the choice stays after reload
+- [ ] Calm mode stops the animations and the 3D sphere; it stays after reload
+- [ ] Home: the 3D sphere follows the mouse; on a weak phone a still sphere shows
+- [ ] Technologies: "Learn More" jumps to the right section; 3D Printing says "Coming soon"
+- [ ] Projects: filters work; `?category=Robotics` opens filtered; "View Details" opens and closes
+- [ ] Placeholder projects and sample news posts show their labels
+- [ ] Founders: three equal cards with the right names and photos
+- [ ] Contact: empty form shows errors; a filled form shows "Thank you" and appears in Admin → Messages
+- [ ] Contact: "Open in email app" opens a draft to nextgenfnt@gmail.com
+
+### Bangla check
+
+With the site running, this Playwright script lists any English text still visible in Bangla mode (names and emails are expected):
+
+```python
+await ctx.add_init_script("localStorage.setItem('ng-lang','bn')")
+# for each page: walk visible text nodes and print those with Latin letters
+```
+
+### Shop (earlier pages)
 - [ ] Products: search and category filters work
 - [ ] Product page: 3D viewer, add to cart, FAQ opens
 - [ ] Configurator: pick robot, colour, add-ons; total updates; share link reopens the same choices
@@ -32,8 +52,7 @@ Test on a desktop browser **and** a phone, against a test database.
 - [ ] Stock goes down after an order
 
 ### Forms
-- [ ] Contact form sends each type (question, quote, demo, course, lab)
-- [ ] Newsletter signup shows a thank-you message
+- [ ] Newsletter signup (shop pages) shows a thank-you message
 
 ### Admin
 - [ ] Wrong password is refused; right password opens the dashboard
@@ -46,4 +65,4 @@ Test on a desktop browser **and** a phone, against a test database.
 ### Everywhere
 - [ ] Footer and contact page open the Facebook page in a new tab
 - [ ] No errors in the browser console
-- [ ] Pages readable with animations turned off (reduced motion)
+- [ ] Pages readable with calm mode on and with reduced motion
