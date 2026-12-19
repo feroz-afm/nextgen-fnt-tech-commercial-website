@@ -434,3 +434,93 @@ label [data-l="bn"] {
     transform: translate(-50%, 14px);
   }
 }
+
+/* ------------------------------------------------------------------
+   PAGE TINTS, TITLE BANDS AND THE CSS 3D CUBE
+   ------------------------------------------------------------------ */
+.tint-orange {
+  --t1: 240 100 14;
+  --t2: 245 158 11;
+}
+.tint-blue {
+  --t1: 59 108 230;
+  --t2: 56 189 248;
+}
+.tint-teal {
+  --t1: 13 148 136;
+  --t2: 52 211 153;
+}
+.tint-violet {
+  --t1: 124 58 237;
+  --t2: 217 70 239;
+}
+
+.hero-band {
+  background:
+    radial-gradient(44rem 26rem at 88% 8%, rgb(var(--t1) / 0.2), transparent 62%),
+    radial-gradient(36rem 24rem at 6% 0%, rgb(var(--t2) / 0.16), transparent 60%),
+    linear-gradient(180deg, rgb(var(--t1) / 0.05), transparent 70%);
+}
+.hero-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgb(var(--t1) / 0.22) 1px, transparent 1.4px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(180deg, #000, transparent 75%);
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 75%);
+}
+.title-bar {
+  display: block;
+  height: 6px;
+  width: 3.5rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgb(var(--t1, var(--accent))), rgb(var(--t2, var(--accent2))));
+}
+.eyebrow-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  background: rgb(var(--t1, var(--accent)) / 0.12);
+  color: rgb(var(--t1, var(--accent)));
+  border: 1px solid rgb(var(--t1, var(--accent)) / 0.25);
+}
+.block-muted {
+  background:
+    linear-gradient(180deg, rgb(var(--accent2) / 0.07), rgb(var(--teal) / 0.05) 55%, transparent),
+    rgb(var(--surface) / 0.5);
+}
+.num-chip {
+  display: inline-grid;
+  place-items: center;
+  height: 2.6rem;
+  width: 2.6rem;
+  border-radius: 0.9rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, rgb(var(--accent)), rgb(var(--accent2)));
+  box-shadow: 0 10px 22px -8px rgb(var(--accent) / 0.55);
+  transform: translateZ(26px);
+}
+.icon-chip {
+  display: inline-grid;
+  place-items: center;
+  height: 3rem;
+  width: 3rem;
+  flex: none;
+  border-radius: 1rem;
+  color: #fff;
+  background: linear-gradient(135deg, rgb(var(--c1, var(--accent))), rgb(var(--c2, var(--accent2))));
+  box-shadow: 0 12px 24px -10px rgb(var(--c1, var(--accent)) / 0.6);
+  transform: translateZ(30px);
+}
+.stat-num {
+  background: linear-gradient(120deg, rgb(var(--accent)), rgb(var(--accent2)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
