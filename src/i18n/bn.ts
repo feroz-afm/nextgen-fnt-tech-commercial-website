@@ -82,4 +82,57 @@ export const bn: Record<string, string> = {
   "Preparing 3D scene": "থ্রিডি দৃশ্য তৈরি হচ্ছে",
   "Move your mouse: the sphere follows you": "মাউস নাড়ান: গোলকটি আপনার দিকে ঘুরবে",
   Illustration: "চিত্র",
+
+  // ---- Technologies
+  "Six areas. One direction.": "ছয়টি ক্ষেত্র, একটাই লক্ষ্য।",
+  "We explore technologies that shape the future, and turn ideas into practical, working solutions.":
+    "ভবিষ্যৎ গড়ে দেওয়া প্রযুক্তি নিয়ে আমরা কাজ করি, আর আইডিয়াকে বাস্তব ও কার্যকর সমাধানে রূপ দিই।",
+  "Learn More": "আরও জানুন",
+  "Coming soon": "শিগগিরই আসছে",
+  Soon: "শিগগিরই",
+  "Artificial Intelligence & Machine Learning": "কৃত্রিম বুদ্ধিমত্তা ও মেশিন লার্নিং",
+  "Exploring models that learn from data to recognise patterns, make predictions and support better decisions.":
+    "ডেটা থেকে শিখে প্যাটার্ন চেনা, পূর্বাভাস দেওয়া আর ভালো সিদ্ধান্তে সাহায্য করা মডেল নিয়ে কাজ।",
+  "Machine learning models": "মেশিন লার্নিং মডেল",
+  "Data analysis and prediction": "ডেটা বিশ্লেষণ ও পূর্বাভাস",
+  "Natural language and intelligent assistants": "ভাষা প্রক্রিয়াকরণ ও বুদ্ধিমান সহকারী",
+  "Teaching machines to see: detecting, recognising and tracking objects in images and video.":
+    "যন্ত্রকে দেখতে শেখানো: ছবি ও ভিডিওতে বস্তু শনাক্ত করা, চেনা আর অনুসরণ করা।",
+  "Object detection and tracking": "বস্তু শনাক্তকরণ ও ট্র্যাকিং",
+  "Image classification": "ছবি শ্রেণিবিন্যাস",
+  "Real-time camera applications": "রিয়েল-টাইম ক্যামেরা অ্যাপ্লিকেশন",
+  "Designing machines and control systems that sense, move and automate repetitive work.":
+    "এমন যন্ত্র ও নিয়ন্ত্রণ ব্যবস্থা ডিজাইন করা যা অনুভব করে, চলে এবং একঘেয়ে কাজ স্বয়ংক্রিয় করে।",
+  "Robot design and control": "রোবট ডিজাইন ও নিয়ন্ত্রণ",
+  "Sensors and embedded systems": "সেন্সর ও এমবেডেড সিস্টেম",
+  "Intelligent automation": "বুদ্ধিমান অটোমেশন",
+  "3D Printing & Prototyping": "থ্রিডি প্রিন্টিং ও প্রোটোটাইপিং",
+  "3D Printing": "থ্রিডি প্রিন্টিং",
+  "Turning designs into physical prototypes to test ideas quickly before production.":
+    "উৎপাদনের আগে দ্রুত আইডিয়া যাচাই করতে ডিজাইনকে বাস্তব প্রোটোটাইপে রূপ দেওয়া।",
+  "Rapid prototyping": "দ্রুত প্রোটোটাইপিং",
+  "3D modelling for print": "প্রিন্টের জন্য থ্রিডি মডেলিং",
+  "Custom parts and enclosures": "কাস্টম যন্ত্রাংশ ও কেসিং",
+  Software: "সফটওয়্যার",
+  "Building reliable, maintainable software that turns ideas into tools people can use.":
+    "নির্ভরযোগ্য, সহজে রক্ষণাবেক্ষণযোগ্য সফটওয়্যার বানানো, যা আইডিয়াকে মানুষের ব্যবহারের টুলে পরিণত করে।",
+  "Desktop and backend applications": "ডেস্কটপ ও ব্যাকএন্ড অ্যাপ্লিকেশন",
+  "APIs and integrations": "এপিআই ও ইন্টিগ্রেশন",
+  "Clean, scalable architecture": "পরিচ্ছন্ন, বড় হতে পারে এমন আর্কিটেকচার",
+  Web: "ওয়েব",
+  "Creating fast, accessible websites and web applications with modern technology.":
+    "আধুনিক প্রযুক্তিতে দ্রুত ও সবার জন্য সহজ ওয়েবসাইট ও ওয়েব অ্যাপ্লিকেশন তৈরি।",
+  "Modern web applications": "আধুনিক ওয়েব অ্যাপ্লিকেশন",
+  "Interactive 3D web experiences": "ইন্টারঅ্যাকটিভ থ্রিডি ওয়েব অভিজ্ঞতা",
+  "Performance and accessibility": "গতি ও অ্যাক্সেসিবিলিটি",
+  "The technologies we explore.": "যে প্রযুক্তি নিয়ে আমরা কাজ করি।",
+  "Six focus areas where we research, experiment and build. Select one to learn more.":
+    "ছয়টি ক্ষেত্র, যেখানে আমরা গবেষণা, পরীক্ষা আর তৈরি করি। বিস্তারিত জানতে যেকোনোটি বেছে নিন।",
+  "In detail": "বিস্তারিত",
+  "What each area means for us, and what we want to explore in it.":
+    "প্রতিটি ক্ষেত্র আমাদের কাছে কী, আর তাতে আমরা কী অন্বেষণ করতে চাই।",
+  "What we explore": "আমরা যা নিয়ে কাজ করি",
+  "What we plan to explore": "যা নিয়ে কাজের পরিকল্পনা আছে",
+  "3D printing and prototyping is not available yet. Follow our news for updates.":
+    "থ্রিডি প্রিন্টিং ও প্রোটোটাইপিং এখনো চালু হয়নি। আপডেটের জন্য আমাদের খবর দেখুন।",
 };
